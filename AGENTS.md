@@ -212,7 +212,7 @@ Outputs an AMD module compatible with Grafana's plugin system.
 - Build: Webpack (from `.config/webpack/`), SWC → ES2015, AMD output. Grafana runtime libs
   (`@grafana/data`, `@grafana/ui`, `@grafana/runtime`, `react`, `@emotion/css`, `d3`) are
   externals.
-- Deployment target: Grafana panel plugin (`grafanaDependency: ">=10.0.0"`).
+- Deployment target: Grafana panel plugin (`grafanaDependency: ">=12.3.0"`).
 
 ### Commands
 
@@ -450,11 +450,13 @@ Check CI status with `gh pr checks <PR-number>`.
     `@grafana/plugin-e2e`. Resolves to
     `data-testid Panel editor option pane field input <label>` — Grafana's officially
     supported selector.
-  - **Grafana ≥ 12.0.0:** `label[for="<plugin-id>-<option-path>"]` (with `.first()`) also
-    works. The `for` attribute is built from values we own (`plugin.json` `id` + option
-    `path` in `module.ts`), so it's stable on 12+ without writing a custom editor
-    wrapper. Do **not** rely on this selector below Grafana 12 — on 10.x and 11.x the
-    option pane renders without that id convention and the label is not found.
+  - **Option switches across majors:** do not anchor on the `label[for]` id — the
+    convention changed between majors (12.x: `<plugin-id>-<option-path>`, 13.x: bare
+    `<option-path>`). Match the label by the option `name` text from `module.ts`, which
+    we own: `page.locator('label').filter({ hasText: '<option name>' })`, and click the
+    label — Grafana renders a label overlay that intercepts clicks on the input. Below
+    Grafana 12 the pane has no stable id convention; gate such tests with
+    `gte(grafanaVersion, '12.3.0')`.
 - **Always gate edit-mode interaction tests on a Grafana version floor** via
   `test.skip(!gte(grafanaVersion, '<floor>'), '…')` in a describe-level `beforeEach`.
   Panel-editor chrome (Options group aria labels, option-id attributes, portal layout)

@@ -69,6 +69,11 @@ All changes noted here.
   (the `.config/` base default 12.2.0 is below the plugin's `>=12.3.0` Grafana
   dependency); CI still pins the version per matrix entry via `GRAFANA_VERSION`
 - Ignore Playwright `test-results/` and `playwright-report/` output directories
+- Fix e2e option-switch locators for Grafana 13: the `label[for]` id convention
+  dropped the plugin-id prefix (12.x `<plugin-id>-<path>`, 13.x bare `<path>`);
+  match switches by option name text instead. Verified locally against Grafana
+  12.4.17 and 13.4.0
+- Correct the stale `grafanaDependency` value in AGENTS.md (`>=10.0.0` → `>=12.3.0`)
 
 ## v2.2.0 (2026-04-21)
 
