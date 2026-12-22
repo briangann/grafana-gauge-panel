@@ -250,8 +250,8 @@ pnpm exec playwright test --ui                       # interactive Playwright
 2. `release-please.yml` runs on every push to `main` and opens/updates a
    **release PR** that bumps `package.json` and `.release-please-manifest.json`. It does
    **not** rewrite `CHANGELOG.md` content (`skip-changelog: true`).
-3. After release-please creates or updates the release PR, a follow-up job in the same
-   workflow `sed`s `## vX.Y.Z (unreleased)` → `## vX.Y.Z (YYYY-MM-DD)` on the release
+3. When release-please creates the release PR, a follow-up job in the same workflow
+   `sed`s `## vX.Y.Z (unreleased)` → `## vX.Y.Z (YYYY-MM-DD)` on the release
    PR branch when the proposed version matches the unreleased header. The match is
    anchored to the exact proposed version, so it is safe to keep multiple
    `(unreleased)` sections in `CHANGELOG.md` at once (e.g. a forward-staged `v2.2.0`
@@ -259,6 +259,17 @@ pnpm exec playwright test --ui                       # interactive Playwright
    stamped, the others are left untouched. If no header matches (e.g. you predicted
    minor but release-please proposes patch), the job emits a `::notice::` and skips;
    edit the header manually then.
+
+   **Gotcha (learned cutting v2.3.0):** the stamp step is gated on
+   `steps.release.outputs.prs_created == 'true'` — it only runs when release-please
+   *creates* a release PR. When it *updates* an existing one (the normal case for a
+   long-lived release PR), the step is skipped and nothing is ever stamped. And even
+   when it runs, it `sed`s the CHANGELOG.md **on the release PR branch**: with
+   `skip-changelog: true`, release-please never syncs the changelog there, so a
+   branch cut before the header was written or retitled can carry a stale changelog
+   whose header never matches. On an existing release PR, don't wait for the
+   automation: after the release ships, stamp the date on `main` in a small docs PR
+   (commit message: `docs(changelog): stamp vX.Y.Z release date`).
 4. Merging the release PR creates the `vX.Y.Z` git tag and a GitHub release via
    release-please. The tag name format is enforced by
    `release-please-config.json` (`include-v-in-tag: true`,
