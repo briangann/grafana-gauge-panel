@@ -74,6 +74,12 @@ All changes noted here.
   match switches by option name text instead. Verified locally against Grafana
   12.4.17 and 13.4.0
 - Correct the stale `grafanaDependency` value in AGENTS.md (`>=10.0.0` → `>=12.3.0`)
+- Bump GitHub Actions pins across all workflows to their latest releases,
+  including majors (checkout v7, setup-node v7, cache v6, setup-go v7,
+  golangci-lint-action v10, build-plugin v2, create-plugin-update v3); release
+  notes verified as runtime/ESM changes with unchanged action inputs
+- Run CI on Node 26 (`.nvmrc`, `ci.yml`, `is-compatible.yml`) to match `mise.toml`
+- Refresh the AGENTS.md workflow table: drop removed workflows, correct triggers
 
 ## v2.2.0 (2026-04-21)
 

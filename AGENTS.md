@@ -369,13 +369,11 @@ be installed on this repository.
 | ------------------------ | ---------------------------- | ------------------------------------------------ |
 | CI                       | `ci.yml`                     | Push to `main`, PRs to `main`                    |
 | Lint GitHub Actions      | `lint-actions.yml`           | PRs and pushes that touch `.github/workflows/**` |
-| Release                  | `release.yml`                | `workflow_dispatch`                              |
-| Release Please           | `release-please.yml`         | `workflow_dispatch`                              |
-| Version Bump & Changelog | `version-bump-changelog.yml` | `workflow_dispatch`                              |
+| Release                  | `release.yml`                | Push on `v*` tags                                |
+| Release Please           | `release-please.yml`         | Push to `main`                                   |
 | Compatibility Check      | `is-compatible.yml`          | `workflow_dispatch`                              |
 | Bundle Stats             | `bundle-stats.yml`           | PRs                                              |
 | Coverage Report          | `coverage.yml`               | PRs                                              |
-| PR File Changes          | `pr-files.yml`               | PRs                                              |
 | Create Plugin Update     | `cp-update.yml`              | `workflow_dispatch`, monthly cron                |
 
 The CI pipeline (`ci.yml`) is an inline workflow (not a reusable workflow call) with three
