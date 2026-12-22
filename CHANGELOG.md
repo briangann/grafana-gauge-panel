@@ -2,7 +2,7 @@
 
 All changes noted here.
 
-## v2.3.0 (unreleased)
+## v2.3.0 (2026-12-22)
 
 ### Maintenance
 
