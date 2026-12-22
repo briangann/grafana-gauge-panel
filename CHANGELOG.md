@@ -82,6 +82,8 @@ All changes noted here.
 - Refresh the AGENTS.md workflow table: drop removed workflows, correct triggers
 - Scope the release-please App token permissions and add `persist-credentials: false`
   to the is-compatible checkout (clears the two new zizmor code-scanning alerts)
+- Remove the dead commented-out gh-pages publish-report job from `ci.yml`; its
+  `deploy-report-pages` pin references a tag that no longer exists upstream
 
 ## v2.2.0 (2026-04-21)
 
