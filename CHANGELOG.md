@@ -45,6 +45,45 @@ All changes noted here.
 - Group all Renovate updates into a single weekly PR (`groupName: "all dependencies"`);
   previously only non-major (patch/minor) updates were grouped, so major updates opened
   individual PRs. Security alerts and lockfile maintenance remain separate.
+- Update `@grafana/create-plugin` scaffold from v7.6.0 to v10.2.2
+  - Migrate Jest to v30 with `jest-canvas-mock` and an IntersectionObserver stub
+  - Update `@grafana/eslint-config` to v10; swap `@stylistic/eslint-plugin-ts` for
+    `@stylistic/eslint-plugin`
+  - Replace the inline sign script with the `@grafana/sign-plugin` devDependency
+  - Replace `eslint-webpack-plugin` with `diagnostics-webpack-plugin`
+- Bump `packageManager` to `pnpm@12.30.1` and move pnpm settings to `pnpm-workspace.yaml`
+  (pnpm 11+ ignores `.npmrc`): allow exotic subdependencies for `@grafana/ui`'s
+  `react-data-grid` git dependency, hoist patterns, and `allowBuilds` decisions;
+  restore the `immutable` and `serialize-javascript` CVE overrides there as well
+- Remove unused `tsc`, `yarn`, and `pnpm` dependencies (the deprecated `tsc` stub
+  shadowed the real TypeScript compiler binary in `node_modules/.bin`)
+- Bump `grafana/plugin-actions/e2e-version` pin to v4.0.1 (Grafana OSS images);
+  drop the `skip-grafana-react-19-preview-image` input it no longer declares
+- Update AGENTS.md: e2e image matrix description and pnpm settings location
+- Remove legacy `.npmrc`: pnpm 12 ignores the rc file, and the hoist patterns
+  it carried now live in `pnpm-workspace.yaml`
+- Bump `@playwright/test` + `playwright` to v1.66.1: GitHub's `ubuntu-latest`
+  runners moved to Ubuntu 26.04, which Playwright ≤1.60 cannot install Chromium
+  on (microsoft/playwright#40117, support added in 1.61)
+- Default the local Docker Grafana version to 12.4.17 in `docker-compose.yaml`
+  (the `.config/` base default 12.2.0 is below the plugin's `>=12.3.0` Grafana
+  dependency); CI still pins the version per matrix entry via `GRAFANA_VERSION`
+- Ignore Playwright `test-results/` and `playwright-report/` output directories
+- Fix e2e option-switch locators for Grafana 13: the `label[for]` id convention
+  dropped the plugin-id prefix (12.x `<plugin-id>-<path>`, 13.x bare `<path>`);
+  match switches by option name text instead. Verified locally against Grafana
+  12.4.17 and 13.4.0
+- Correct the stale `grafanaDependency` value in AGENTS.md (`>=10.0.0` → `>=12.3.0`)
+- Bump GitHub Actions pins across all workflows to their latest releases,
+  including majors (checkout v7, setup-node v7, cache v6, setup-go v7,
+  golangci-lint-action v10, build-plugin v2, create-plugin-update v3); release
+  notes verified as runtime/ESM changes with unchanged action inputs
+- Run CI on Node 26 (`.nvmrc`, `ci.yml`, `is-compatible.yml`) to match `mise.toml`
+- Refresh the AGENTS.md workflow table: drop removed workflows, correct triggers
+- Scope the release-please App token permissions and add `persist-credentials: false`
+  to the is-compatible checkout (clears the two new zizmor code-scanning alerts)
+- Remove the dead commented-out gh-pages publish-report job from `ci.yml`; its
+  `deploy-report-pages` pin references a tag that no longer exists upstream
 
 ## v2.2.0 (2026-04-21)
 

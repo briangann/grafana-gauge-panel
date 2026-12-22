@@ -35,9 +35,13 @@ test.describe('gauge panel — edit-mode interactions', () => {
     expect(initialCount).toBeGreaterThan(0);
 
     // Grafana renders a <label> over the hidden switch input; clicking the
-    // input is intercepted by the label, so target the label directly.
+    // input is intercepted by the label, so target the label directly. The
+    // id/for convention changed across majors (12.x prefixes the plugin id,
+    // 13.x uses the bare option path), so match by the option name text,
+    // which module.ts owns.
     const showValueLabel = panelEditPage.ctx.page
-      .locator('label[for="briangann-gauge-panel-showValue"]')
+      .locator('label')
+      .filter({ hasText: 'Show Value on Gauge' })
       .first();
     await expect(showValueLabel).toBeVisible();
     await showValueLabel.click();
@@ -68,7 +72,8 @@ test.describe('gauge panel — edit-mode interactions', () => {
     await panelEditPage.collapseSection('Thresholds');
 
     const thresholdLabel = panelEditPage.ctx.page
-      .locator('label[for="briangann-gauge-panel-showThresholdBandOnGauge"]')
+      .locator('label')
+      .filter({ hasText: 'Show Threshold Band On Gauge' })
       .first();
     await expect(thresholdLabel).toBeVisible();
     await thresholdLabel.click();

@@ -28,6 +28,8 @@ work/
 ci/
 e2e-results/
 playwright/
+playwright-report/
+test-results/
 **/cypress/videos
 **/cypress/report.json
 

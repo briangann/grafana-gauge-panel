@@ -204,13 +204,15 @@ Outputs an AMD module compatible with Grafana's plugin system.
 - Language: TypeScript + React 18 (functional components only).
 - Visualization: D3.js v7 (+ `d3-scale`, `d3-ease`).
 - Styling: `@emotion/css` with Grafana's `useStyles2(getStyles)` pattern.
-- Package manager: `pnpm` v8.9.2+ (pinned via `packageManager` in `package.json`).
+- Package manager: `pnpm` v12 (pinned via `packageManager` in `package.json`). pnpm 11+
+  reads project settings (hoisting, overrides, build-script decisions) from
+  `pnpm-workspace.yaml`, not `.npmrc` or `package.json`.
 - Runtime: Node >= 24 (`engines.node`). Do not drift `@types/node` past the major we
   support.
 - Build: Webpack (from `.config/webpack/`), SWC → ES2015, AMD output. Grafana runtime libs
   (`@grafana/data`, `@grafana/ui`, `@grafana/runtime`, `react`, `@emotion/css`, `d3`) are
   externals.
-- Deployment target: Grafana panel plugin (`grafanaDependency: ">=10.0.0"`).
+- Deployment target: Grafana panel plugin (`grafanaDependency: ">=12.3.0"`).
 
 ### Commands
 
@@ -308,6 +310,10 @@ be installed on this repository.
 - **E2E details:** uses `@grafana/plugin-e2e` with Playwright; auth project stores admin
   session, chromium project reuses it. Base URL defaults to `http://localhost:3000`
   (override with `GRAFANA_URL`).
+- **Local e2e loop:** `docker compose up --build -d` (mounts `dist/`; Grafana version
+  defaults to 12.4.17, override with `GRAFANA_VERSION`), wait for `/api/health` to
+  return 200, then `pnpm e2e`. Keep the container running between iterations —
+  rebuilding `dist/` (e.g. `pnpm dev`) is enough; no container restart needed.
 
 ### Layout
 
@@ -363,13 +369,11 @@ be installed on this repository.
 | ------------------------ | ---------------------------- | ------------------------------------------------ |
 | CI                       | `ci.yml`                     | Push to `main`, PRs to `main`                    |
 | Lint GitHub Actions      | `lint-actions.yml`           | PRs and pushes that touch `.github/workflows/**` |
-| Release                  | `release.yml`                | `workflow_dispatch`                              |
-| Release Please           | `release-please.yml`         | `workflow_dispatch`                              |
-| Version Bump & Changelog | `version-bump-changelog.yml` | `workflow_dispatch`                              |
+| Release                  | `release.yml`                | Push on `v*` tags                                |
+| Release Please           | `release-please.yml`         | Push to `main`                                   |
 | Compatibility Check      | `is-compatible.yml`          | `workflow_dispatch`                              |
 | Bundle Stats             | `bundle-stats.yml`           | PRs                                              |
 | Coverage Report          | `coverage.yml`               | PRs                                              |
-| PR File Changes          | `pr-files.yml`               | PRs                                              |
 | Create Plugin Update     | `cp-update.yml`              | `workflow_dispatch`, monthly cron                |
 
 The CI pipeline (`ci.yml`) is an inline workflow (not a reusable workflow call) with three
@@ -378,8 +382,9 @@ jobs:
 1. **build** — pnpm install, typecheck, lint, unit tests, production build, plugin signing,
    packaging, validation. Conditionally builds/tests the Go backend if `Magefile.go`
    exists.
-2. **resolve-versions** — uses `grafana/plugin-actions/e2e-version` to resolve the Grafana
-   image matrix (includes `grafana-dev` and the React 19 preview).
+2. **resolve-versions** — uses `grafana/plugin-actions/e2e-version` (v4) to resolve the Grafana
+   image matrix: stable minors satisfying `grafanaDependency` plus `nightly`, all from the OSS
+   `grafana` image. The React 19 preview image is no longer part of the matrix.
 3. **playwright-tests** — runs Playwright e2e tests against each resolved Grafana version
    in a Docker Compose environment. Uploads test reports as artifacts.
 
@@ -443,11 +448,13 @@ Check CI status with `gh pr checks <PR-number>`.
     `@grafana/plugin-e2e`. Resolves to
     `data-testid Panel editor option pane field input <label>` — Grafana's officially
     supported selector.
-  - **Grafana ≥ 12.0.0:** `label[for="<plugin-id>-<option-path>"]` (with `.first()`) also
-    works. The `for` attribute is built from values we own (`plugin.json` `id` + option
-    `path` in `module.ts`), so it's stable on 12+ without writing a custom editor
-    wrapper. Do **not** rely on this selector below Grafana 12 — on 10.x and 11.x the
-    option pane renders without that id convention and the label is not found.
+  - **Option switches across majors:** do not anchor on the `label[for]` id — the
+    convention changed between majors (12.x: `<plugin-id>-<option-path>`, 13.x: bare
+    `<option-path>`). Match the label by the option `name` text from `module.ts`, which
+    we own: `page.locator('label').filter({ hasText: '<option name>' })`, and click the
+    label — Grafana renders a label overlay that intercepts clicks on the input. Below
+    Grafana 12 the pane has no stable id convention; gate such tests with
+    `gte(grafanaVersion, '12.3.0')`.
 - **Always gate edit-mode interaction tests on a Grafana version floor** via
   `test.skip(!gte(grafanaVersion, '<floor>'), '…')` in a describe-level `beforeEach`.
   Panel-editor chrome (Options group aria labels, option-id attributes, portal layout)
@@ -535,7 +542,11 @@ Y"). If an existing line already covers the correction, tighten it instead of ad
 one. Remove lines when the underlying issue goes away (model upgrades, refactors, process
 changes).
 
-- (empty)
+- When the edit tool reports an approximate line match, re-read the region and diff the file against
+  its pre-edit revision before committing — a fuzzy match once split a YAML workflow step into two
+  list items, breaking actionlint and GitHub workflow parsing
+- Prefer local verification (`uvx zizmor`, `markdownlint-cli2`, `pnpm spellcheck`) over pushing
+  workflow/docs changes to CI; batch pushes so one CI run covers them — CI watch loops are slow
 
 ---
 
