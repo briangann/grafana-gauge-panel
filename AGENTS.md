@@ -204,7 +204,9 @@ Outputs an AMD module compatible with Grafana's plugin system.
 - Language: TypeScript + React 18 (functional components only).
 - Visualization: D3.js v7 (+ `d3-scale`, `d3-ease`).
 - Styling: `@emotion/css` with Grafana's `useStyles2(getStyles)` pattern.
-- Package manager: `pnpm` v8.9.2+ (pinned via `packageManager` in `package.json`).
+- Package manager: `pnpm` v12 (pinned via `packageManager` in `package.json`). pnpm 11+
+  reads project settings (hoisting, overrides, build-script decisions) from
+  `pnpm-workspace.yaml`, not `.npmrc` or `package.json`.
 - Runtime: Node >= 24 (`engines.node`). Do not drift `@types/node` past the major we
   support.
 - Build: Webpack (from `.config/webpack/`), SWC → ES2015, AMD output. Grafana runtime libs
@@ -378,8 +380,9 @@ jobs:
 1. **build** — pnpm install, typecheck, lint, unit tests, production build, plugin signing,
    packaging, validation. Conditionally builds/tests the Go backend if `Magefile.go`
    exists.
-2. **resolve-versions** — uses `grafana/plugin-actions/e2e-version` to resolve the Grafana
-   image matrix (includes `grafana-dev` and the React 19 preview).
+2. **resolve-versions** — uses `grafana/plugin-actions/e2e-version` (v4) to resolve the Grafana
+   image matrix: stable minors satisfying `grafanaDependency` plus `nightly`, all from the OSS
+   `grafana` image. The React 19 preview image is no longer part of the matrix.
 3. **playwright-tests** — runs Playwright e2e tests against each resolved Grafana version
    in a Docker Compose environment. Uploads test reports as artifacts.
 

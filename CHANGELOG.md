@@ -45,6 +45,21 @@ All changes noted here.
 - Group all Renovate updates into a single weekly PR (`groupName: "all dependencies"`);
   previously only non-major (patch/minor) updates were grouped, so major updates opened
   individual PRs. Security alerts and lockfile maintenance remain separate.
+- Update `@grafana/create-plugin` scaffold from v7.6.0 to v10.2.2
+  - Migrate Jest to v30 with `jest-canvas-mock` and an IntersectionObserver stub
+  - Update `@grafana/eslint-config` to v10; swap `@stylistic/eslint-plugin-ts` for
+    `@stylistic/eslint-plugin`
+  - Replace the inline sign script with the `@grafana/sign-plugin` devDependency
+  - Replace `eslint-webpack-plugin` with `diagnostics-webpack-plugin`
+- Bump `packageManager` to `pnpm@12.30.1` and move pnpm settings to `pnpm-workspace.yaml`
+  (pnpm 11+ ignores `.npmrc`): allow exotic subdependencies for `@grafana/ui`'s
+  `react-data-grid` git dependency, hoist patterns, and `allowBuilds` decisions;
+  restore the `immutable` and `serialize-javascript` CVE overrides there as well
+- Remove unused `tsc`, `yarn`, and `pnpm` dependencies (the deprecated `tsc` stub
+  shadowed the real TypeScript compiler binary in `node_modules/.bin`)
+- Bump `grafana/plugin-actions/e2e-version` pin to v4.0.1 (Grafana OSS images);
+  drop the `skip-grafana-react-19-preview-image` input it no longer declares
+- Update AGENTS.md: e2e image matrix description and pnpm settings location
 
 ## v2.2.0 (2026-04-21)
 

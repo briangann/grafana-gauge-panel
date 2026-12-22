@@ -1,0 +1,29 @@
+# CVE pinning for transitive dependencies (moved from package.json
+# "pnpm.overrides", which pnpm 12 no longer reads).
+overrides:
+  immutable: ^5.1.5
+  serialize-javascript: ^7.0.3
+
+# pnpm 11+ blocks exotic (git/tarball) subdependencies by default.
+# @grafana/ui depends on react-data-grid via a grafana fork GitHub tarball,
+# so transitive exotic sources must be allowed for installs to resolve.
+blockExoticSubdeps: false
+
+# pnpm 12 reads settings from this file, not .npmrc. Mirror the hoist
+# patterns the repo relied on: eslint/prettier plugins, all @types packages
+# (d3 sub-package types like @types/d3-ease arrive transitively), and
+# @emotion packages so the IDE TypeScript server resolves them.
+publicHoistPattern:
+  - '*eslint*'
+  - '*prettier*'
+  - '@types/*'
+  - '@emotion/*'
+
+# pnpm 11+ fails installs when packages ship unreviewed build scripts and no
+# decision is recorded. None of these need one here: @swc/core and
+# @parcel/watcher resolve prebuilt platform binaries through optional deps.
+# `false` records "do not run".
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
+  protobufjs: false
