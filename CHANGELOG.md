@@ -65,6 +65,10 @@ All changes noted here.
 - Bump `@playwright/test` + `playwright` to v1.66.1: GitHub's `ubuntu-latest`
   runners moved to Ubuntu 26.04, which Playwright ≤1.60 cannot install Chromium
   on (microsoft/playwright#40117, support added in 1.61)
+- Default the local Docker Grafana version to 12.4.17 in `docker-compose.yaml`
+  (the `.config/` base default 12.2.0 is below the plugin's `>=12.3.0` Grafana
+  dependency); CI still pins the version per matrix entry via `GRAFANA_VERSION`
+- Ignore Playwright `test-results/` and `playwright-report/` output directories
 
 ## v2.2.0 (2026-04-21)
 

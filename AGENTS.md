@@ -310,6 +310,10 @@ be installed on this repository.
 - **E2E details:** uses `@grafana/plugin-e2e` with Playwright; auth project stores admin
   session, chromium project reuses it. Base URL defaults to `http://localhost:3000`
   (override with `GRAFANA_URL`).
+- **Local e2e loop:** `docker compose up --build -d` (mounts `dist/`; Grafana version
+  defaults to 12.4.17, override with `GRAFANA_VERSION`), wait for `/api/health` to
+  return 200, then `pnpm e2e`. Keep the container running between iterations —
+  rebuilding `dist/` (e.g. `pnpm dev`) is enough; no container restart needed.
 
 ### Layout
 

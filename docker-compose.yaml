@@ -3,6 +3,11 @@ services:
     extends:
       file: .config/docker-compose-base.yaml
       service: grafana
+    build:
+      args:
+        # Local dev floor: the plugin declares grafanaDependency >=12.3.0; the
+        # .config/ base default (12.2.0) is below it. CI overrides per matrix.
+        grafana_version: ${GRAFANA_VERSION:-12.4.17}
     ports:
       - 3000:3000/tcp
     environment:
