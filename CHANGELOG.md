@@ -8,12 +8,13 @@ All changes noted here.
   when release-please creates a new release PR, and the release branch's CHANGELOG can
   be stale under `skip-changelog: true`; existing release PRs need a manual date stamp
   on `main` after the release ships (learned cutting v2.3.0)
-- Clear 47 of 51 osv-scanner findings that blocked the v2.3.0 release build: bump
+- Clear all 51 osv-scanner findings that blocked the v2.3.0 release build: bump
   12 transitive dependencies within their parents' declared ranges and pin the rest
   via overrides (`dompurify`/`papaparse` are exact-pinned by `@grafana/data`;
-  `faye-websocket`+`websocket-driver` pair-fixed for two critical findings). The
-  remaining 4 cross-major findings (`parse5`, `js-cookie`, `basic-ftp`,
-  `react-router`) need overrides that force incompatible majors — pending decision
+  `faye-websocket`+`websocket-driver` pair-fixed for two critical findings;
+  `parse5`/`js-cookie`/`basic-ftp` cross-major pins for dev-tooling chains;
+  `react-router@6` scoped to 7.x — no 6.x-line fix exists, dev-only exposure,
+  the jest suite validates the untested v5-compat pairing)
 
 ## v2.3.0 (2026-12-22)
 

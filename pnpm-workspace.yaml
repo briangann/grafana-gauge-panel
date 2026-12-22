@@ -16,6 +16,16 @@ overrides:
   # (>=0.5.1) is unbounded, so pin ^0.8.3 rather than let resolution float.
   faye-websocket: ^0.12.0
   websocket-driver: ^0.8.3
+  # cross-major pins the parents' ranges cannot reach; dev-tooling chains
+  # only (jest/jsdom, react-use cookie hooks, get-uri ftp fetching)
+  parse5: ^8.1.1
+  js-cookie: ^3.0.7
+  basic-ftp: ^6.2.1
+  # scoped: only the 6.x instance (exact-pinned by @grafana/ui's v5-compat
+  # bridge) moves; 5.3.4 is unaffected. No 6.x-line fix exists, and router 7
+  # absorbs @remix-run/router, so this forces an untested pairing — the jest
+  # suite is the detector. Dev-only exposure; never bundled.
+  "react-router@6": ^7.18.3
 
 # pnpm 11+ blocks exotic (git/tarball) subdependencies by default.
 # @grafana/ui depends on react-data-grid via a grafana fork GitHub tarball,
