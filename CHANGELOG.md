@@ -62,6 +62,9 @@ All changes noted here.
 - Update AGENTS.md: e2e image matrix description and pnpm settings location
 - Remove legacy `.npmrc`: pnpm 12 ignores the rc file, and the hoist patterns
   it carried now live in `pnpm-workspace.yaml`
+- Bump `@playwright/test` + `playwright` to v1.66.1: GitHub's `ubuntu-latest`
+  runners moved to Ubuntu 26.04, which Playwright ≤1.60 cannot install Chromium
+  on (microsoft/playwright#40117, support added in 1.61)
 
 ## v2.2.0 (2026-04-21)
 
