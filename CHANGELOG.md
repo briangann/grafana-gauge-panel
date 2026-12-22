@@ -60,6 +60,8 @@ All changes noted here.
 - Bump `grafana/plugin-actions/e2e-version` pin to v4.0.1 (Grafana OSS images);
   drop the `skip-grafana-react-19-preview-image` input it no longer declares
 - Update AGENTS.md: e2e image matrix description and pnpm settings location
+- Remove legacy `.npmrc`: pnpm 12 ignores the rc file, and the hoist patterns
+  it carried now live in `pnpm-workspace.yaml`
 
 ## v2.2.0 (2026-04-21)
 
