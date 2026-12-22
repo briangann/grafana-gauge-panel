@@ -20,6 +20,11 @@ jobs:
         with:
           client-id: ${{ secrets.RELEASE_BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_APP_PRIVATE_KEY }}
+          # Scope the installation token to exactly the App's permissions
+          # (contents + pull-requests) instead of inheriting them blanket;
+          # zizmor github-app audit requires at least one permission input.
+          permission-contents: write
+          permission-pull-requests: write
 
       - id: release
         uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4

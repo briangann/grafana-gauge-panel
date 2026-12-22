@@ -542,7 +542,11 @@ Y"). If an existing line already covers the correction, tighten it instead of ad
 one. Remove lines when the underlying issue goes away (model upgrades, refactors, process
 changes).
 
-- (empty)
+- When the edit tool reports an approximate line match, re-read the region and diff the file against
+  its pre-edit revision before committing — a fuzzy match once split a YAML workflow step into two
+  list items, breaking actionlint and GitHub workflow parsing
+- Prefer local verification (`uvx zizmor`, `markdownlint-cli2`, `pnpm spellcheck`) over pushing
+  workflow/docs changes to CI; batch pushes so one CI run covers them — CI watch loops are slow
 
 ---
 

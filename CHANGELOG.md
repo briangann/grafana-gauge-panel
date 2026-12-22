@@ -80,6 +80,8 @@ All changes noted here.
   notes verified as runtime/ESM changes with unchanged action inputs
 - Run CI on Node 26 (`.nvmrc`, `ci.yml`, `is-compatible.yml`) to match `mise.toml`
 - Refresh the AGENTS.md workflow table: drop removed workflows, correct triggers
+- Scope the release-please App token permissions and add `persist-credentials: false`
+  to the is-compatible checkout (clears the two new zizmor code-scanning alerts)
 
 ## v2.2.0 (2026-04-21)
 
