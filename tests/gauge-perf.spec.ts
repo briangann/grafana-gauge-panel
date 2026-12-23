@@ -19,7 +19,9 @@ import type { Route } from '@playwright/test';
  */
 
 const SEED = 42;
-const UPDATE_COUNT = 100;
+// 100 updates is the committed baseline; raise via GAUGE_PERF_UPDATES for
+// function-level attribution with statistical resolution (profiler runs).
+const UPDATE_COUNT = Number(process.env.GAUGE_PERF_UPDATES ?? '100');
 const CHUNK_SIZE = 20;
 // Gap between mutation bursts. Clicking while the previous query is still in
 // flight makes Grafana silently drop the refresh, so burst-end timing (see
