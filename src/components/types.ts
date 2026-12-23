@@ -46,6 +46,9 @@ export interface GaugeOptions {
   tickLabelColor: string;
   tickMajorColor: string;
   tickMinorColor: string;
+  // Face styles
+  faceStyle?: FaceStyleId;
+
   // Gauge Radial
   gaugeRadius: number;
   pivotRadius: number;
@@ -94,6 +97,29 @@ export interface GaugeOptions {
   formatTickLabelsWithUnit: boolean;
   tickLabelFormatter?: (value: number) => FormattedValue;
 }
+
+export type FaceStyleId = 'none' | 'depth' | 'vintage' | 'chrome' | 'vu';
+
+export const FACE_STYLE_IDS: FaceStyleId[] = ['none', 'depth', 'vintage', 'chrome', 'vu'];
+
+export const FaceStyleOptions: SelectableValue[] = [
+  { value: 'none', label: 'None' },
+  { value: 'depth', label: 'Depth' },
+  { value: 'vintage', label: 'Vintage' },
+  { value: 'chrome', label: 'Chrome' },
+  { value: 'vu', label: 'VU' },
+];
+
+// Schema defaults for the colors a styled face can own; module.ts registration and
+// face_styles.tsx override resolution both read these so there is one source of truth.
+export const FACE_COLOR_DEFAULTS = {
+  tickMajorColor: '#0099CC',
+  tickMinorColor: '#000000',
+  tickLabelColor: '#000000',
+  unitsLabelColor: '#000000',
+  needleColor: '#0099cc',
+  pivotColor: '#999999',
+};
 
 export enum FontFamilies {
   ARIAL = 'Arial',
