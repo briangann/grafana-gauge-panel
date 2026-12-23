@@ -38,6 +38,8 @@ All changes noted here.
   on slow (kiosk) hardware left the needle visibly stuck at the zero angle for several
   frames while the rest of the gauge was already rendered at the correct value
 
+- Cut releases on demand: release-please now runs only on workflow_dispatch
+
 ## v2.3.0 (2026-12-22)
 
 ### Maintenance
