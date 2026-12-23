@@ -4,6 +4,7 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Document the industrial needle style and the hub cap metal rule in the README
 - Wire the needle style option into gauge rendering; classic stays the default
 - Render the industrial needle: tapered blade, spade tail, metal hub cap
 - Add the needleStyle select (Classic/Industrial) to the needle options
