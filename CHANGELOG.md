@@ -4,6 +4,7 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Add the needleStyle select (Classic/Industrial) to the needle options
 - Add face-style palette module with style-owned color tables and override resolution
 - Register the faceStyle select (None/Depth/Vintage/Chrome/VU) in the options editor
 - Render face styles behind the gauge; styled faces replace the threshold background tint

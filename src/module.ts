@@ -10,6 +10,8 @@ import {
   FontSizes,
   GaugeOptions,
   MarkerOptions,
+  NEEDLE_STYLE_DEFAULT,
+  NEEDLE_STYLE_OPTIONS,
   OperatorOptions,
 } from 'components/types';
 import { PanelMigrationHandler } from './migrations';
@@ -155,6 +157,18 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         defaultValue: FontSizes[14].value,
         settings: {
           options: FontSizes,
+        },
+      })
+
+      // needleStyle
+      .addSelect({
+        name: 'Needle Style',
+        path: 'needleStyle',
+        description: 'Classic stroked needle, or the industrial blade with metal hub cap',
+        category: ['Needle Options'],
+        defaultValue: NEEDLE_STYLE_DEFAULT,
+        settings: {
+          options: NEEDLE_STYLE_OPTIONS,
         },
       })
 
@@ -393,8 +407,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
       .addNumberInput({
         name: 'Display Name Y-Offset (Vertical)',
         path: 'titleYOffset',
-        description:
-          'Adjust the display name up or down the Y-Axis, use negative value to move up, positive for down',
+        description: 'Adjust the display name up or down the Y-Axis, use negative value to move up, positive for down',
         defaultValue: 0,
         settings: {
           integer: true,
