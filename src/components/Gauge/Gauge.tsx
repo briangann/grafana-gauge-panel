@@ -5,7 +5,7 @@ import { scaleLinear } from 'd3';
 import { useStyles2, useTheme2 } from '@grafana/ui';
 import { getActiveThreshold, GrafanaTheme2 } from '@grafana/data';
 
-import { GaugeOptions } from '../types';
+import { FACE_STYLE_IDS, FaceStyleId, GaugeOptions } from '../types';
 import { createNeedleMarkers, labelYCalc } from './utils';
 import { computeNeedleAngle } from './needle_utils';
 import {
@@ -19,6 +19,14 @@ import {
   scaleLabelFontSize,
 } from './gauge_render';
 import { getWrapperStyles, getSVGStyles } from './gauge_styles';
+import {
+  facePaletteFor,
+  makeFaceStyleIds,
+  renderFaceStyleDefs,
+  renderGlassOverlay,
+  renderStyledCircleGroup,
+  resolveFaceColors,
+} from './face_styles';
 import { useGaugeDimensions } from './useGaugeDimensions';
 import { useTickComputations } from './useTickComputations';
 import { useNeedleAnimation } from './useNeedleAnimation';
@@ -29,6 +37,21 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
   const svgStyles = useStyles2(getSVGStyles);
   const needleId = useId();
   const theme2 = useTheme2();
+  const faceStyle: FaceStyleId =
+    options.faceStyle && FACE_STYLE_IDS.includes(options.faceStyle) ? options.faceStyle : 'none';
+  const rawStyleId = useId();
+  const styleIds = useMemo(() => makeFaceStyleIds(rawStyleId.replace(/:/g, '')), [rawStyleId]);
+
+  const facePalette = useMemo(
+    () =>
+      facePaletteFor(faceStyle, theme2.isLight, {
+        outerEdgeColor: options.outerEdgeColor,
+        innerColor: options.innerColor,
+      }),
+    [faceStyle, theme2, options.outerEdgeColor, options.innerColor]
+  );
+
+  const faceColors = useMemo(() => resolveFaceColors(faceStyle, options), [faceStyle, options]);
 
   const {
     SVGSize,
@@ -150,7 +173,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
         options.markerStartShape,
         options.markerEndEnabled,
         options.markerStartEnabled,
-      options.needleColor,
+      faceColors.needleColor,
       needleWidth,
       theme2,
       initialNeedleTransform
@@ -166,7 +189,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
       options.markerStartShape,
       options.markerEndEnabled,
       options.markerStartEnabled,
-      options.needleColor,
+      faceColors.needleColor,
       needleWidth,
       theme2,
       initialNeedleTransform,
@@ -204,47 +227,65 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
     if (options.showThresholdStateOnValue && options.displayValue !== null && options.thresholds) {
       return getActiveThreshold(options.displayValue, options.thresholds.steps).color;
     }
-    return options.unitsLabelColor;
-  }, [options.showThresholdStateOnValue, options.displayValue, options.thresholds, options.unitsLabelColor]);
+    return faceColors.unitsLabelColor;
+  }, [options.showThresholdStateOnValue, options.displayValue, options.thresholds, faceColors.unitsLabelColor]);
 
   const titleColor = useMemo(() => {
     if (options.showThresholdStateOnTitle && options.displayValue !== null && options.thresholds) {
       return getActiveThreshold(options.displayValue, options.thresholds.steps).color;
     }
-    return options.unitsLabelColor;
-  }, [options.showThresholdStateOnTitle, options.displayValue, options.thresholds, options.unitsLabelColor]);
+    return faceColors.unitsLabelColor;
+  }, [options.showThresholdStateOnTitle, options.displayValue, options.thresholds, faceColors.unitsLabelColor]);
 
-  const circleGroup = useMemo(
-    () =>
-      renderCircleGroup(
+  const faceStyleDefs = useMemo(
+    () => (faceStyle === 'none' ? null : renderFaceStyleDefs(faceStyle, styleIds, facePalette)),
+    [faceStyle, styleIds, facePalette]
+  );
+
+  const circleGroup = useMemo(() => {
+    if (faceStyle !== 'none') {
+      return renderStyledCircleGroup(
+        styleIds,
         originX,
         originY,
         outerEdgeRadius,
         innerEdgeRadius,
-        options.innerColor,
-        options.outerEdgeColor,
-        options.pivotColor,
         options.pivotRadius,
-        options.showThresholdStateOnBackground,
-        options.displayValue ?? 0,
-        options.thresholds,
-        theme2
-      ),
-    [
-      options.innerColor,
-      options.outerEdgeColor,
-      options.pivotColor,
-      options.pivotRadius,
-      options.showThresholdStateOnBackground,
-      options.displayValue,
-      options.thresholds,
+        facePalette,
+        faceColors
+      );
+    }
+    return renderCircleGroup(
       originX,
       originY,
       outerEdgeRadius,
       innerEdgeRadius,
-      theme2,
-    ]
-  );
+      options.innerColor,
+      options.outerEdgeColor,
+      faceColors.pivotColor,
+      options.pivotRadius,
+      options.showThresholdStateOnBackground,
+      options.displayValue ?? 0,
+      options.thresholds,
+      theme2
+    );
+  }, [
+    options.innerColor,
+    options.outerEdgeColor,
+    options.pivotRadius,
+    options.showThresholdStateOnBackground,
+    options.displayValue,
+    options.thresholds,
+    originX,
+    originY,
+    outerEdgeRadius,
+    innerEdgeRadius,
+    theme2,
+    faceStyle,
+    styleIds,
+    facePalette,
+    faceColors,
+  ]);
 
   const thresholdBands = useMemo(
     () =>
@@ -287,15 +328,15 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
         tickPathsMin,
         tickWidthMajorCalc,
         tickWidthMinorCalc,
-        options.tickMajorColor,
-        options.tickMinorColor,
+        faceColors.tickMajorColor,
+        faceColors.tickMinorColor,
         theme2
       ),
     [
       tickPathsMaj,
       tickPathsMin,
-      options.tickMinorColor,
-      options.tickMajorColor,
+      faceColors.tickMinorColor,
+      faceColors.tickMajorColor,
       tickWidthMinorCalc,
       tickWidthMajorCalc,
       theme2,
@@ -332,7 +373,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
         options.tickLabelFontSize,
         options.gaugeRadius,
         options.ticknessGaugeBasis,
-        options.tickLabelColor,
+        faceColors.tickLabelColor,
         options.tickFont,
         labelStart,
         originX,
@@ -343,7 +384,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
       tickAnglesMaj,
       formattedTickLabels,
       tickMajorLabels,
-      options.tickLabelColor,
+      faceColors.tickLabelColor,
       options.tickLabelFontSize,
       options.tickFont,
       options.gaugeRadius,
@@ -396,7 +437,10 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
     [valueColor, options.displayFormatted, options.valueFont, valueFontSize, valueLabelY, labelStart, originX, theme2]
   );
 
-  const needleMarkers = useMemo(() => createNeedleMarkers(options.needleColor, theme2), [options.needleColor, theme2]);
+  const needleMarkers = useMemo(
+    () => createNeedleMarkers(faceColors.needleColor, theme2),
+    [faceColors.needleColor, theme2]
+  );
 
   return (
     <div className={divStyles}>
@@ -408,6 +452,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
         xmlnsXlink="http://www.w3.org/1999/xlink"
         viewBox={`0,0,${SVGSize},${SVGSize}`}
       >
+        {faceStyleDefs}
         <g>
           {circleGroup}
           {thresholdBands}
@@ -415,6 +460,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
           {options.showTickLabels !== false && majorTickLabelElements}
           {needleMarkers}
           {needleElement}
+          {renderGlassOverlay(faceStyle, styleIds, originX, originY, innerEdgeRadius)}
           {titleLabel}
           {options.showValue !== false && valueLabel}
         </g>
