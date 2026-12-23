@@ -2,7 +2,7 @@
 
 All changes noted here.
 
-## v2.4.0 (unreleased)
+## v2.4.0 (2026-12-23)
 
 - Add face-style palette module with style-owned color tables and override resolution
 - Register the faceStyle select (None/Depth/Vintage/Chrome/VU) in the options editor
