@@ -17,6 +17,7 @@ All changes noted here.
 - Productize the glass overlay renderer with retuned sheen and streak intensity
 - Suppress the style sheen when a glass variant is chosen; missing values read as off
 - Document the Glass overlay option and its interaction with face styles
+- Fall back to off for glass variants outside the shipped set
   when release-please creates a new release PR, and the release branch's CHANGELOG can
 - Historically (learned cutting v2.3.0): the release-please stamper ran only when it
   created the release PR and the release branch could carry a stale changelog, needing

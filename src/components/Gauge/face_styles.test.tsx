@@ -2,7 +2,7 @@ import React from 'react';
 
 import { render } from '@testing-library/react';
 
-import { FACE_COLOR_DEFAULTS, FACE_STYLE_IDS, GaugeOptions } from '../types';
+import { FACE_COLOR_DEFAULTS, FACE_STYLE_IDS, GaugeOptions, GlassVariant } from '../types';
 import {
   FaceStyleIds,
   facePaletteFor,
@@ -153,6 +153,11 @@ describe('renderGlassVariant', () => {
     const soft = html(renderGlassVariant('soft', ids, 100, 100, 80));
     expect(crystal).toContain('lineargradient');
     expect(soft).not.toContain('lineargradient');
+  });
+
+  it('renders nothing for a variant outside the shipped set', () => {
+    // Persisted panel JSON bypasses the type system, like the faceStyle guard.
+    expect(renderGlassVariant('frost' as GlassVariant, ids, 100, 100, 80)).toBeNull();
   });
 
   it('keeps variant gradient ids disjoint between instances', () => {

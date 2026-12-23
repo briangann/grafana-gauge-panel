@@ -409,6 +409,11 @@ export const renderGlassVariant = (
       />
     );
   }
+  if (variant !== 'smoked') {
+    // Persisted panel JSON is not type-constrained; anything outside the shipped
+    // set falls back to off instead of borrowing a look.
+    return null;
+  }
   return (
     <g pointerEvents="none">
       <defs>
