@@ -232,8 +232,10 @@ export const resolveFaceColors = (style: FaceStyleId, options: GaugeOptions): Re
     };
   }
   const table = STYLE_COLORS[style];
+  // Case-insensitive: Grafana's color picker emits lowercase hex while some schema
+  // defaults carry legacy uppercase, so re-picking a default swatch must stay "unset".
   const pick = (key: (typeof COLOR_KEYS)[number]): string =>
-    options[key] !== FACE_COLOR_DEFAULTS[key] ? options[key] : table[key];
+    options[key].toLowerCase() === FACE_COLOR_DEFAULTS[key].toLowerCase() ? table[key] : options[key];
   return {
     tickMajorColor: pick('tickMajorColor'),
     tickMinorColor: pick('tickMinorColor'),

@@ -78,6 +78,11 @@ describe('resolveFaceColors', () => {
     const opts = baseOptions({ tickLabelColor: FACE_COLOR_DEFAULTS.tickLabelColor });
     expect(resolveFaceColors('vu', opts).tickLabelColor).toBe('#2f2410');
   });
+
+  it('treats a default re-picked in the opposite hex case as unset', () => {
+    const opts = baseOptions({ tickMajorColor: '#0099cc' });
+    expect(resolveFaceColors('vu', opts).tickMajorColor).toBe('#3a2c14');
+  });
 });
 
 describe('facePaletteFor', () => {
