@@ -9,6 +9,8 @@ All changes noted here.
 - Render face styles behind the gauge; styled faces replace the threshold background tint
 - Add the vu-dark face style: pale labels on a dark dial with amber glow
 - Brighten vu-dark minor ticks so they stand out over the threshold bands
+- Document face styles, the color-override rule, and depth edge-color behavior in the README
+- Add fedropshadow to the cspell dictionary and ignore superpowers scratch docs
 - Document the release-please stamper gating in AGENTS.md §10: the stamp step only runs
   when release-please creates a new release PR, and the release branch's CHANGELOG can
   be stale under `skip-changelog: true`; existing release PRs need a manual date stamp

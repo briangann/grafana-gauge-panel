@@ -112,6 +112,26 @@ spacing values.
 | Tick Major   | Color of the major ticks (longer lines)                  |
 | Tick Minor   | Color of the minor ticks (shorter lines)                 |
 
+#### Face Styles
+
+Face styles change the bezel, dial and lighting treatment behind the gauge.
+The style palette owns the tick, label, needle and pivot colors; a color you
+change in Coloring overrides the palette for that panel.
+
+| Style   | Treatment                                               |
+| ------- | ------------------------------------------------------- |
+| None    | Flat face, colors entirely from the Coloring options    |
+| Depth   | Polished bezel and face derived from Outer Edge / Inner |
+| Vintage | Brass bezel, aged cream dial, soft vignette             |
+| Chrome  | Chrome bezel, dark dial, glass highlight                |
+| VU      | Backlit meter: warm cream dial, amber glow, glass       |
+| VU Dark | Dark dial with pale markings and a stronger amber glow  |
+
+Depth derives its bezel and face gradients from the Outer Edge and Inner
+(Face) colors, so it follows the rest of your coloring choices. Styled faces
+also replace the threshold background tint, since the styled dial takes the
+place of the tinted background.
+
 #### Radial Customization
 
 Note that many of these settings are very sensitive to the visualization since they are percentages of the radius.
