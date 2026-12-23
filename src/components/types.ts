@@ -52,6 +52,7 @@ export interface GaugeOptions {
   needleStyle?: NeedleStyleId;
   compassRose?: CompassRoseId;
   compassStarFinish?: CompassFinishId;
+  compassSouthColor?: string;
 
   // Gauge Radial
   gaugeRadius: number;

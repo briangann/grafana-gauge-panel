@@ -208,7 +208,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
         originY,
         innerEdgeRadius,
         faceColors.needleColor,
-        COMPASS_SOUTH_COLOR_DEFAULT,
+        options.compassSouthColor ?? COMPASS_SOUTH_COLOR_DEFAULT,
         needleWidth,
         initialNeedleTransform
       );
@@ -249,7 +249,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
     innerEdgeRadius,
     needleId,
     options.zeroNeedleAngle,
-    options.compassRose,
+    options.compassSouthColor,
     originX,
     originY,
     needlePathStart,
