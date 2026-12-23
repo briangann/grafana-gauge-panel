@@ -394,6 +394,32 @@ describe('Gauge', () => {
       expect(flat.container.querySelector('#minorTickMarks path')?.getAttribute('stroke-width')).toBe('1px');
     });
 
+    it('keeps exactly one sheen ellipse on vu-dark with glass off', () => {
+      const { container } = render(<Gauge {...defaultOptions} faceStyle="vu-dark" glassVariant="off" />);
+      expect(container.querySelectorAll('ellipse').length).toBe(1);
+    });
+
+    it('suppresses the style sheen when a variant is chosen', () => {
+      const { container } = render(<Gauge {...defaultOptions} faceStyle="vu-dark" glassVariant="rim" />);
+      expect(container.querySelectorAll('ellipse').length).toBe(0);
+      expect(container.querySelector('circle[fill="none"]')).not.toBeNull();
+    });
+
+    it('treats a missing glassVariant as off', () => {
+      const legacy = render(<Gauge {...defaultOptions} faceStyle="vu-dark" />);
+      const explicit = render(<Gauge {...defaultOptions} faceStyle="vu-dark" glassVariant="off" />);
+      // useId prefixes differ per instance, so compare glass structure instead of markup.
+      const variantDefs = (container: HTMLElement): string[] =>
+        Array.from(container.querySelectorAll('[id]'))
+          .map((el) => el.id)
+          .filter((id) => /-(exp|streak|smoke)$/.test(id));
+      expect(variantDefs(legacy.container)).toEqual([]);
+      expect(variantDefs(legacy.container)).toEqual(variantDefs(explicit.container));
+      expect(legacy.container.querySelectorAll('ellipse').length).toBe(
+        explicit.container.querySelectorAll('ellipse').length
+      );
+    });
+
     it('collapses unknown styles to flat', () => {
       // Simulates a persisted legacy value the type system no longer allows.
       const html = markup({ faceStyle: 'vu-cool' as unknown as GaugeOptions['faceStyle'] });

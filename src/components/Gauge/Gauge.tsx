@@ -41,6 +41,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
   const theme2 = useTheme2();
   const faceStyle: FaceStyleId =
     options.faceStyle && FACE_STYLE_IDS.includes(options.faceStyle) ? options.faceStyle : 'none';
+  const glassVariant = options.glassVariant ?? 'off';
   const rawStyleId = useId();
   const styleIds = useMemo(() => makeFaceStyleIds(rawStyleId.replace(/:/g, '')), [rawStyleId]);
 
@@ -462,8 +463,8 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
           {options.showTickLabels !== false && majorTickLabelElements}
           {needleMarkers}
           {needleElement}
-          {renderGlassOverlay(faceStyle, styleIds, originX, originY, innerEdgeRadius)}
-          {renderGlassVariant(options.glassVariant ?? 'off', styleIds, originX, originY, innerEdgeRadius)}
+          {glassVariant === 'off' && renderGlassOverlay(faceStyle, styleIds, originX, originY, innerEdgeRadius)}
+          {renderGlassVariant(glassVariant, styleIds, originX, originY, innerEdgeRadius)}
           {titleLabel}
           {options.showValue !== false && valueLabel}
         </g>
