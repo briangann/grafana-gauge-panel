@@ -39,6 +39,7 @@ All changes noted here.
   frames while the rest of the gauge was already rendered at the correct value
 
 - Cut releases on demand: release-please now runs only on workflow_dispatch
+- Sync and stamp the release PR changelog on every dispatch, not only when the PR is created
 
 ## v2.3.0 (2026-12-22)
 
