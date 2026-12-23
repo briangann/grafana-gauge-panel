@@ -98,9 +98,9 @@ export interface GaugeOptions {
   tickLabelFormatter?: (value: number) => FormattedValue;
 }
 
-export type FaceStyleId = 'none' | 'depth' | 'vintage' | 'chrome' | 'vu';
+export type FaceStyleId = 'none' | 'depth' | 'vintage' | 'chrome' | 'vu' | 'vu-dark';
 
-export const FACE_STYLE_IDS: FaceStyleId[] = ['none', 'depth', 'vintage', 'chrome', 'vu'];
+export const FACE_STYLE_IDS: FaceStyleId[] = ['none', 'depth', 'vintage', 'chrome', 'vu', 'vu-dark'];
 
 export const FaceStyleOptions: SelectableValue[] = [
   { value: 'none', label: 'None' },
@@ -108,6 +108,7 @@ export const FaceStyleOptions: SelectableValue[] = [
   { value: 'vintage', label: 'Vintage' },
   { value: 'chrome', label: 'Chrome' },
   { value: 'vu', label: 'VU' },
+  { value: 'vu-dark', label: 'VU Dark' },
 ];
 
 // Schema defaults for the colors a styled face can own; module.ts registration and

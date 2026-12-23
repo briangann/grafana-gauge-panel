@@ -133,6 +133,28 @@ const vuPalette = (isLight: boolean): FacePalette => ({
   glow: { color: '#ffb54d', opacity: isLight ? 0.35 : 0.5, std: 7 },
 });
 
+const VU_DARK_PALETTE: FacePalette = {
+  bezelStops: [
+    { offset: '0%', color: '#6e5527' },
+    { offset: '50%', color: '#4a3a1e' },
+    { offset: '100%', color: '#2a2010' },
+  ],
+  faceStops: [
+    { offset: '0%', color: '#322a1c' },
+    { offset: '70%', color: '#241e12' },
+    { offset: '100%', color: '#171208' },
+  ],
+  vignetteStops: [
+    { offset: '65%', color: 'rgba(0,0,0,0)' },
+    { offset: '100%', color: 'rgba(0,0,0,0.45)' },
+  ],
+  glassStops: [
+    { offset: '0%', color: 'rgba(255,255,255,0.16)' },
+    { offset: '60%', color: 'rgba(255,255,255,0)' },
+  ],
+  glow: { color: '#ffb54d', opacity: 0.55, std: 8 },
+};
+
 export const facePaletteFor = (
   style: FaceStyleId,
   isLight: boolean,
@@ -147,12 +169,14 @@ export const facePaletteFor = (
       return CHROME_PALETTE;
     case 'vu':
       return vuPalette(isLight);
+    case 'vu-dark':
+      return VU_DARK_PALETTE;
     default:
       return EMPTY_PALETTE;
   }
 };
 
-const STYLE_COLORS: Record<'vintage' | 'chrome' | 'vu', ResolvedFaceColors> = {
+const STYLE_COLORS: Record<'vintage' | 'chrome' | 'vu' | 'vu-dark', ResolvedFaceColors> = {
   vintage: {
     tickMajorColor: '#3d2e1e',
     tickMinorColor: '#5a4632',
@@ -176,6 +200,14 @@ const STYLE_COLORS: Record<'vintage' | 'chrome' | 'vu', ResolvedFaceColors> = {
     unitsLabelColor: '#2f2410',
     needleColor: '#b03a2e',
     pivotColor: '#4a3b28',
+  },
+  'vu-dark': {
+    tickMajorColor: '#e8d9b0',
+    tickMinorColor: '#b09a6a',
+    tickLabelColor: '#f0e6cc',
+    unitsLabelColor: '#f0e6cc',
+    needleColor: '#ffb54d',
+    pivotColor: '#8a6d3b',
   },
 };
 
@@ -307,7 +339,7 @@ export const renderGlassOverlay = (
   originY: number,
   innerEdgeRadius: number
 ): React.ReactElement | null => {
-  if (style !== 'chrome' && style !== 'vu') {
+  if (style !== 'chrome' && style !== 'vu' && style !== 'vu-dark') {
     return null;
   }
   return (

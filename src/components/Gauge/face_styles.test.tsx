@@ -57,6 +57,17 @@ describe('resolveFaceColors', () => {
     });
   });
 
+  it('resolves the vu-dark table when every color is at its schema default', () => {
+    expect(resolveFaceColors('vu-dark', baseOptions())).toEqual({
+      tickMajorColor: '#e8d9b0',
+      tickMinorColor: '#b09a6a',
+      tickLabelColor: '#f0e6cc',
+      unitsLabelColor: '#f0e6cc',
+      needleColor: '#ffb54d',
+      pivotColor: '#8a6d3b',
+    });
+  });
+
   it('lets an explicitly customized color override the vu table', () => {
     const resolved = resolveFaceColors('vu', baseOptions({ tickLabelColor: '#123456' }));
     expect(resolved.tickLabelColor).toBe('#123456');
@@ -108,7 +119,7 @@ describe('style defs and glass', () => {
         html(renderFaceStyleDefs(style, ids, facePaletteFor(style, false, EDGE_COLORS)))
       ).toContain('<defs');
     }
-    // jsdom serializes SVG tag names lowercase in innerHTML.
+    // Rendered outside an <svg> root these land in the HTML namespace, which serializes lowercase.
     const vuHtml = html(renderFaceStyleDefs('vu', ids, facePaletteFor('vu', false, EDGE_COLORS)));
     expect(vuHtml).toContain('fedropshadow');
   });
@@ -116,6 +127,7 @@ describe('style defs and glass', () => {
   it('renders the glass highlight only for chrome and vu', () => {
     expect(renderGlassOverlay('chrome', ids, 50, 50, 40)).not.toBe(null);
     expect(renderGlassOverlay('vu', ids, 50, 50, 40)).not.toBe(null);
+    expect(renderGlassOverlay('vu-dark', ids, 50, 50, 40)).not.toBe(null);
     expect(renderGlassOverlay('depth', ids, 50, 50, 40)).toBe(null);
     expect(renderGlassOverlay('vintage', ids, 50, 50, 40)).toBe(null);
     expect(renderGlassOverlay('none', ids, 50, 50, 40)).toBe(null);
@@ -124,6 +136,6 @@ describe('style defs and glass', () => {
 
 describe('FACE_STYLE_IDS', () => {
   it('pins the shipped style set', () => {
-    expect(FACE_STYLE_IDS).toEqual(['none', 'depth', 'vintage', 'chrome', 'vu']);
+    expect(FACE_STYLE_IDS).toEqual(['none', 'depth', 'vintage', 'chrome', 'vu', 'vu-dark']);
   });
 });
