@@ -19,7 +19,6 @@ All changes noted here.
 - Document the Glass overlay option and its interaction with face styles
 - Fall back to off for glass variants outside the shipped set
 - Embed face style screenshots in the README Face Styles section
-  when release-please creates a new release PR, and the release branch's CHANGELOG can
 - Historically (learned cutting v2.3.0): the release-please stamper ran only when it
   created the release PR and the release branch could carry a stale changelog, needing
   a manual date stamp after the release; this round's sync+stamp supersedes that
