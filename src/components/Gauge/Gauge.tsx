@@ -25,6 +25,7 @@ import {
   makeFaceStyleIds,
   renderFaceStyleDefs,
   renderGlassOverlay,
+  renderGlassVariant,
   renderStyledCircleGroup,
   resolveFaceColors,
 } from './face_styles';
@@ -462,6 +463,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
           {needleMarkers}
           {needleElement}
           {renderGlassOverlay(faceStyle, styleIds, originX, originY, innerEdgeRadius)}
+          {renderGlassVariant(options.glassVariant ?? 'off', styleIds, originX, originY, innerEdgeRadius)}
           {titleLabel}
           {options.showValue !== false && valueLabel}
         </g>
