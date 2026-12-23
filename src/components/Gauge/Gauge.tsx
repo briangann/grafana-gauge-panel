@@ -5,13 +5,14 @@ import { scaleLinear } from 'd3';
 import { useStyles2, useTheme2 } from '@grafana/ui';
 import { getActiveThreshold, GrafanaTheme2 } from '@grafana/data';
 
-import { FACE_STYLE_IDS, FaceStyleId, GaugeOptions } from '../types';
+import { FACE_STYLE_IDS, FaceStyleId, GaugeOptions, NEEDLE_STYLE_DEFAULT } from '../types';
 import { createNeedleMarkers, labelYCalc } from './utils';
 import { computeNeedleAngle } from './needle_utils';
 import {
   renderCircleGroup,
   renderMajorTickLabels,
   renderNeedle,
+  renderNeedleIndustrial,
   renderThresholdBands,
   renderTicks,
   renderTitleLabel,
@@ -125,22 +126,23 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
     return `rotate(${angle},${originX},${originY})`;
   });
 
-  const { tickAnglesMaj, tickAnglesMin, tickMajorLabels, tickPathsMaj, tickPathsMin, ticksClamped } = useTickComputations({
-    minValue: options.minValue,
-    maxValue: options.maxValue,
-    zeroTickAngle: options.zeroTickAngle,
-    maxTickAngle: options.maxTickAngle,
-    tickSpacingMajor: options.tickSpacingMajor,
-    tickSpacingMinor: options.tickSpacingMinor,
-    tickMaps: options.tickMapConfig.tickMaps,
-    valueScale,
-    originX,
-    originY,
-    tickStartMaj,
-    tickStartMin,
-    tickLengthMaj: options.tickLengthMaj,
-    tickLengthMin: options.tickLengthMin,
-  });
+  const { tickAnglesMaj, tickAnglesMin, tickMajorLabels, tickPathsMaj, tickPathsMin, ticksClamped } =
+    useTickComputations({
+      minValue: options.minValue,
+      maxValue: options.maxValue,
+      zeroTickAngle: options.zeroTickAngle,
+      maxTickAngle: options.maxTickAngle,
+      tickSpacingMajor: options.tickSpacingMajor,
+      tickSpacingMinor: options.tickSpacingMinor,
+      tickMaps: options.tickMapConfig.tickMaps,
+      valueScale,
+      originX,
+      originY,
+      tickStartMaj,
+      tickStartMin,
+      tickLengthMaj: options.tickLengthMaj,
+      tickLengthMin: options.tickLengthMin,
+    });
 
   useEffect(() => {
     onTicksClamped?.(ticksClamped);
@@ -163,25 +165,23 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
     valueScale,
   });
 
-  const needleElement = useMemo(
-    () =>
-      renderNeedle(
+  const needleStyle = options.needleStyle ?? NEEDLE_STYLE_DEFAULT;
+  const needleElement = useMemo(() => {
+    if (needleStyle === 'industrial') {
+      return renderNeedleIndustrial(
         needleId,
+        faceStyle,
         options.zeroNeedleAngle,
         originX,
         originY,
-        needlePathStart,
-        needlePathLength,
-        options.markerEndShape,
-        options.markerStartShape,
-        options.markerEndEnabled,
-        options.markerStartEnabled,
-      faceColors.needleColor,
-      needleWidth,
-      theme2,
-      initialNeedleTransform
-    ),
-    [
+        innerEdgeRadius,
+        needlePathStart + needlePathLength,
+        faceColors.needleColor,
+        needleWidth,
+        initialNeedleTransform
+      );
+    }
+    return renderNeedle(
       needleId,
       options.zeroNeedleAngle,
       originX,
@@ -195,13 +195,39 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
       faceColors.needleColor,
       needleWidth,
       theme2,
-      initialNeedleTransform,
-    ]
-  );
+      initialNeedleTransform
+    );
+  }, [
+    needleStyle,
+    faceStyle,
+    innerEdgeRadius,
+    needleId,
+    options.zeroNeedleAngle,
+    originX,
+    originY,
+    needlePathStart,
+    needlePathLength,
+    options.markerEndShape,
+    options.markerStartShape,
+    options.markerEndEnabled,
+    options.markerStartEnabled,
+    faceColors.needleColor,
+    needleWidth,
+    theme2,
+    initialNeedleTransform,
+  ]);
 
   const { valueFontSize, titleFontSize, valueLabelY, titleLabelY } = useMemo(() => {
-    const scaledValueFontSize = scaleLabelFontSize(options.valueFontSize, options.gaugeRadius, options.ticknessGaugeBasis);
-    const scaledTitleFontSize = scaleLabelFontSize(options.titleFontSize, options.gaugeRadius, options.ticknessGaugeBasis);
+    const scaledValueFontSize = scaleLabelFontSize(
+      options.valueFontSize,
+      options.gaugeRadius,
+      options.ticknessGaugeBasis
+    );
+    const scaledTitleFontSize = scaleLabelFontSize(
+      options.titleFontSize,
+      options.gaugeRadius,
+      options.ticknessGaugeBasis
+    );
     const valueLabelYPos = labelYCalc(0, scaledValueFontSize, labelStart, originY) + options.valueYOffset;
     const titleLabelYPos =
       labelYCalc(0, scaledTitleFontSize, labelStart, originY) +
@@ -361,8 +387,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
     const lastIndex = formatted.length - 1;
     return formatted.map((item, i) => {
       const showUnit =
-        (i === 0 || i === lastIndex || (i > 0 && item.suffix !== formatted[i - 1].suffix)) &&
-        item.suffix !== '';
+        (i === 0 || i === lastIndex || (i > 0 && item.suffix !== formatted[i - 1].suffix)) && item.suffix !== '';
       return { text: item.text, unitLine: showUnit ? item.suffix : undefined };
     });
   }, [tickMajorLabels, options.tickLabelFormatter]);

@@ -191,7 +191,8 @@ describe('Gauge', () => {
   describe('needle initial transform', () => {
     // defaultOptions: values [0,100] map to angles [60,300], needle geometry
     // baked at zeroNeedleAngle=60, so rotate() = scale(value) - 60.
-    const needleTransform = (container: HTMLElement) => container.querySelector('#needle path')?.getAttribute('transform');
+    const needleTransform = (container: HTMLElement) =>
+      container.querySelector('#needle path')?.getAttribute('transform');
 
     it('bakes the needle angle into the initial paint', () => {
       const { container } = render(<Gauge {...defaultOptions} />);
@@ -343,13 +344,7 @@ describe('Gauge', () => {
 
     it('reports ticksClamped true when ticks exceed limit', () => {
       const onTicksClamped = jest.fn();
-      render(
-        <Gauge
-          {...defaultOptions}
-          tickSpacingMajor={0.001}
-          onTicksClamped={onTicksClamped}
-        />
-      );
+      render(<Gauge {...defaultOptions} tickSpacingMajor={0.001} onTicksClamped={onTicksClamped} />);
       expect(onTicksClamped).toHaveBeenCalledWith(true);
     });
   });
@@ -382,9 +377,7 @@ describe('Gauge', () => {
     it('suppresses the threshold background tint on styled faces', () => {
       const thresholds = { mode: ThresholdsMode.Absolute, steps: [{ value: 0, color: '#123456' }] };
       expect(markup({ showThresholdStateOnBackground: true, thresholds })).toContain('fill="#123456"');
-      expect(markup({ faceStyle: 'vu', showThresholdStateOnBackground: true, thresholds })).not.toContain(
-        '#123456'
-      );
+      expect(markup({ faceStyle: 'vu', showThresholdStateOnBackground: true, thresholds })).not.toContain('#123456');
     });
 
     it('widens minor ticks on vu-dark so they read over the bands', () => {
@@ -425,6 +418,23 @@ describe('Gauge', () => {
       const html = markup({ faceStyle: 'vu-cool' as unknown as GaugeOptions['faceStyle'] });
       expect(html).not.toContain('feDropShadow');
       expect(html).not.toContain('-fs-');
+    });
+  });
+
+  describe('needle style', () => {
+    const markup = (overrides: Partial<GaugeOptions> = {}) => render(<Gauge {...defaultOptions} {...overrides} />);
+
+    it('renders the industrial needle when needleStyle is industrial', () => {
+      const { container } = markup({ needleStyle: 'industrial' });
+      expect(container.querySelector('#needleIndustrial path')).not.toBeNull();
+      expect(container.querySelector('radialGradient')).not.toBeNull();
+    });
+
+    it('renders the classic stroked needle by default', () => {
+      const { container } = markup();
+      const path = container.querySelector('#needle path');
+      expect(path?.getAttribute('stroke')).not.toBeNull();
+      expect(container.querySelector('radialGradient')).toBeNull();
     });
   });
 });
