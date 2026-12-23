@@ -1,4 +1,5 @@
 import { test, expect } from '@grafana/plugin-e2e';
+import type { Route } from '@playwright/test';
 
 /**
  * Render-performance baseline for the gauge panel.
@@ -27,7 +28,30 @@ const SETTLE_MS = 80;
 // A burst counts as done after this long without mutations; reported render
 // time excludes this detection latency (resolves at the last mutation's time).
 const QUIET_MS = 10;
+// With needle animation on, mutations arrive once per animation frame (~16ms
+// apart), so a 10ms quiet window would falsely end the burst mid-animation.
+// Span frames instead, and let each transition finish before the next click.
+const ANIM_QUIET_MS = 40;
+const ANIM_GAP_EXTRA_MS = 60;
+// Load-settle window: collect SVG mutations until this quiet duration (capped),
+// exposing staged rendering — parts of the gauge (notably the needle, whose
+// transform is applied post-paint by an effect through the d3 timer) landing in
+// later bursts than the first paint.
+const LOAD_QUIET_MS = 400;
+const LOAD_CAP_MS = 6000;
+// Kiosk-like CPU slowdown via CDP (GAUGE_PERF_CPU_THROTTLE=4).
+const CPU_THROTTLE = Number(process.env.GAUGE_PERF_CPU_THROTTLE ?? '0');
+// Kiosk-like slow datasource: delay every /api/ds/query response by this many
+// ms so the panel's pre-data render window is observable (GAUGE_PERF_QUERY_DELAY_MS=2000).
+const QUERY_DELAY_MS = Number(process.env.GAUGE_PERF_QUERY_DELAY_MS ?? '0');
 const MUTATION_TIMEOUT_MS = 3000;
+// Opt-in function-level CPU profile of the update loop (GAUGE_PERF_PROFILE=1).
+const PROFILE = Boolean(process.env.GAUGE_PERF_PROFILE);
+// Scenario knob: JSON object shallow-merged over PANEL_OPTIONS, e.g.
+// GAUGE_PERF_PANEL_OPTIONS='{"animateNeedleValueTransition":true,"animateNeedleValueTransitionSpeed":400}'
+const panelOptionsOverride: Record<string, unknown> = process.env.GAUGE_PERF_PANEL_OPTIONS
+  ? (JSON.parse(process.env.GAUGE_PERF_PANEL_OPTIONS) as Record<string, unknown>)
+  : {};
 const DASHBOARD_UID = 'briangann-gauge-perf';
 const SVG_SEL = 'svg[viewBox^="0,0,"]';
 // Observed live on Grafana 12.4.17 (throwaway observation spec): the toolbar
@@ -184,7 +208,7 @@ function makeDashboard(dsUid: string): Record<string, unknown> {
           },
           overrides: [],
         },
-        options: PANEL_OPTIONS,
+        options: { ...PANEL_OPTIONS, ...panelOptionsOverride },
         targets: [
           {
             datasource: { type: 'testdata', uid: dsUid },
@@ -224,6 +248,50 @@ async function gcAndSettle(
   const s = Promise.withResolvers<void>();
   setTimeout(() => s.resolve(), settleMs);
   await s.promise;
+}
+
+type CdpProfile = {
+  nodes: Array<{
+    id: number;
+    callFrame: { functionName: string; url: string; lineNumber: number; columnNumber: number };
+  }>;
+  samples: number[];
+  timeDeltas: number[];
+};
+
+type ProfileRow = { fn: string; at: string; url: string; selfMs: number };
+
+// Aggregate CDP profiler samples into self-time per function (timeDeltas are µs).
+function topFunctions(p: CdpProfile, limit = 25): ProfileRow[] {
+  const byId = new Map(p.nodes.map((n) => [n.id, n]));
+  const self = new Map<number, number>();
+  for (let i = 0; i < p.samples.length; i++) {
+    const id = p.samples[i];
+    self.set(id, (self.get(id) ?? 0) + Math.max(p.timeDeltas[i] ?? 0, 0));
+  }
+  return [...self.entries()]
+    .map(([id, us]) => {
+      const n = byId.get(id);
+      return {
+        fn: n?.callFrame.functionName || '(anonymous)',
+        at: n ? `${n.callFrame.url.split('/').pop()}:${n.callFrame.lineNumber + 1}` : `node:${id}`,
+        url: n?.callFrame.url ?? '',
+        selfMs: Math.round((us / 1000) * 10) / 10,
+      };
+    })
+    .sort((a, b) => b.selfMs - a.selfMs)
+    .slice(0, limit);
+}
+
+// Self-time attributable to the gauge plugin's own bundle vs the Grafana app.
+// Match on the plugin path, not the file name: Grafana core also serves a
+// module.js (its app bundle) and would pollute a name-based filter.
+function pluginSelfTime(p: CdpProfile): { totalMs: number; rows: ProfileRow[] } {
+  const rows = topFunctions(p, 100000).filter((r) => r.url.includes('/plugins/briangann-gauge-panel/'));
+  return {
+    totalMs: Math.round(rows.reduce((s, r) => s + r.selfMs, 0) * 10) / 10,
+    rows: rows.slice(0, 15),
+  };
 }
 
 // Runs entirely in-page: one evaluate per chunk. Each refresh click resolves at
@@ -324,6 +392,28 @@ function summarize(samples: UpdateSample[]) {
   };
 }
 
+type LoadMutation = { t: number; type: string; target: string; attr: string | null };
+type LoadBurst = { tStart: number; tEnd: number; count: number; sample: string[] };
+
+// Group raw mutations into bursts separated by gaps > 40ms.
+function groupBursts(muts: LoadMutation[]): LoadBurst[] {
+  const bursts: LoadBurst[] = [];
+  let cur: LoadBurst | null = null;
+  for (const m of muts) {
+    if (!cur || m.t - cur.tEnd > 40) {
+      if (cur) bursts.push(cur);
+      cur = { tStart: m.t, tEnd: m.t, count: 0, sample: [] };
+    }
+    cur.tEnd = m.t;
+    cur.count++;
+    if (cur.sample.length < 5) {
+      cur.sample.push(`${m.type} ${m.target}${m.attr ? `[${m.attr}]` : ''}`);
+    }
+  }
+  if (cur) bursts.push(cur);
+  return bursts;
+}
+
 test.describe('gauge render performance baseline', () => {
   // Wall-clock timing is runner-noise sensitive; GitHub Actions minutes are
   // precious. Runs in any local/agent shell (process.env.CI is set by several
@@ -338,6 +428,13 @@ test.describe('gauge render performance baseline', () => {
     grafanaVersion,
   }, testInfo) => {
     test.setTimeout(240_000);
+
+    // CDP session up front: CPU throttling (kiosk emulation) must be active
+    // before the first navigation; Phase 2 reuses the same session.
+    const client = await context.newCDPSession(page);
+    if (CPU_THROTTLE > 1) {
+      await client.send('Emulation.setCPUThrottlingRate', { rate: CPU_THROTTLE });
+    }
 
     // --- Phase 0: resolve testdata uid + create the perf dashboard (idempotent).
     await page.goto('/');
@@ -368,6 +465,97 @@ test.describe('gauge render performance baseline', () => {
     expect(created.ok, `dashboard creation failed: ${JSON.stringify(created.body)}`).toBe(true);
 
     // --- Phase 1: load baseline (real testdata query, no interception yet).
+    // Arm the load-settle collector BEFORE navigation: it watches for the gauge
+    // SVG's first DOM insertion (pre-effect, so the needle is still at its
+    // baked-in zero angle), records the needle/value state at that instant, and
+    // collects every SVG mutation until quiet. Everything after visibility is
+    // the kiosk symptom window; a probe started after toBeVisible misses it.
+    await page.addInitScript((args: { quietMs: number }) => {
+      const state = {
+        done: false,
+        error: null as string | null,
+        svgAt: null as number | null,
+        needleAtInsert: null as string | null,
+        valueAtInsert: null as string | null,
+        muts: [] as Array<{ t: number; type: string; target: string; attr: string | null }>,
+        fontsInterAtStart: null as boolean | null,
+        fontsReadyMs: null as number | null,
+      };
+      (window as unknown as { __gaugeSettle: typeof state }).__gaugeSettle = state;
+      try {
+        let svgObs: MutationObserver | null = null;
+        let docObs: MutationObserver | null = null;
+        let quietTimer: number | undefined;
+        const finish = () => {
+          if (state.done) return;
+          state.done = true;
+          window.clearTimeout(quietTimer);
+          svgObs?.disconnect();
+          docObs?.disconnect();
+        };
+        const describe = (m: MutationRecord) => {
+          const el = m.target instanceof Element ? m.target : m.target.parentElement;
+          return `${m.type} ${el ? el.tagName + (el.id ? '#' + el.id : '') : '?'}${
+            m.attributeName ? `[${m.attributeName}]` : ''
+          }`;
+        };
+        const startCollect = (svg: Element) => {
+          state.svgAt = Math.round(performance.now());
+          const needle = svg.querySelector('#needle path');
+          state.needleAtInsert = needle?.getAttribute('transform') ?? null;
+          state.valueAtInsert = svg.querySelector('#valueLabels text')?.textContent ?? null;
+          state.fontsInterAtStart = document.fonts.check('16px Inter');
+          document.fonts.ready.then(() => {
+            state.fontsReadyMs = Math.round(performance.now());
+          });
+          svgObs = new MutationObserver((records) => {
+            for (const m of records) {
+              state.muts.push({
+                t: Math.round(performance.now()),
+                type: m.type,
+                target: describe(m),
+                attr: m.attributeName,
+              });
+            }
+            window.clearTimeout(quietTimer);
+            quietTimer = window.setTimeout(finish, args.quietMs);
+          });
+          svgObs.observe(svg, { attributes: true, childList: true, subtree: true, characterData: true });
+          // No mutations at all after insertion: finish one window later.
+          quietTimer = window.setTimeout(finish, args.quietMs * 3);
+        };
+        docObs = new MutationObserver(() => {
+          const svg = document.querySelector('svg[viewBox^="0,0,"]');
+          if (svg && !state.done) {
+            docObs?.disconnect();
+            startCollect(svg);
+          }
+        });
+        // Init scripts run pre-parse: documentElement can still be null, so
+        // observe `document` itself (its childList includes <html>).
+        docObs.observe(document, { childList: true, subtree: true });
+        const existing = document.querySelector('svg[viewBox^="0,0,"]');
+        if (existing) {
+          docObs?.disconnect();
+          startCollect(existing);
+        }
+        window.setTimeout(finish, 20000);
+      } catch (e) {
+        state.error = String(e);
+        state.done = true;
+      }
+    }, { quietMs: LOAD_QUIET_MS });
+    if (QUERY_DELAY_MS > 0) {
+      // Registered before Phase 2's seeding route, which is checked first and
+      // fulfills without fallback — the delay only affects the load-phase query.
+      const delayHandler = async (route: Route) => {
+        const wait = Promise.withResolvers<void>();
+        setTimeout(() => wait.resolve(), QUERY_DELAY_MS);
+        await wait.promise;
+        await route.continue();
+      };
+      await page.route((url) => url.pathname === '/api/ds/query', delayHandler);
+    }
     const wallT0 = Date.now();
     await gotoDashboardPage({ uid: DASHBOARD_UID });
     await expect(page.locator(SVG_SEL).first()).toBeVisible({ timeout: 15000 });
@@ -395,9 +583,37 @@ test.describe('gauge render performance baseline', () => {
       return { navOut, fcpMs: fcp ? Math.round(fcp.startTime) : null, pluginResources, svgVisibleAtMs: Math.round(performance.now()) };
     });
 
+    // Wait for the armed collector to finish (quiet window or safety cap).
+    await page.waitForFunction(() => (window as unknown as { __gaugeSettle?: { done: boolean } }).__gaugeSettle?.done === true, undefined, {
+      timeout: 25000,
+    });
+    const loadSettle = await page.evaluate(() => (window as unknown as { __gaugeSettle?: unknown }).__gaugeSettle);
+    const settle = loadSettle as {
+      error: string | null;
+      svgAt: number | null;
+      needleAtInsert: string | null;
+      valueAtInsert: string | null;
+      muts: LoadMutation[];
+      fontsInterAtStart: boolean | null;
+      fontsReadyMs: number | null;
+    };
+    const bursts = groupBursts(settle.muts);
+    console.log(
+      `load settle: svgAt=${settle.svgAt}ms bursts=${bursts.length} mutations=${settle.muts.length} ` +
+        `needle@insert=${settle.needleAtInsert ?? 'n/a'} value@insert="${settle.valueAtInsert ?? 'n/a'}" ` +
+        `fontsInter@start=${settle.fontsInterAtStart} fontsReadyMs=${settle.fontsReadyMs}` +
+        (settle.error ? ` ERROR=${settle.error}` : '')
+    );
+    for (const b of bursts) {
+      console.log(`  burst +${b.tStart}..+${b.tEnd}ms n=${b.count}: ${b.sample.join(' | ')}`);
+    }
+
     // --- Phase 2: CPU/memory envelope around the update loop.
-    const client = await context.newCDPSession(page);
     await client.send('Performance.enable');
+    if (PROFILE) {
+      await client.send('Profiler.enable');
+      await client.send('Profiler.start');
+    }
     // Without a forced GC here, the post-load heap still carries parse spikes
     // that GC reclaims mid-loop — the heap delta then goes negative and reads
     // as noise instead of signal.
@@ -435,6 +651,15 @@ test.describe('gauge render performance baseline', () => {
       });
     });
 
+    // Animation-aware burst timing: quiet window must span animation frames,
+    // and the inter-click gap must outlast the transition or every click
+    // interrupts the previous one.
+    const animating = panelOptionsOverride.animateNeedleValueTransition === true;
+    const animSpeedRaw = panelOptionsOverride.animateNeedleValueTransitionSpeed;
+    const animSpeed = typeof animSpeedRaw === 'number' ? animSpeedRaw : 100;
+    const quietMs = animating ? ANIM_QUIET_MS : QUIET_MS;
+    const gapMs = SETTLE_MS + (animating ? animSpeed + ANIM_GAP_EXTRA_MS : 0);
+
     const samples: UpdateSample[] = [];
     const chunkMetrics: MetricMap[] = [];
     for (let c = 0; c < UPDATE_COUNT / CHUNK_SIZE; c++) {
@@ -442,8 +667,8 @@ test.describe('gauge render performance baseline', () => {
       const part = await page.evaluate(runUpdates, {
         count: CHUNK_SIZE,
         baseIndex: c * CHUNK_SIZE,
-        delayMs: SETTLE_MS,
-        quietMs: QUIET_MS,
+        delayMs: gapMs,
+        quietMs: quietMs,
         timeoutMs: MUTATION_TIMEOUT_MS,
         svgSel: SVG_SEL,
         btnSel: REFRESH_SEL,
@@ -458,6 +683,12 @@ test.describe('gauge render performance baseline', () => {
       chunkMetrics.push(await metricsOf((m) => client.send(m)));
     }
 
+    let profile: CdpProfile | null = null;
+    if (PROFILE) {
+      const stopped = (await client.send('Profiler.stop')) as { profile: CdpProfile };
+      profile = stopped.profile;
+    }
+
     // Same treatment on the after side: post-GC delta = growth the loop retained.
     await gcAndSettle((m) => client.send(m), 150);
     const metricsAfter = await metricsOf((m) => client.send(m));
@@ -465,6 +696,12 @@ test.describe('gauge render performance baseline', () => {
       (sel: string) => document.querySelector(sel)?.querySelectorAll('*').length ?? -1,
       SVG_SEL
     );
+    // Harness-validity proof: the displayed value must track the seeded
+    // sequence, not the real testdata series.
+    const displayedTexts = await page.evaluate((sel: string) => {
+      const svg = document.querySelector(sel);
+      return svg ? [...svg.querySelectorAll('text')].map((t) => t.textContent ?? '') : [];
+    }, SVG_SEL);
     await page.unroute('**/api/ds/query');
     await client.detach();
 
@@ -491,13 +728,25 @@ test.describe('gauge render performance baseline', () => {
       meta: {
         seed: SEED,
         updates: UPDATE_COUNT,
+        scenario: Object.keys(panelOptionsOverride).length > 0 ? panelOptionsOverride : 'baseline',
+        cpuThrottle: CPU_THROTTLE > 1 ? CPU_THROTTLE : 1,
+        queryDelayMs: QUERY_DELAY_MS,
         chunkSize: CHUNK_SIZE,
         settleMs: SETTLE_MS,
         grafanaVersion,
         dashboard: `${DASHBOARD_UID} (24x12, options mirroring D3Gauge-Smoke, needle animation off)`,
         measuredAt: new Date().toISOString(),
       },
-      load: { ...load, loadWallMs },
+      load: {
+        ...load,
+        loadWallMs,
+        bursts,
+        svgAt: settle.svgAt,
+        needleAtInsert: settle.needleAtInsert,
+        valueAtInsert: settle.valueAtInsert,
+        fontsInterAtStart: settle.fontsInterAtStart,
+        fontsReadyMs: settle.fontsReadyMs,
+      },
       updateStats: stats,
       cpu: cpuDeltas,
       memory: mem,
@@ -510,6 +759,9 @@ test.describe('gauge render performance baseline', () => {
       })),
       samples,
       queryCount,
+      displayedTexts,
+      pluginSelf: profile ? pluginSelfTime(profile) : undefined,
+      profileTop: profile ? topFunctions(profile) : undefined,
     };
 
     console.table([
@@ -530,6 +782,18 @@ test.describe('gauge render performance baseline', () => {
       { metric: 'svg nodes', value: `${svgNodesBefore} -> ${svgNodesAfter}` },
       ...cpuKeys.map((k) => ({ metric: `${k} delta ms`, value: cpuDeltas[k + 'Ms'] })),
     ]);
+
+    console.log(`svg texts after loop: ${displayedTexts.join(' | ')}`);
+    if (profile) {
+      const top = topFunctions(profile);
+      const pt = pluginSelfTime(profile);
+      console.log(
+        `profile: top ${top.length} functions = ${top.reduce((s, r) => s + r.selfMs, 0).toFixed(1)}ms self-time; ` +
+          `plugin bundle total = ${pt.totalMs}ms`
+      );
+      console.table(top);
+      if (pt.rows.length) console.table(pt.rows);
+    }
 
     await testInfo.attach('gauge-perf-baseline.json', {
       body: JSON.stringify(results, null, 2),

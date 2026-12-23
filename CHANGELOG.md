@@ -19,6 +19,14 @@ All changes noted here.
   dashboard with a single gauge panel, applies 100 seeded random updates via the
   RefreshPicker, and times each full SVG render burst; captures plugin-load, heap/DOM,
   and CPU deltas through CDP as the reference point for render optimizations
+- Extend the perf harness with an opt-in CDP profiler mode (`GAUGE_PERF_PROFILE=1`), a
+  `GAUGE_PERF_PANEL_OPTIONS` scenario knob, animation-aware burst timing, plugin-bundle
+  CPU attribution, and a displayed-value check proving intercepted data reaches the
+  rendered gauge
+- Fix the needle painting at the wrong angle on first render: the rotation is now baked
+  into the initial SVG instead of being applied post-paint by the animation timer, which
+  on slow (kiosk) hardware left the needle visibly stuck at the zero angle for several
+  frames while the rest of the gauge was already rendered at the correct value
 
 ## v2.3.0 (2026-12-22)
 
