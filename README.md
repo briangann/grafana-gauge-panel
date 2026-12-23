@@ -66,7 +66,7 @@ The React port has separated the configuration options into multiple searchable 
 
 | Option                     | Description                                                                 |
 | -------------------------- | --------------------------------------------------------------------------- |
-| Needle Style               | Classic stroked needle, or Industrial: blade, spade tail, metal hub cap     |
+| Needle Style               | Classic stroked, Industrial blade, or two-tone Compass needle with rose     |
 | Animate Needle Transition  | Enables needle animation between values                                     |
 | Transition Speed (MS)      | When animation is enabled, set how fast the transition occurs               |
 | Allow Crossing Limits      | Enable this to allow the needle to go below and above the limit             |
@@ -83,6 +83,17 @@ style: steel on None, Depth and Chrome, brass on Vintage, VU and VU dark. The
 needle color remains owned by the color palette and overrides.
 
 ![Industrial Needle](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/react-needle-industrial.png)
+
+The `Compass` needle style draws the magnetic-compass silhouette: a red-family
+north kite and a pale south kite meeting at a domed metal pivot. The dial rose is
+independent of the needle: `Compass Rose` layers a bare star, cardinal letters or
+intercardinal letters behind the needle, and `Rose Star Finish` paints the star
+solid or in two-tone halves. The rose tints from the face style's tick colors and
+draws beneath threshold bands and ticks; `Needle South Color` overrides the south
+half. End/start markers are ignored in Compass. Outline star finishes and editor
+presets are parked.
+
+![Compass Needle](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/react-needle-compass.png)
 
 When the option `Allow Crossing Limits` is enabled, the needle can exceed
 the maximum or minimum limit by the specified degrees. The example below shows a gauge with a limit of 100,
