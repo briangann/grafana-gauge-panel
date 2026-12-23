@@ -387,6 +387,13 @@ describe('Gauge', () => {
       );
     });
 
+    it('widens minor ticks on vu-dark so they read over the bands', () => {
+      const styled = render(<Gauge {...defaultOptions} faceStyle="vu-dark" />);
+      expect(styled.container.querySelector('#minorTickMarks path')?.getAttribute('stroke-width')).toBe('2px');
+      const flat = render(<Gauge {...defaultOptions} />);
+      expect(flat.container.querySelector('#minorTickMarks path')?.getAttribute('stroke-width')).toBe('1px');
+    });
+
     it('collapses unknown styles to flat', () => {
       // Simulates a persisted legacy value the type system no longer allows.
       const html = markup({ faceStyle: 'vu-cool' as unknown as GaugeOptions['faceStyle'] });

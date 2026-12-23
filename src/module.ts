@@ -3,6 +3,7 @@ import { GaugePanel } from './components/GaugePanel';
 import {
   FACE_COLOR_DEFAULTS,
   FaceStyleOptions,
+  TICK_WIDTH_MINOR_DEFAULT,
   FontFamilyOptions,
   FontSizes,
   GaugeOptions,
@@ -464,7 +465,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Tick Width Minor',
         path: 'tickWidthMinor',
         description: 'Width of the minor ticks in pixels',
-        defaultValue: 1,
+        defaultValue: TICK_WIDTH_MINOR_DEFAULT,
         settings: {
           placeHolder: '1',
           min: 0,

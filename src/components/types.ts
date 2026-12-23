@@ -111,6 +111,8 @@ export const FaceStyleOptions: SelectableValue[] = [
   { value: 'vu-dark', label: 'VU Dark' },
 ];
 
+export const TICK_WIDTH_MINOR_DEFAULT = 1;
+
 // Schema defaults for the colors a styled face can own; module.ts registration and
 // face_styles.tsx override resolution both read these so there is one source of truth.
 export const FACE_COLOR_DEFAULTS = {

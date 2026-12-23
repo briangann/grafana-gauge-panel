@@ -21,6 +21,7 @@ import {
 import { getWrapperStyles, getSVGStyles } from './gauge_styles';
 import {
   facePaletteFor,
+  faceTickWidthMinor,
   makeFaceStyleIds,
   renderFaceStyleDefs,
   renderGlassOverlay,
@@ -73,7 +74,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
     ticknessGaugeBasis: options.ticknessGaugeBasis,
     needleLengthNeg: options.needleLengthNeg,
     tickWidthMajor: options.tickWidthMajor,
-    tickWidthMinor: options.tickWidthMinor,
+    tickWidthMinor: faceTickWidthMinor(faceStyle, options.tickWidthMinor),
     padding: options.padding,
     edgeWidth: options.edgeWidth,
     tickEdgeGap: options.tickEdgeGap,

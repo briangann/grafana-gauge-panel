@@ -6,6 +6,7 @@ import { FACE_COLOR_DEFAULTS, FACE_STYLE_IDS, GaugeOptions } from '../types';
 import {
   FaceStyleIds,
   facePaletteFor,
+  faceTickWidthMinor,
   makeFaceStyleIds,
   mixHex,
   renderFaceStyleDefs,
@@ -136,6 +137,15 @@ describe('style defs and glass', () => {
     expect(renderGlassOverlay('depth', ids, 50, 50, 40)).toBe(null);
     expect(renderGlassOverlay('vintage', ids, 50, 50, 40)).toBe(null);
     expect(renderGlassOverlay('none', ids, 50, 50, 40)).toBe(null);
+  });
+});
+
+describe('faceTickWidthMinor', () => {
+  it('widens default minor ticks on the vu family and leaves custom widths alone', () => {
+    expect(faceTickWidthMinor('vu-dark', 1)).toBe(2);
+    expect(faceTickWidthMinor('vu', 1)).toBe(2);
+    expect(faceTickWidthMinor('vu-dark', 3)).toBe(3);
+    expect(faceTickWidthMinor('none', 1)).toBe(1);
   });
 });
 

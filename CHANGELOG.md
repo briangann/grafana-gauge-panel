@@ -12,6 +12,7 @@ All changes noted here.
 - Document face styles, the color-override rule, and depth edge-color behavior in the README
 - Add fedropshadow to the cspell dictionary and ignore superpowers scratch docs
 - Compare face-style color overrides case-insensitively so re-picked defaults stay unset
+- Widen minor ticks on the vu face styles so they read over threshold bands
 - Document the release-please stamper gating in AGENTS.md §10: the stamp step only runs
   when release-please creates a new release PR, and the release branch's CHANGELOG can
   be stale under `skip-changelog: true`; existing release PRs need a manual date stamp

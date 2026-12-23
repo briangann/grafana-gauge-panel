@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { FACE_COLOR_DEFAULTS, FaceStyleId, GaugeOptions } from '../types';
+import { FACE_COLOR_DEFAULTS, FaceStyleId, GaugeOptions, TICK_WIDTH_MINOR_DEFAULT } from '../types';
 
 export interface FaceStyleIds {
   bezel: string;
@@ -245,6 +245,12 @@ export const resolveFaceColors = (style: FaceStyleId, options: GaugeOptions): Re
     pivotColor: pick('pivotColor'),
   };
 };
+
+// The vu family prints pale ticks over saturated threshold bands, where a
+// default-width 1px minor tick disappears; the style widens it unless the
+// user customized the width.
+export const faceTickWidthMinor = (style: FaceStyleId, width: number): number =>
+  (style === 'vu' || style === 'vu-dark') && width === TICK_WIDTH_MINOR_DEFAULT ? 2 : width;
 
 const renderStops = (stops: FaceStop[]) =>
   stops.map((s) => <stop key={s.offset} offset={s.offset} stopColor={s.color} />);
