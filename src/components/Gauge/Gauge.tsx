@@ -5,13 +5,7 @@ import { scaleLinear } from 'd3';
 import { useStyles2, useTheme2 } from '@grafana/ui';
 import { getActiveThreshold, GrafanaTheme2 } from '@grafana/data';
 
-import {
-  COMPASS_SOUTH_COLOR_DEFAULT,
-  FACE_STYLE_IDS,
-  FaceStyleId,
-  GaugeOptions,
-  NEEDLE_STYLE_DEFAULT,
-} from '../types';
+import { COMPASS_SOUTH_COLOR_DEFAULT, FACE_STYLE_IDS, FaceStyleId, GaugeOptions, NEEDLE_STYLE_DEFAULT } from '../types';
 import { createNeedleMarkers, labelYCalc } from './utils';
 import { computeNeedleAngle } from './needle_utils';
 import {

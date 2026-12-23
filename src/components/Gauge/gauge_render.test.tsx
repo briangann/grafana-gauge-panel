@@ -709,9 +709,7 @@ describe('gauge_render', () => {
 
     it('fills the north kite with needleColor and the south kite with southColor', () => {
       const { container } = compass(10);
-      const fills = [...container.querySelectorAll('#needleCompass #needle path')].map((p) =>
-        p.getAttribute('fill')
-      );
+      const fills = [...container.querySelectorAll('#needleCompass #needle path')].map((p) => p.getAttribute('fill'));
       expect(fills).toEqual(['#cf3428', '#123456']);
     });
 

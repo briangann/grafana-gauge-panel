@@ -182,7 +182,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
       .addSelect({
         name: 'Compass Rose',
         path: 'compassRose',
-        description: 'Dial rose behind the compass needle: bare star, with cardinal or intercardinal letters',
+        description: 'Dial rose behind the needle: bare star, with cardinal or intercardinal letters',
         category: ['Needle Options'],
         defaultValue: 'off',
         settings: {

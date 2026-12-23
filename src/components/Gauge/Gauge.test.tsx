@@ -21,7 +21,7 @@ jest.mock('d3', () => ({
     };
     return scale;
   },
-  interpolateString: (a: string, b: string) => (t: number) => t === 0 ? a : b,
+  interpolateString: (a: string, b: string) => (t: number) => (t === 0 ? a : b),
   select: () => ({
     transition: () => ({
       duration: () => ({
@@ -120,9 +120,7 @@ const defaultOptions: GaugeOptions = {
 describe('Gauge', () => {
   describe('compass', () => {
     it('renders the compass needle and rose layer together', () => {
-      const { container } = render(
-        <Gauge {...defaultOptions} needleStyle="compass" compassRose="cardinal" />
-      );
+      const { container } = render(<Gauge {...defaultOptions} needleStyle="compass" compassRose="cardinal" />);
       expect(container.querySelector('#needleCompass')).not.toBeNull();
       const rose = container.querySelector('#compassRose');
       expect(rose).not.toBeNull();
@@ -130,21 +128,14 @@ describe('Gauge', () => {
     });
 
     it('renders no rose layer when the rose is off', () => {
-      const { container } = render(
-        <Gauge {...defaultOptions} needleStyle="compass" compassRose="off" />
-      );
+      const { container } = render(<Gauge {...defaultOptions} needleStyle="compass" compassRose="off" />);
       expect(container.querySelector('#compassRose')).toBeNull();
       expect(container.querySelector('#needleCompass')).not.toBeNull();
     });
 
     it('applies the south color override without a rose', () => {
       const { container } = render(
-        <Gauge
-          {...defaultOptions}
-          needleStyle="compass"
-          compassRose="off"
-          compassSouthColor="#ff0000"
-        />
+        <Gauge {...defaultOptions} needleStyle="compass" compassRose="off" compassSouthColor="#ff0000" />
       );
       const kites = container.querySelectorAll('#needleCompass > g path');
       expect(kites[1]?.getAttribute('fill')).toBe('#ff0000');
@@ -155,6 +146,7 @@ describe('Gauge', () => {
       const { container } = render(<Gauge {...defaultOptions} needleStyle="compass" />);
       const rotating = container.querySelector('#needleCompass > g');
       expect(rotating).not.toBeNull();
+      expect(rotating?.getAttribute('id')).toBeTruthy();
       expect(rotating?.querySelectorAll('path')).toHaveLength(2);
     });
 
