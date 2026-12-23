@@ -15,6 +15,10 @@ All changes noted here.
   `parse5`/`js-cookie`/`basic-ftp` cross-major pins for dev-tooling chains;
   `react-router@6` scoped to 7.x — no 6.x-line fix exists, dev-only exposure,
   the jest suite validates the untested v5-compat pairing)
+- Add a local-only Playwright perf baseline (`tests/gauge-perf.spec.ts`): loads a fresh
+  dashboard with a single gauge panel, applies 100 seeded random updates via the
+  RefreshPicker, and times each full SVG render burst; captures plugin-load, heap/DOM,
+  and CPU deltas through CDP as the reference point for render optimizations
 
 ## v2.3.0 (2026-12-22)
 
