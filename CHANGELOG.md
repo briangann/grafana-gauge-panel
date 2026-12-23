@@ -8,6 +8,7 @@ All changes noted here.
 - Register the faceStyle select (None/Depth/Vintage/Chrome/VU) in the options editor
 - Render face styles behind the gauge; styled faces replace the threshold background tint
 - Add the vu-dark face style: pale labels on a dark dial with amber glow
+- Brighten vu-dark minor ticks so they stand out over the threshold bands
 - Document the release-please stamper gating in AGENTS.md §10: the stamp step only runs
   when release-please creates a new release PR, and the release branch's CHANGELOG can
   be stale under `skip-changelog: true`; existing release PRs need a manual date stamp

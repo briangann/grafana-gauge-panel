@@ -60,7 +60,7 @@ describe('resolveFaceColors', () => {
   it('resolves the vu-dark table when every color is at its schema default', () => {
     expect(resolveFaceColors('vu-dark', baseOptions())).toEqual({
       tickMajorColor: '#e8d9b0',
-      tickMinorColor: '#b09a6a',
+      tickMinorColor: '#e8d9b0',
       tickLabelColor: '#f0e6cc',
       unitsLabelColor: '#f0e6cc',
       needleColor: '#ffb54d',

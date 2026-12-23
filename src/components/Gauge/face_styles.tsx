@@ -203,7 +203,7 @@ const STYLE_COLORS: Record<'vintage' | 'chrome' | 'vu' | 'vu-dark', ResolvedFace
   },
   'vu-dark': {
     tickMajorColor: '#e8d9b0',
-    tickMinorColor: '#b09a6a',
+    tickMinorColor: '#e8d9b0',
     tickLabelColor: '#f0e6cc',
     unitsLabelColor: '#f0e6cc',
     needleColor: '#ffb54d',
