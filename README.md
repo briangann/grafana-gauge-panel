@@ -132,6 +132,18 @@ Depth derives its bezel and face gradients from the Outer Edge and Inner
 also replace the threshold background tint, since the styled dial takes the
 place of the tinted background.
 
+![Flat face style](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/face-flat.png)
+
+![Depth face style](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/face-depth.png)
+
+![Vintage face style](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/face-vintage.png)
+
+![Chrome face style](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/face-chrome.png)
+
+![VU face style](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/face-vu.png)
+
+![VU dark face style](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/face-vu-dark.png)
+
 #### Glass Overlay
 
 The Glass option layers a glass treatment over any face style. Choosing a
