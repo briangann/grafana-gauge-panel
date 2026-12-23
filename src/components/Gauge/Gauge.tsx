@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo } from 'react';
+import React, { useEffect, useId, useMemo, useState } from 'react';
 
 import { scaleLinear } from 'd3';
 
@@ -7,6 +7,7 @@ import { getActiveThreshold, GrafanaTheme2 } from '@grafana/data';
 
 import { GaugeOptions } from '../types';
 import { createNeedleMarkers, labelYCalc } from './utils';
+import { computeNeedleAngle } from './needle_utils';
 import {
   renderCircleGroup,
   renderMajorTickLabels,
@@ -65,6 +66,39 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
       .range([options.zeroTickAngle, options.maxTickAngle]);
   }, [options.minValue, options.maxValue, options.zeroTickAngle, options.maxTickAngle]);
 
+  // Bake the needle angle into the first paint. Previously the transform was
+  // applied only after paint by the animation hook (effect → d3 timer), which
+  // on slow hardware left the needle visibly stuck at the zero angle while the
+  // rest of the gauge was already rendered at the correct value.
+  //
+  // useState (not useMemo): the attribute must be written exactly once, at
+  // mount. If React re-rendered it on every displayValue change, it would
+  // rewrite the transform to the final angle and the d3 transition would then
+  // rewind it to the old angle on its first tween tick — a visible flash on
+  // every animated update. With mount-once state, React never rewrites the
+  // attribute after mount, so d3 owns it outright.
+  const [initialNeedleTransform] = useState(() => {
+    const value = options.displayValue;
+    if (value === null || value === undefined || isNaN(value)) {
+      return undefined;
+    }
+    const { angle } = computeNeedleAngle(
+      value,
+      {
+        minValue: options.minValue,
+        maxValue: options.maxValue,
+        zeroTickAngle: options.zeroTickAngle,
+        maxTickAngle: options.maxTickAngle,
+        zeroNeedleAngle: options.zeroNeedleAngle,
+        maxNeedleAngle: options.maxNeedleAngle,
+        allowNeedleCrossLimits: options.allowNeedleCrossLimits,
+        needleCrossLimitDegrees: options.needleCrossLimitDegrees,
+      },
+      valueScale
+    );
+    return `rotate(${angle},${originX},${originY})`;
+  });
+
   const { tickAnglesMaj, tickAnglesMin, tickMajorLabels, tickPathsMaj, tickPathsMin, ticksClamped } = useTickComputations({
     minValue: options.minValue,
     maxValue: options.maxValue,
@@ -116,10 +150,11 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
         options.markerStartShape,
         options.markerEndEnabled,
         options.markerStartEnabled,
-        options.needleColor,
-        needleWidth,
-        theme2
-      ),
+      options.needleColor,
+      needleWidth,
+      theme2,
+      initialNeedleTransform
+    ),
     [
       needleId,
       options.zeroNeedleAngle,
@@ -134,6 +169,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
       options.needleColor,
       needleWidth,
       theme2,
+      initialNeedleTransform,
     ]
   );
 

@@ -74,7 +74,8 @@ export const renderNeedle = (
   markerStartEnabled: boolean,
   needleColor: string,
   needleWidth: number,
-  theme: GrafanaTheme2
+  theme: GrafanaTheme2,
+  initialTransform?: string
 ) => {
   const pathNeedle = needleCalc(zeroNeedleAngle, originX, originY, needlePathStart, needlePathLength);
   const endShape = Markers.find((e) => e.name === markerEndShape) || Markers[0];
@@ -86,6 +87,7 @@ export const renderNeedle = (
           <path
             id={needleId}
             d={pathNeedle}
+            transform={initialTransform}
             markerEnd={markerEndEnabled ? 'url(#marker_' + endShape.name + ')' : undefined}
             markerStart={markerStartEnabled ? 'url(#marker_' + startShape.name + ')' : undefined}
             markerHeight={6}

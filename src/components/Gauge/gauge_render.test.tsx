@@ -189,6 +189,49 @@ describe('gauge_render', () => {
       const path = container.querySelector('path');
       expect(path?.getAttribute('marker-start')).toBe('url(#marker_circle)');
     });
+
+    it('bakes the initial transform when provided', () => {
+      const result = renderNeedle(
+        'test-needle',
+        60,
+        200,
+        200,
+        -20,
+        150,
+        'arrow',
+        'circle',
+        false,
+        false,
+        'red',
+        2,
+        mockTheme,
+        'rotate(120,200,200)'
+      );
+      const { container } = render(<svg>{result}</svg>);
+      const path = container.querySelector('#needle path');
+      expect(path?.getAttribute('transform')).toBe('rotate(120,200,200)');
+    });
+
+    it('omits the transform attribute when no initial transform is provided', () => {
+      const result = renderNeedle(
+        'test-needle',
+        60,
+        200,
+        200,
+        -20,
+        150,
+        'arrow',
+        'circle',
+        false,
+        false,
+        'red',
+        2,
+        mockTheme
+      );
+      const { container } = render(<svg>{result}</svg>);
+      const path = container.querySelector('#needle path');
+      expect(path?.getAttribute('transform')).toBeNull();
+    });
   });
 
   describe('renderTicks', () => {

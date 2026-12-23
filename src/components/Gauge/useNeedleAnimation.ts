@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { interpolateString, select, type ScaleLinear } from 'd3';
 import { easeQuadIn } from 'd3-ease';
 
-import { getNeedleAngleMaximum, getNeedleAngleMinimum } from './needle_utils';
+import { clampNeedleAngle, computeNeedleAngle, type NeedleAngleBounds } from './needle_utils';
 
 interface NeedleAnimationOptions {
   displayValue: number;
@@ -35,73 +35,30 @@ export const useNeedleAnimation = (needleId: string, opts: NeedleAnimationOption
       return;
     }
 
-    let newVal = opts.displayValue;
+    const bounds: NeedleAngleBounds = {
+      minValue: opts.minValue,
+      maxValue: opts.maxValue,
+      zeroTickAngle: opts.zeroTickAngle,
+      maxTickAngle: opts.maxTickAngle,
+      zeroNeedleAngle: opts.zeroNeedleAngle,
+      maxNeedleAngle: opts.maxNeedleAngle,
+      allowNeedleCrossLimits: opts.allowNeedleCrossLimits,
+      needleCrossLimitDegrees: opts.needleCrossLimitDegrees,
+    };
 
-    // Clamp value to bounds when cross-limits are disabled (still animate to clamped position)
-    if (!opts.allowNeedleCrossLimits) {
-      const lowerBound = Math.min(opts.minValue, opts.maxValue);
-      const upperBound = Math.max(opts.minValue, opts.maxValue);
-      newVal = Math.max(lowerBound, Math.min(upperBound, newVal));
-    }
-
-    const valueScale = opts.valueScale;
-
-    const newScaleVal = valueScale(newVal);
-    let needleAngleNew = newScaleVal !== undefined ? newScaleVal - opts.zeroNeedleAngle : 0;
-
-    // Apply cross-limit angle clamping, tracking which limit was hit
-    let newClampedAt: 'max' | 'min' | null = null;
-    if (needleAngleNew + opts.zeroNeedleAngle > opts.maxTickAngle) {
-      needleAngleNew = getNeedleAngleMaximum(
-        opts.allowNeedleCrossLimits,
-        needleAngleNew,
-        opts.zeroTickAngle,
-        opts.zeroNeedleAngle,
-        opts.maxTickAngle,
-        opts.maxNeedleAngle,
-        opts.needleCrossLimitDegrees
-      );
-      newClampedAt = 'max';
-    }
-    if (needleAngleNew + opts.zeroNeedleAngle < opts.zeroTickAngle) {
-      needleAngleNew = getNeedleAngleMinimum(
-        opts.allowNeedleCrossLimits,
-        needleAngleNew,
-        opts.zeroTickAngle,
-        opts.zeroNeedleAngle,
-        opts.needleCrossLimitDegrees
-      );
-      newClampedAt = 'min';
-    }
+    const { angle: needleAngleNew, clampedAt: newClampedAt } = computeNeedleAngle(
+      opts.displayValue,
+      bounds,
+      opts.valueScale
+    );
 
     // On first render (ref is null), snap immediately with no animation
     const isFirstRender = lastNeedleAngleRef.current === null;
-    let needleAngleOld = lastNeedleAngleRef.current ?? needleAngleNew;
 
     // Clamp the old angle using the same cross-limit logic as the new angle
-    let oldClampedAt: 'max' | 'min' | null = null;
-    if (needleAngleOld + opts.zeroNeedleAngle > opts.maxTickAngle) {
-      needleAngleOld = getNeedleAngleMaximum(
-        opts.allowNeedleCrossLimits,
-        needleAngleOld,
-        opts.zeroTickAngle,
-        opts.zeroNeedleAngle,
-        opts.maxTickAngle,
-        opts.maxNeedleAngle,
-        opts.needleCrossLimitDegrees
-      );
-      oldClampedAt = 'max';
-    }
-    if (needleAngleOld + opts.zeroNeedleAngle < opts.zeroTickAngle) {
-      needleAngleOld = getNeedleAngleMinimum(
-        opts.allowNeedleCrossLimits,
-        needleAngleOld,
-        opts.zeroTickAngle,
-        opts.zeroNeedleAngle,
-        opts.needleCrossLimitDegrees
-      );
-      oldClampedAt = 'min';
-    }
+    const oldClamped = clampNeedleAngle(lastNeedleAngleRef.current ?? needleAngleNew, bounds);
+    const needleAngleOld = oldClamped.angle;
+    const oldClampedAt = oldClamped.clampedAt;
 
     // Skip animation if both old and new angles are clamped to the same limit
     if (!isFirstRender && newClampedAt !== null && newClampedAt === oldClampedAt) {
