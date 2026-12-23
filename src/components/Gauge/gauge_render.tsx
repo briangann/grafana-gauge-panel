@@ -2,7 +2,7 @@ import React from 'react';
 
 import { GrafanaTheme2, Threshold, getActiveThreshold, sortThresholds, ThresholdsConfig } from '@grafana/data';
 
-import { ExpandedThresholdBand, GaugeOptions, Markers } from '../types';
+import { ExpandedThresholdBand, FaceStyleId, GaugeOptions, Markers } from '../types';
 import { drawBand, labelXCalc, labelYCalc, needleCalc } from './utils';
 
 export const scaleLabelFontSize = (fontSize: number, radius: number, ticknessGaugeBasis: number) => {
@@ -102,6 +102,92 @@ export const renderNeedle = (
   );
 };
 
+export const NEEDLE_CAP_METALS: Record<FaceStyleId, [string, string, string]> = {
+  none: ['#f2f2f2', '#b8b8b8', '#6e6e6e'],
+  depth: ['#f2f2f2', '#b8b8b8', '#6e6e6e'],
+  vintage: ['#f4d99a', '#c9a25e', '#7a5c2e'],
+  chrome: ['#f2f2f2', '#b8b8b8', '#6e6e6e'],
+  vu: ['#f4d99a', '#c9a25e', '#7a5c2e'],
+  'vu-dark': ['#f4d99a', '#c9a25e', '#7a5c2e'],
+};
+
+export const renderNeedleIndustrial = (
+  needleId: string,
+  faceStyle: FaceStyleId,
+  zeroNeedleAngle: number,
+  originX: number,
+  originY: number,
+  radius: number,
+  pointerLen: number,
+  needleColor: string,
+  needleWidth: number,
+  initialTransform?: string
+): React.ReactElement => {
+  const angleRad = ((zeroNeedleAngle + 90) * Math.PI) / 180;
+  const ux = Math.cos(angleRad);
+  const uy = Math.sin(angleRad);
+  const vx = -uy;
+  const vy = ux;
+  const pt = (along: number, across: number): string =>
+    `${(originX + ux * along + vx * across).toFixed(2)},${(originY + uy * along + vy * across).toFixed(2)}`;
+
+  const samples = 14;
+  const wb = Math.max(needleWidth * 0.8, 2);
+  const wt = 1.1;
+  const tailLen = radius * 0.4;
+  const pts: string[] = [];
+
+  for (let i = 0; i <= samples; i++) {
+    const t = i / samples;
+    pts.push(pt(pointerLen * t, wb + (wt - wb) * t));
+  }
+  pts.push(pt(pointerLen + 1.5, wt));
+  for (let i = samples; i >= 0; i--) {
+    const t = i / samples;
+    pts.push(pt(pointerLen * t, -(wb + (wt - wb) * t)));
+  }
+
+  const wm = radius * 0.065;
+  const base = wb * 0.85;
+  const wAt = (t: number): number => {
+    if (t <= 0.75) {
+      return base + (wm - base) * Math.sin((Math.PI / 2) * (t / 0.75));
+    }
+    return wm - wm * 0.35 * ((t - 0.75) / 0.25);
+  };
+  for (let i = 0; i <= samples; i++) {
+    const t = i / samples;
+    pts.push(pt(-tailLen * t, wAt(t)));
+  }
+  pts.push(pt(-tailLen - 1.5, 0.8));
+  for (let i = samples; i >= 0; i--) {
+    const t = i / samples;
+    pts.push(pt(-tailLen * t, -wAt(t)));
+  }
+
+  const [capLight, capMid, capDark] = NEEDLE_CAP_METALS[faceStyle] ?? NEEDLE_CAP_METALS.none;
+  const capR = radius * 0.05;
+  return (
+    <g id="needleIndustrial">
+      <path
+        id={needleId}
+        d={`M ${pts[0]} L ${pts.slice(1).join(' L ')} Z`}
+        transform={initialTransform}
+        fill={needleColor}
+        stroke="none"
+      />
+      <defs>
+        <radialGradient id={`${needleId}-cap`} cx="38%" cy="34%" r="75%">
+          <stop offset="0%" stopColor={capLight} />
+          <stop offset="55%" stopColor={capMid} />
+          <stop offset="100%" stopColor={capDark} />
+        </radialGradient>
+      </defs>
+      <circle cx={originX} cy={originY} r={capR} fill={`url(#${needleId}-cap)`} stroke="none" />
+      <circle cx={originX} cy={originY} r={capR * 0.3} fill="#242424" stroke="none" />
+    </g>
+  );
+};
 export const renderTicks = (
   tickPathsMaj: string[],
   tickPathsMin: string[],

@@ -553,6 +553,8 @@ changes).
   list items, breaking actionlint and GitHub workflow parsing
 - Prefer local verification (`uvx zizmor`, `markdownlint-cli2`, `pnpm spellcheck`) over pushing
   workflow/docs changes to CI; batch pushes so one CI run covers them — CI watch loops are slow
+- Screenshot PNGs must go through pngquant (`--quality=65-85 --speed 1 --force --output <tmp> <file>`,
+  keep the result only when smaller) before committing; never commit raw captures
 
 ---
 

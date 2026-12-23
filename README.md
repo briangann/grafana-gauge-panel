@@ -66,6 +66,7 @@ The React port has separated the configuration options into multiple searchable 
 
 | Option                     | Description                                                                 |
 | -------------------------- | --------------------------------------------------------------------------- |
+| Needle Style               | Classic stroked needle, or Industrial: blade, spade tail, metal hub cap     |
 | Animate Needle Transition  | Enables needle animation between values                                     |
 | Transition Speed (MS)      | When animation is enabled, set how fast the transition occurs               |
 | Allow Crossing Limits      | Enable this to allow the needle to go below and above the limit             |
@@ -73,6 +74,15 @@ The React port has separated the configuration options into multiple searchable 
 | Needle Width               | Specifies the width of the needle                                           |
 | Show End Marker            | This will create a marker at the end of the needle of the specified shape   |
 | Show Start Marker          | This will create a marker at the start of the needle of the specified shape |
+
+The `Needle Style` option switches the needle silhouette. Classic is the stroked
+needle with optional end/start markers. Industrial replaces it with a filled
+tapered blade, a spade counterweight tail, and a domed metal hub cap with a dark
+center jewel; markers are ignored in Industrial. The cap metal follows the face
+style: steel on None, Depth and Chrome, brass on Vintage, VU and VU dark. The
+needle color remains owned by the color palette and overrides.
+
+![Industrial Needle](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/react-needle-industrial.png)
 
 When the option `Allow Crossing Limits` is enabled, the needle can exceed
 the maximum or minimum limit by the specified degrees. The example below shows a gauge with a limit of 100,
