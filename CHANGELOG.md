@@ -13,10 +13,9 @@ All changes noted here.
 - Add fedropshadow to the cspell dictionary and ignore superpowers scratch docs
 - Compare face-style color overrides case-insensitively so re-picked defaults stay unset
 - Widen minor ticks on the vu face styles so they read over threshold bands
-- Document the release-please stamper gating in AGENTS.md §10: the stamp step only runs
-  when release-please creates a new release PR, and the release branch's CHANGELOG can
-  be stale under `skip-changelog: true`; existing release PRs need a manual date stamp
-  on `main` after the release ships (learned cutting v2.3.0)
+- Historically (learned cutting v2.3.0): the release-please stamper ran only when it
+  created the release PR and the release branch could carry a stale changelog, needing
+  a manual date stamp after the release; this round's sync+stamp supersedes that
 - Clear all 51 osv-scanner findings that blocked the v2.3.0 release build: bump
   12 transitive dependencies within their parents' declared ranges and pin the rest
   via overrides (`dompurify`/`papaparse` are exact-pinned by `@grafana/data`;
@@ -41,6 +40,7 @@ All changes noted here.
 - Cut releases on demand: release-please now runs only on workflow_dispatch
 - Sync and stamp the release PR changelog on every dispatch, not only when the PR is created
 - Document the dispatch-gated release cycle in AGENTS.md
+- No-op the changelog step when release-please proposes no PR (empty output guard)
 
 ## v2.3.0 (2026-12-22)
 

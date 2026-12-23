@@ -55,7 +55,9 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [ "${PR_JSON}" = "null" ]; then
+          # The pinned action leaves the pr output unset when it proposes no PR,
+          # which GitHub renders as an empty string; keep the null arm too.
+          if [ -z "${PR_JSON}" ] || [ "${PR_JSON}" = "null" ]; then
             echo "::notice::No release PR proposed; nothing to sync"
             exit 0
           fi
