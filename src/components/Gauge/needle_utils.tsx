@@ -68,3 +68,68 @@ export const getNeedleAngleMaximum = (
   }
   return needleAngle - zeroNeedleAngle;
 };
+
+export interface NeedleAngleBounds {
+  minValue: number;
+  maxValue: number;
+  zeroTickAngle: number;
+  maxTickAngle: number;
+  zeroNeedleAngle: number;
+  maxNeedleAngle: number;
+  allowNeedleCrossLimits: boolean;
+  needleCrossLimitDegrees: number;
+}
+
+export interface NeedleAngleResult {
+  angle: number;
+  clampedAt: 'max' | 'min' | null;
+}
+
+// Cross-limit clamp a needle angle (relative to zeroNeedleAngle) to the tick
+// bounds. Shared by the animation hook and the initial-paint transform bake so
+// both use the exact same math.
+export const clampNeedleAngle = (angle: number, bounds: NeedleAngleBounds): NeedleAngleResult => {
+  let clampedAt: 'max' | 'min' | null = null;
+  let clamped = angle;
+  if (clamped + bounds.zeroNeedleAngle > bounds.maxTickAngle) {
+    clamped = getNeedleAngleMaximum(
+      bounds.allowNeedleCrossLimits,
+      clamped,
+      bounds.zeroTickAngle,
+      bounds.zeroNeedleAngle,
+      bounds.maxTickAngle,
+      bounds.maxNeedleAngle,
+      bounds.needleCrossLimitDegrees
+    );
+    clampedAt = 'max';
+  }
+  if (clamped + bounds.zeroNeedleAngle < bounds.zeroTickAngle) {
+    clamped = getNeedleAngleMinimum(
+      bounds.allowNeedleCrossLimits,
+      clamped,
+      bounds.zeroTickAngle,
+      bounds.zeroNeedleAngle,
+      bounds.needleCrossLimitDegrees
+    );
+    clampedAt = 'min';
+  }
+  return { angle: clamped, clampedAt };
+};
+
+// Map a display value to the needle's rotate() angle: clamp the value when
+// cross-limits are disabled, scale to an angle, then cross-limit clamp.
+export const computeNeedleAngle = (
+  value: number,
+  bounds: NeedleAngleBounds,
+  valueScale: (value: number) => number
+): NeedleAngleResult => {
+  let v = value;
+  if (!bounds.allowNeedleCrossLimits) {
+    const lowerBound = Math.min(bounds.minValue, bounds.maxValue);
+    const upperBound = Math.max(bounds.minValue, bounds.maxValue);
+    v = Math.max(lowerBound, Math.min(upperBound, v));
+  }
+  const scaled = valueScale(v);
+  const angle = scaled !== undefined ? scaled - bounds.zeroNeedleAngle : 0;
+  return clampNeedleAngle(angle, bounds);
+};

@@ -188,6 +188,44 @@ describe('Gauge', () => {
     });
   });
 
+  describe('needle initial transform', () => {
+    // defaultOptions: values [0,100] map to angles [60,300], needle geometry
+    // baked at zeroNeedleAngle=60, so rotate() = scale(value) - 60.
+    const needleTransform = (container: HTMLElement) => container.querySelector('#needle path')?.getAttribute('transform');
+
+    it('bakes the needle angle into the initial paint', () => {
+      const { container } = render(<Gauge {...defaultOptions} />);
+      // scale(50) = 180 → 180 - 60 = 120
+      expect(needleTransform(container)).toBe('rotate(120,200,200)');
+    });
+
+    it('omits the transform when displayValue is NaN', () => {
+      const { container } = render(<Gauge {...defaultOptions} displayValue={NaN} />);
+      expect(needleTransform(container)).toBeNull();
+    });
+
+    it('bakes the clamped angle when the value exceeds max and cross-limits are disabled', () => {
+      const { container } = render(<Gauge {...defaultOptions} displayValue={150} />);
+      // value clamped to 100 → scale=300 → angle=240
+      expect(needleTransform(container)).toBe('rotate(240,200,200)');
+    });
+
+    it('bakes the buried angle when cross-limits are enabled and the value exceeds max', () => {
+      const { container } = render(<Gauge {...defaultOptions} displayValue={150} allowNeedleCrossLimits={true} />);
+      // scale(150)=420 → angle=360 → buried at maxTickAngle + crossLimit - zeroNeedleAngle = 245
+      expect(needleTransform(container)).toBe('rotate(245,200,200)');
+    });
+
+    it('does not rewrite the transform on value updates (mount-once, d3 owns it after)', () => {
+      const { container, rerender } = render(<Gauge {...defaultOptions} />);
+      rerender(<Gauge {...defaultOptions} displayValue={75} />);
+      // The baked attribute must stay at the mount-time angle: React never
+      // touches it again, otherwise the transition would flash the final
+      // angle before its first tween tick rewinds to the old angle.
+      expect(needleTransform(container)).toBe('rotate(120,200,200)');
+    });
+  });
+
   describe('value label', () => {
     it('renders the formatted value', () => {
       const { container } = render(<Gauge {...defaultOptions} />);
