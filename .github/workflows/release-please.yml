@@ -1,9 +1,7 @@
 name: release-please
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 permissions: read-all
 
@@ -37,16 +35,19 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-      # Auto-stamp the CHANGELOG release date on the release PR branch when a
-      # "## vX.Y.Z (unreleased)" header matches the version release-please just
+      # Sync main's CHANGELOG onto the release PR branch, then stamp the date on
+      # the "## vX.Y.Z (unreleased)" header matching the version release-please
       # proposed. Only the matching version is stamped; other (unreleased)
       # sections for other versions are left alone.
       #
-      # Uses the GitHub Contents REST API (not `git push`) so the commit is
+      # Runs on every dispatch (PR created or updated): skip-changelog means
+      # release-please never syncs changelog content, so without this the branch
+      # would carry a stale snapshot from whenever the PR was first created.
+      #
+      # Uses the GitHub Contents REST API (not `git push`) so the commits are
       # authored by the App and marked verified — plain `git push` from the
       # runner would produce an unsigned commit and fail branch protection.
-      - name: Stamp CHANGELOG release date on release PR
-        if: steps.release.outputs.prs_created == 'true'
+      - name: Sync and stamp CHANGELOG on release PR
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           PR_JSON: ${{ steps.release.outputs.pr }}
@@ -54,18 +55,36 @@ jobs:
         run: |
           set -euo pipefail
 
+          # The pinned action leaves the pr output unset when it proposes no PR,
+          # which GitHub renders as an empty string; keep the null arm too.
+          if [ -z "${PR_JSON}" ] || [ "${PR_JSON}" = "null" ]; then
+            echo "::notice::No release PR proposed; nothing to sync"
+            exit 0
+          fi
+
           pr_num=$(jq -r '.number' <<<"${PR_JSON}")
           branch=$(jq -r '.headBranchName' <<<"${PR_JSON}")
           echo "Release PR #${pr_num} on branch ${branch}"
+
+          main_resp=$(gh api "repos/${REPO}/contents/CHANGELOG.md?ref=main")
+          branch_resp=$(gh api "repos/${REPO}/contents/CHANGELOG.md?ref=${branch}")
+          branch_sha=$(jq -r '.sha' <<<"${branch_resp}")
+          jq -r '.content' <<<"${main_resp}" | base64 -d > CHANGELOG.md
+
+          if [ "$(jq -r '.content' <<<"${main_resp}" | tr -d '\n')" != "$(jq -r '.content' <<<"${branch_resp}" | tr -d '\n')" ]; then
+            gh api -X PUT "repos/${REPO}/contents/CHANGELOG.md" \
+              -f message="docs(changelog): sync from main onto release PR #${pr_num}" \
+              -f branch="${branch}" \
+              -f sha="${branch_sha}" \
+              -f content="$(base64 -w0 CHANGELOG.md)"
+            branch_resp=$(gh api "repos/${REPO}/contents/CHANGELOG.md?ref=${branch}")
+            branch_sha=$(jq -r '.sha' <<<"${branch_resp}")
+          fi
 
           manifest=$(gh api "repos/${REPO}/contents/.release-please-manifest.json?ref=${branch}" --jq '.content' | base64 -d)
           version=$(jq -r '."."' <<<"${manifest}")
           version_re=${version//./\\.}
           echo "Proposed version: ${version}"
-
-          changelog_resp=$(gh api "repos/${REPO}/contents/CHANGELOG.md?ref=${branch}")
-          changelog_sha=$(jq -r '.sha' <<<"${changelog_resp}")
-          jq -r '.content' <<<"${changelog_resp}" | base64 -d > CHANGELOG.md
 
           if ! grep -qE "^## v${version_re} \(unreleased\)\$" CHANGELOG.md; then
             echo "::notice::No '## v${version} (unreleased)' header in CHANGELOG.md; nothing to stamp"
@@ -75,12 +94,10 @@ jobs:
           today=$(date -u +%Y-%m-%d)
           sed -i -E "s|^## v${version_re} \(unreleased\)\$|## v${version} (${today})|" CHANGELOG.md
 
-          content_b64=$(base64 -w0 CHANGELOG.md)
-
           gh api -X PUT "repos/${REPO}/contents/CHANGELOG.md" \
             -f message="docs(changelog): stamp v${version} release date" \
             -f branch="${branch}" \
-            -f sha="${changelog_sha}" \
-            -f content="${content_b64}"
+            -f sha="${branch_sha}" \
+            -f content="$(base64 -w0 CHANGELOG.md)"
 
-          echo "Stamped v${version} release date in CHANGELOG.md on ${branch}"
+          echo "Synced and stamped v${version} release date on ${branch}"

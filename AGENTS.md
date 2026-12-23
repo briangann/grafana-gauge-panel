@@ -247,29 +247,24 @@ pnpm exec playwright test --ui                       # interactive Playwright
    `## vX.Y.Z (unreleased)` section at the top of `CHANGELOG.md` describing the change
    (`X.Y.Z` = the next expected version — patch for `fix:`, minor for `feat:`, major
    for `feat!:`). Content under that header is hand-authored.
-2. `release-please.yml` runs on every push to `main` and opens/updates a
-   **release PR** that bumps `package.json` and `.release-please-manifest.json`. It does
-   **not** rewrite `CHANGELOG.md` content (`skip-changelog: true`).
-3. When release-please creates the release PR, a follow-up job in the same workflow
-   `sed`s `## vX.Y.Z (unreleased)` → `## vX.Y.Z (YYYY-MM-DD)` on the release
-   PR branch when the proposed version matches the unreleased header. The match is
-   anchored to the exact proposed version, so it is safe to keep multiple
-   `(unreleased)` sections in `CHANGELOG.md` at once (e.g. a forward-staged `v2.2.0`
-   section above an about-to-ship `v2.1.1` section) — only the matching header is
-   stamped, the others are left untouched. If no header matches (e.g. you predicted
-   minor but release-please proposes patch), the job emits a `::notice::` and skips;
-   edit the header manually then.
+2. Releases are cut **deliberately**: `release-please.yml` runs only on
+   `workflow_dispatch` — `gh workflow run release-please.yml` (or the Run workflow UI)
+   is the "this round is done" signal. Between cuts no release PR exists and feature
+   or fix PRs merge to `main` freely. The dispatch opens or updates the
+   **release PR** that bumps `package.json` and `.release-please-manifest.json`. It
+   does **not** rewrite `CHANGELOG.md` content (`skip-changelog: true`).
+3. A follow-up step in the same workflow runs on **every** dispatch (PR created or
+   updated): it syncs main's `CHANGELOG.md` onto the release PR branch through the
+   Contents API, then `sed`s the `## vX.Y.Z (unreleased)` header matching the proposed
+   version to a dated header. The sync makes the branch changelog equal main's at cut
+   time, so sections authored for the round are always present; a second dispatch in
+   the same open-PR cycle re-syncs, so work merged after a premature dispatch stays
+   recoverable. If no header matches the proposed version the step emits a
+   `::notice::` and leaves the changelog alone.
 
-   **Gotcha (learned cutting v2.3.0):** the stamp step is gated on
-   `steps.release.outputs.prs_created == 'true'` — it only runs when release-please
-   *creates* a release PR. When it *updates* an existing one (the normal case for a
-   long-lived release PR), the step is skipped and nothing is ever stamped. And even
-   when it runs, it `sed`s the CHANGELOG.md **on the release PR branch**: with
-   `skip-changelog: true`, release-please never syncs the changelog there, so a
-   branch cut before the header was written or retitled can carry a stale changelog
-   whose header never matches. On an existing release PR, don't wait for the
-   automation: after the release ships, stamp the date on `main` in a small docs PR
-   (commit message: `docs(changelog): stamp vX.Y.Z release date`).
+   History: before 2026-12-23 the stamp step ran only when release-please created the
+   PR and changelog content was never synced, which shipped stale changelogs
+   (v2.3.0). The sync+stamp step above supersedes the manual post-release stamping.
 4. Merging the release PR creates the `vX.Y.Z` git tag and a GitHub release via
    release-please. The tag name format is enforced by
    `release-please-config.json` (`include-v-in-tag: true`,
@@ -381,7 +376,7 @@ be installed on this repository.
 | CI                       | `ci.yml`                     | Push to `main`, PRs to `main`                    |
 | Lint GitHub Actions      | `lint-actions.yml`           | PRs and pushes that touch `.github/workflows/**` |
 | Release                  | `release.yml`                | Push on `v*` tags                                |
-| Release Please           | `release-please.yml`         | Push to `main`                                   |
+| Release Please           | `release-please.yml`         | workflow_dispatch (deliberate cut)               |
 | Compatibility Check      | `is-compatible.yml`          | `workflow_dispatch`                              |
 | Bundle Stats             | `bundle-stats.yml`           | PRs                                              |
 | Coverage Report          | `coverage.yml`               | PRs                                              |
