@@ -4,6 +4,7 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Render the industrial needle: tapered blade, spade tail, metal hub cap
 - Add the needleStyle select (Classic/Industrial) to the needle options
 - Add face-style palette module with style-owned color tables and override resolution
 - Register the faceStyle select (None/Depth/Vintage/Chrome/VU) in the options editor

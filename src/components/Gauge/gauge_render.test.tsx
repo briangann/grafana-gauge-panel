@@ -25,12 +25,15 @@ import {
   scaleLabelFontSize,
   renderCircleGroup,
   renderNeedle,
+  renderNeedleIndustrial,
+  NEEDLE_CAP_METALS,
   renderTicks,
   renderMajorTickLabels,
   renderTitleLabel,
   renderValueLabel,
   renderThresholdBands,
 } from './gauge_render';
+import { FaceStyleId } from '../types';
 
 const mockTheme = {
   visualization: {
@@ -312,7 +315,20 @@ describe('gauge_render', () => {
     });
 
     it('applies font properties', () => {
-      const result = renderMajorTickLabels([60], null, ['0'], 12, 200, 200, 'white', 'Courier', 140, 200, 200, mockTheme);
+      const result = renderMajorTickLabels(
+        [60],
+        null,
+        ['0'],
+        12,
+        200,
+        200,
+        'white',
+        'Courier',
+        140,
+        200,
+        200,
+        mockTheme
+      );
       const { container } = render(<svg>{result}</svg>);
       const text = container.querySelector('text');
       expect(text?.getAttribute('fill')).toBe('white');
@@ -620,6 +636,68 @@ describe('gauge_render', () => {
         const paths = container.querySelectorAll('path');
         expect(paths.length).toBe(1);
       });
+    });
+  });
+
+  describe('renderNeedleIndustrial', () => {
+    const industrial = (needleWidth = 5, faceStyle: FaceStyleId = 'vu-dark') =>
+      render(
+        <svg>
+          {renderNeedleIndustrial(
+            'test-needle',
+            faceStyle,
+            60,
+            200,
+            200,
+            160,
+            130,
+            'red',
+            needleWidth,
+            'rotate(60,200,200)'
+          )}
+        </svg>
+      );
+
+    it('renders a filled blade path carrying the needle id and no markers', () => {
+      const { container } = industrial();
+      const path = container.querySelector('path');
+      expect(path?.getAttribute('id')).toBe('test-needle');
+      expect(path?.getAttribute('fill')).toBe('red');
+      expect(path?.getAttribute('stroke')).toBe('none');
+      expect(container.innerHTML).not.toContain('marker');
+    });
+
+    it('renders the metal cap gradient and dark center jewel', () => {
+      const { container } = industrial();
+      expect(container.querySelector('radialGradient')).not.toBeNull();
+      const circles = container.querySelectorAll('circle');
+      expect(circles[0].getAttribute('r')).toBe('8');
+      expect(circles[1].getAttribute('r')).toBe('2.4');
+      expect(circles[1].getAttribute('fill')).toBe('#242424');
+    });
+
+    it('uses brass metal on warm faces and steel on cool faces', () => {
+      const warm = industrial(5, 'vu-dark');
+      const cool = industrial(5, 'chrome');
+      const firstStop = (c: HTMLElement) => c.querySelector('radialGradient stop')?.getAttribute('stop-color');
+      expect(firstStop(warm.container)).toBe('#f4d99a');
+      expect(firstStop(cool.container)).toBe('#f2f2f2');
+      expect(NEEDLE_CAP_METALS.none[0]).toBe('#f2f2f2');
+    });
+
+    it('shapes the hub width from needleWidth', () => {
+      const thin = industrial(2);
+      const wide = industrial(10);
+      expect(thin.container.querySelector('path')?.getAttribute('d')).not.toBe(
+        wide.container.querySelector('path')?.getAttribute('d')
+      );
+    });
+
+    it('keeps a valid hub at the minimum needle width', () => {
+      const { container } = industrial(1);
+      const d = container.querySelector('path')?.getAttribute('d') ?? '';
+      expect(d.length).toBeGreaterThan(0);
+      expect(d).not.toContain('NaN');
     });
   });
 });
