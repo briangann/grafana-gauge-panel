@@ -3,6 +3,8 @@ import { GaugePanel } from './components/GaugePanel';
 import {
   FACE_COLOR_DEFAULTS,
   FaceStyleOptions,
+  GLASS_DEFAULT,
+  GLASS_OPTIONS,
   TICK_WIDTH_MINOR_DEFAULT,
   FontFamilyOptions,
   FontSizes,
@@ -77,6 +79,18 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         defaultValue: 'none',
         settings: {
           options: FaceStyleOptions,
+        },
+      })
+
+      // Glass overlay
+      .addSelect({
+        name: 'Glass',
+        path: 'glassVariant',
+        description: 'Glass overlay layered over any face style',
+        category: ['Standard options'],
+        defaultValue: GLASS_DEFAULT,
+        settings: {
+          options: GLASS_OPTIONS,
         },
       })
 

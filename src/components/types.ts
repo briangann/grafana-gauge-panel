@@ -48,6 +48,7 @@ export interface GaugeOptions {
   tickMinorColor: string;
   // Face styles
   faceStyle?: FaceStyleId;
+  glassVariant?: GlassVariant;
 
   // Gauge Radial
   gaugeRadius: number;
@@ -112,6 +113,16 @@ export const FaceStyleOptions: SelectableValue[] = [
 ];
 
 export const TICK_WIDTH_MINOR_DEFAULT = 1;
+
+export type GlassVariant = 'off' | 'soft' | 'crystal' | 'rim' | 'smoked';
+export const GLASS_DEFAULT: GlassVariant = 'off';
+export const GLASS_OPTIONS: SelectableValue[] = [
+  { label: 'Off', value: 'off' },
+  { label: 'Soft sheen', value: 'soft' },
+  { label: 'Crystal', value: 'crystal' },
+  { label: 'Rim', value: 'rim' },
+  { label: 'Smoked', value: 'smoked' },
+];
 
 // Schema defaults for the colors a styled face can own; module.ts registration and
 // face_styles.tsx override resolution both read these so there is one source of truth.

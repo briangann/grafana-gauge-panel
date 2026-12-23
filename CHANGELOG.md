@@ -13,6 +13,7 @@ All changes noted here.
 - Add fedropshadow to the cspell dictionary and ignore superpowers scratch docs
 - Compare face-style color overrides case-insensitively so re-picked defaults stay unset
 - Widen minor ticks on the vu face styles so they read over threshold bands
+- Register the Glass select (off/soft/crystal/rim/smoked) over any face style
 - Historically (learned cutting v2.3.0): the release-please stamper ran only when it
   created the release PR and the release branch could carry a stale changelog, needing
   a manual date stamp after the release; this round's sync+stamp supersedes that
