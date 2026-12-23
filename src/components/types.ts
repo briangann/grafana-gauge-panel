@@ -127,13 +127,31 @@ export type CompassRoseId = 'off' | 'star' | 'cardinal' | 'intercardinal';
 export type CompassFinishId = 'solid' | 'twotone';
 
 export const COMPASS_SOUTH_COLOR_DEFAULT = '#a9b0b6';
+
+export const COMPASS_ROSE_OPTIONS: SelectableValue[] = [
+  { label: 'Off', value: 'off' },
+  { label: 'Star', value: 'star' },
+  { label: 'Star + Cardinal', value: 'cardinal' },
+  { label: 'Star + Cardinal + Intercardinal', value: 'intercardinal' },
+];
+
+export const COMPASS_FINISH_OPTIONS: SelectableValue[] = [
+  { label: 'Solid', value: 'solid' },
+  { label: 'Two-Tone', value: 'twotone' },
+];
+
+export const COMPASS_FINISH_SHOW_IF = (c: Pick<GaugeOptions, 'compassRose'>): boolean => c.compassRose !== 'off';
+
+export const COMPASS_SOUTH_SHOW_IF = (c: Pick<GaugeOptions, 'needleStyle'>): boolean => c.needleStyle === 'compass';
+
 export const NEEDLE_STYLE_DEFAULT: NeedleStyleId = 'classic';
 export const NEEDLE_STYLE_OPTIONS: SelectableValue[] = [
   { label: 'Classic', value: 'classic' },
   { label: 'Industrial', value: 'industrial' },
+  { label: 'Compass', value: 'compass' },
 ];
 export const NEEDLE_STYLE_DESCRIPTION =
-  'Classic stroked needle, or the industrial blade with metal hub cap. End/start markers are ignored in Industrial';
+  'Classic stroked needle, or the industrial blade with metal hub cap, or the two-tone compass needle with rose. End/start markers are ignored in Industrial and Compass';
 export const GLASS_DEFAULT: GlassVariant = 'off';
 export const GLASS_OPTIONS: SelectableValue[] = [
   { label: 'Off', value: 'off' },

@@ -4,6 +4,7 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Add Compass needle style, compass rose and star finish selects with showIf gating
 - Wire the compass needle and dial rose into gauge rendering with south-color override
 - Render the compass needle (two-tone kites, dome pivot) and dial rose star/letters
 - Note in the Needle Style option help that markers are ignored in Industrial
