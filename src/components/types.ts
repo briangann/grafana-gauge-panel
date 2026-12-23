@@ -50,6 +50,8 @@ export interface GaugeOptions {
   faceStyle?: FaceStyleId;
   glassVariant?: GlassVariant;
   needleStyle?: NeedleStyleId;
+  compassRose?: CompassRoseId;
+  compassStarFinish?: CompassFinishId;
 
   // Gauge Radial
   gaugeRadius: number;
@@ -117,7 +119,13 @@ export const TICK_WIDTH_MINOR_DEFAULT = 1;
 
 export type GlassVariant = 'off' | 'soft' | 'crystal' | 'rim' | 'smoked';
 
-export type NeedleStyleId = 'classic' | 'industrial';
+export type NeedleStyleId = 'classic' | 'industrial' | 'compass';
+
+export type CompassRoseId = 'off' | 'star' | 'cardinal' | 'intercardinal';
+
+export type CompassFinishId = 'solid' | 'twotone';
+
+export const COMPASS_SOUTH_COLOR_DEFAULT = '#a9b0b6';
 export const NEEDLE_STYLE_DEFAULT: NeedleStyleId = 'classic';
 export const NEEDLE_STYLE_OPTIONS: SelectableValue[] = [
   { label: 'Classic', value: 'classic' },

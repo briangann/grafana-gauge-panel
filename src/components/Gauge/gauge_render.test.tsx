@@ -26,6 +26,8 @@ import {
   renderCircleGroup,
   renderNeedle,
   renderNeedleIndustrial,
+  renderNeedleCompass,
+  renderCompassRose,
   NEEDLE_CAP_METALS,
   renderTicks,
   renderMajorTickLabels,
@@ -698,6 +700,88 @@ describe('gauge_render', () => {
       const d = container.querySelector('path')?.getAttribute('d') ?? '';
       expect(d.length).toBeGreaterThan(0);
       expect(d).not.toContain('NaN');
+    });
+  });
+
+  describe('renderNeedleCompass', () => {
+    const compass = (needleWidth: number) =>
+      render(<svg>{renderNeedleCompass('needle', 'none', 0, 157, 157, 100, '#cf3428', '#123456', needleWidth)}</svg>);
+
+    it('fills the north kite with needleColor and the south kite with southColor', () => {
+      const { container } = compass(10);
+      const fills = [...container.querySelectorAll('#needleCompass #needle path')].map((p) =>
+        p.getAttribute('fill')
+      );
+      expect(fills).toEqual(['#cf3428', '#123456']);
+    });
+
+    it('wraps both kites in a group carrying needleId', () => {
+      const { container } = compass(10);
+      const rotating = container.querySelector('#needleCompass #needle');
+      expect(rotating).not.toBeNull();
+      expect(rotating?.querySelectorAll('path')).toHaveLength(2);
+    });
+
+    it('builds the dome gradient from the face metal stops', () => {
+      const { container } = compass(10);
+      const gradient = container.querySelector('#needle-dome');
+      const stops = [...(gradient?.querySelectorAll('stop') ?? [])].map((s) => s.getAttribute('stop-color'));
+      expect(stops).toEqual([NEEDLE_CAP_METALS.none[0], NEEDLE_CAP_METALS.none[1], NEEDLE_CAP_METALS.none[2]]);
+      expect(container.querySelector('#needleCompass circle')?.getAttribute('r')).toBe('4.5');
+    });
+
+    it('keeps kite geometry finite at needleWidth 0', () => {
+      const { container } = compass(0);
+      const ds = [...container.querySelectorAll('#needleCompass path')].map((p) => p.getAttribute('d') ?? '');
+      expect(ds.length).toBeGreaterThan(0);
+      for (const d of ds) {
+        expect(d).not.toContain('NaN');
+      }
+    });
+
+    it('renders no marker shapes', () => {
+      const { container } = compass(10);
+      expect(container.querySelectorAll('#needleCompass path')).toHaveLength(2);
+      expect(container.querySelectorAll('#needleCompass circle')).toHaveLength(1);
+    });
+  });
+
+  describe('renderCompassRose', () => {
+    const rose = (variant: Parameters<typeof renderCompassRose>[5], finish: Parameters<typeof renderCompassRose>[6]) =>
+      render(<svg>{renderCompassRose(157, 157, 100, '#3274d9', '#111111', variant, finish)}</svg>);
+
+    it('renders one star path for the solid finish', () => {
+      const { container } = rose('star', 'solid');
+      expect(container.querySelectorAll('#compassRose path')).toHaveLength(1);
+    });
+
+    it('renders sixteen half-point paths for the two-tone finish', () => {
+      const { container } = rose('star', 'twotone');
+      expect(container.querySelectorAll('#compassRose path')).toHaveLength(16);
+    });
+
+    it('renders N E S W letters for the cardinal variant', () => {
+      const { container } = rose('cardinal', 'solid');
+      expect([...container.querySelectorAll('#compassRose text')].map((t) => t.textContent)).toEqual([
+        'N',
+        'E',
+        'S',
+        'W',
+      ]);
+    });
+
+    it('renders eight letters including NE SE SW NW for intercardinal', () => {
+      const { container } = rose('intercardinal', 'solid');
+      const letters = [...container.querySelectorAll('#compassRose text')].map((t) => t.textContent);
+      expect(letters).toHaveLength(8);
+      for (const wanted of ['NE', 'SE', 'SW', 'NW']) {
+        expect(letters).toContain(wanted);
+      }
+    });
+
+    it('renders no letters for the star variant', () => {
+      const { container } = rose('star', 'solid');
+      expect(container.querySelectorAll('#compassRose text')).toHaveLength(0);
     });
   });
 });

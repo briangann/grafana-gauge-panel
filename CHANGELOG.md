@@ -4,6 +4,7 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Render the compass needle (two-tone kites, dome pivot) and dial rose star/letters
 - Note in the Needle Style option help that markers are ignored in Industrial
 - Optimize committed screenshot PNGs with pngquant (2.2MB -> 540KB) and require it for new captures
 - Document the industrial needle style and the hub cap metal rule in the README

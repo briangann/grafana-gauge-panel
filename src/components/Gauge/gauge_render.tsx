@@ -2,7 +2,14 @@ import React from 'react';
 
 import { GrafanaTheme2, Threshold, getActiveThreshold, sortThresholds, ThresholdsConfig } from '@grafana/data';
 
-import { ExpandedThresholdBand, FaceStyleId, GaugeOptions, Markers } from '../types';
+import {
+  CompassFinishId,
+  CompassRoseId,
+  ExpandedThresholdBand,
+  FaceStyleId,
+  GaugeOptions,
+  Markers,
+} from '../types';
 import { drawBand, labelXCalc, labelYCalc, needleCalc } from './utils';
 
 export const scaleLabelFontSize = (fontSize: number, radius: number, ticknessGaugeBasis: number) => {
@@ -185,6 +192,153 @@ export const renderNeedleIndustrial = (
       </defs>
       <circle cx={originX} cy={originY} r={capR} fill={`url(#${needleId}-cap)`} stroke="none" />
       <circle cx={originX} cy={originY} r={capR * 0.3} fill="#242424" stroke="none" />
+    </g>
+  );
+};
+
+export const renderNeedleCompass = (
+  needleId: string,
+  faceStyle: FaceStyleId,
+  zeroNeedleAngle: number,
+  originX: number,
+  originY: number,
+  radius: number,
+  needleColor: string,
+  southColor: string,
+  needleWidth: number,
+  initialTransform?: string
+): React.ReactElement => {
+  const angleRad = ((zeroNeedleAngle + 90) * Math.PI) / 180;
+  const ux = Math.cos(angleRad);
+  const uy = Math.sin(angleRad);
+  const vx = -uy;
+  const vy = ux;
+  const pt = (along: number, across: number): string =>
+    `${(originX + ux * along + vx * across).toFixed(2)},${(originY + uy * along + vy * across).toFixed(2)}`;
+
+  const northLen = radius * 0.66;
+  const southLen = radius * 0.55;
+  const kite = (len: number, sign: number): string => {
+    const wb = Math.max(len * 0.11, needleWidth * 0.8);
+    const w0 = wb * 0.55;
+    return (
+      `M ${pt(0, -w0)} L ${pt(sign * len * 0.35, -wb)} L ${pt(sign * len, 0)} ` +
+      `L ${pt(sign * len * 0.35, wb)} L ${pt(0, w0)} Z`
+    );
+  };
+
+  const [capLight, capMid, capDark] = NEEDLE_CAP_METALS[faceStyle] ?? NEEDLE_CAP_METALS.none;
+  const domeR = radius * 0.045;
+  return (
+    <g id="needleCompass">
+      <g id={needleId} transform={initialTransform}>
+        <path d={kite(northLen, 1)} fill={needleColor} stroke="none" />
+        <path d={kite(southLen, -1)} fill={southColor} stroke="none" />
+      </g>
+      <defs>
+        <radialGradient id={`${needleId}-dome`} cx="38%" cy="34%" r="75%">
+          <stop offset="0%" stopColor={capLight} />
+          <stop offset="55%" stopColor={capMid} />
+          <stop offset="100%" stopColor={capDark} />
+        </radialGradient>
+      </defs>
+      <circle cx={originX} cy={originY} r={domeR} fill={`url(#${needleId}-dome)`} stroke="none" />
+    </g>
+  );
+};
+
+const ROSE_LETTERS: Record<string, Array<[string, number]>> = {
+  cardinal: [
+    ['N', 0],
+    ['E', 90],
+    ['S', 180],
+    ['W', 270],
+  ],
+  intercardinal: [
+    ['N', 0],
+    ['NE', 45],
+    ['E', 90],
+    ['SE', 135],
+    ['S', 180],
+    ['SW', 225],
+    ['W', 270],
+    ['NW', 315],
+  ],
+};
+
+export const renderCompassRose = (
+  originX: number,
+  originY: number,
+  radius: number,
+  starColor: string,
+  letterColor: string,
+  variant: CompassRoseId,
+  finish: CompassFinishId
+): React.ReactElement => {
+  const outer = radius * 0.4;
+  const inner = outer * 0.2;
+  const diagonal = outer * 0.55;
+  const ptAt = (deg: number, r: number): string => {
+    const bearing = (deg * Math.PI) / 180;
+    return `${(originX + r * Math.sin(bearing)).toFixed(2)},${(originY - r * Math.cos(bearing)).toFixed(2)}`;
+  };
+  const pts: string[] = [];
+  for (let k = 0; k < 8; k++) {
+    const rOut = k % 2 === 0 ? outer : diagonal;
+    pts.push(ptAt(k * 45, rOut));
+    pts.push(ptAt(k * 45 + 22.5, inner));
+  }
+  const letterRing = radius * 0.55;
+  const letters = ROSE_LETTERS[variant] ?? [];
+  const letterSize = radius * 0.065;
+  const interSize = radius * 0.05;
+  const starBody =
+    finish === 'twotone' ? (
+      <g>
+        {Array.from({ length: 8 }, (_, k) => (
+          <g key={k}>
+            <path
+              d={`M ${originX},${originY} L ${ptAt(k * 45, k % 2 === 0 ? outer : diagonal)} L ${ptAt(
+                k * 45 - 22.5,
+                inner
+              )} Z`}
+              fill={starColor}
+            />
+            <path
+              d={`M ${originX},${originY} L ${ptAt(k * 45, k % 2 === 0 ? outer : diagonal)} L ${ptAt(
+                k * 45 + 22.5,
+                inner
+              )} Z`}
+              fill={starColor}
+              fillOpacity={0.45}
+            />
+          </g>
+        ))}
+      </g>
+    ) : (
+      <path d={`M ${pts[0]} L ${pts.slice(1).join(' L ')} Z`} fill={starColor} />
+    );
+  return (
+    <g id="compassRose">
+      {starBody}
+      {letters.map(([text, deg]) => {
+        const bearing = (deg * Math.PI) / 180;
+        const size = text.length === 1 ? letterSize : interSize;
+        return (
+          <text
+            key={text}
+            x={originX + letterRing * Math.sin(bearing)}
+            y={originY - letterRing * Math.cos(bearing)}
+            fill={letterColor}
+            fontSize={size}
+            fontWeight={600}
+            textAnchor="middle"
+            dominantBaseline="central"
+          >
+            {text}
+          </text>
+        );
+      })}
     </g>
   );
 };
