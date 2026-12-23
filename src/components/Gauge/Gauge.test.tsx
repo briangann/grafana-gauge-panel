@@ -353,4 +353,52 @@ describe('Gauge', () => {
       expect(onTicksClamped).toHaveBeenCalledWith(true);
     });
   });
+
+  describe('face styles', () => {
+    const markup = (overrides: Partial<GaugeOptions> = {}) => {
+      const { container } = render(<Gauge {...defaultOptions} {...overrides} />);
+      return container.innerHTML;
+    };
+
+    it('renders glow and vignette for vu', () => {
+      const html = markup({ faceStyle: 'vu' });
+      expect(html).toContain('feDropShadow');
+      expect(html).toContain('-fs-vignette');
+    });
+
+    it('renders no glow for the flat face', () => {
+      expect(markup()).not.toContain('feDropShadow');
+    });
+
+    it('lets an explicit tick label color win and the palette fill in otherwise', () => {
+      expect(markup({ faceStyle: 'vu', tickLabelColor: '#123456' })).toContain('fill="#123456"');
+      expect(markup({ faceStyle: 'vu', tickLabelColor: '#000000' })).toContain('fill="#2f2410"');
+    });
+
+    it('derives depth bezel stops from the edge colors', () => {
+      expect(markup({ faceStyle: 'depth', outerEdgeColor: '#ff0000' })).toContain('stop-color="#ff5959"');
+    });
+
+    it('suppresses the threshold background tint on styled faces', () => {
+      const thresholds = { mode: ThresholdsMode.Absolute, steps: [{ value: 0, color: '#123456' }] };
+      expect(markup({ showThresholdStateOnBackground: true, thresholds })).toContain('fill="#123456"');
+      expect(markup({ faceStyle: 'vu', showThresholdStateOnBackground: true, thresholds })).not.toContain(
+        '#123456'
+      );
+    });
+
+    it('widens minor ticks on vu-dark so they read over the bands', () => {
+      const styled = render(<Gauge {...defaultOptions} faceStyle="vu-dark" />);
+      expect(styled.container.querySelector('#minorTickMarks path')?.getAttribute('stroke-width')).toBe('2px');
+      const flat = render(<Gauge {...defaultOptions} />);
+      expect(flat.container.querySelector('#minorTickMarks path')?.getAttribute('stroke-width')).toBe('1px');
+    });
+
+    it('collapses unknown styles to flat', () => {
+      // Simulates a persisted legacy value the type system no longer allows.
+      const html = markup({ faceStyle: 'vu-cool' as unknown as GaugeOptions['faceStyle'] });
+      expect(html).not.toContain('feDropShadow');
+      expect(html).not.toContain('-fs-');
+    });
+  });
 });

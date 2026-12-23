@@ -2,8 +2,17 @@
 
 All changes noted here.
 
-## v2.3.1 (unreleased)
+## v2.4.0 (unreleased)
 
+- Add face-style palette module with style-owned color tables and override resolution
+- Register the faceStyle select (None/Depth/Vintage/Chrome/VU) in the options editor
+- Render face styles behind the gauge; styled faces replace the threshold background tint
+- Add the vu-dark face style: pale labels on a dark dial with amber glow
+- Brighten vu-dark minor ticks so they stand out over the threshold bands
+- Document face styles, the color-override rule, and depth edge-color behavior in the README
+- Add fedropshadow to the cspell dictionary and ignore superpowers scratch docs
+- Compare face-style color overrides case-insensitively so re-picked defaults stay unset
+- Widen minor ticks on the vu face styles so they read over threshold bands
 - Document the release-please stamper gating in AGENTS.md §10: the stamp step only runs
   when release-please creates a new release PR, and the release branch's CHANGELOG can
   be stale under `skip-changelog: true`; existing release PRs need a manual date stamp

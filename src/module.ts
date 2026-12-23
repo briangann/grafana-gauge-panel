@@ -1,6 +1,9 @@
 import { FieldConfigProperty, PanelPlugin } from '@grafana/data';
 import { GaugePanel } from './components/GaugePanel';
 import {
+  FACE_COLOR_DEFAULTS,
+  FaceStyleOptions,
+  TICK_WIDTH_MINOR_DEFAULT,
   FontFamilyOptions,
   FontSizes,
   GaugeOptions,
@@ -63,6 +66,17 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         defaultValue: OperatorOptions[0].value,
         settings: {
           options: OperatorOptions,
+        },
+      })
+      // Face style
+      .addSelect({
+        name: 'Face Style',
+        path: 'faceStyle',
+        description: 'Physical face treatment: bezel, dial and lighting',
+        category: ['Standard options'],
+        defaultValue: 'none',
+        settings: {
+          options: FaceStyleOptions,
         },
       })
 
@@ -272,42 +286,42 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Pivot',
         path: 'pivotColor',
         category: ['Coloring'],
-        defaultValue: '#999999',
+        defaultValue: FACE_COLOR_DEFAULTS.pivotColor,
         description: 'Color of the central pivot circle',
       })
       .addColorPicker({
         name: 'Needle',
         path: 'needleColor',
         category: ['Coloring'],
-        defaultValue: '#0099cc',
+        defaultValue: FACE_COLOR_DEFAULTS.needleColor,
         description: 'Color of the needle',
       })
       .addColorPicker({
         name: 'Units Label',
         path: 'unitsLabelColor',
         category: ['Coloring'],
-        defaultValue: '#000000',
+        defaultValue: FACE_COLOR_DEFAULTS.unitsLabelColor,
         description: 'The color of the units text, at the bottom of the gauge',
       })
       .addColorPicker({
         name: 'Tick Label',
         path: 'tickLabelColor',
         category: ['Coloring'],
-        defaultValue: '#000000',
+        defaultValue: FACE_COLOR_DEFAULTS.tickLabelColor,
         description: 'The color of the tick labels',
       })
       .addColorPicker({
         name: 'Tick Major',
         path: 'tickMajorColor',
         category: ['Coloring'],
-        defaultValue: '#0099CC',
+        defaultValue: FACE_COLOR_DEFAULTS.tickMajorColor,
         description: 'Color of the major ticks',
       })
       .addColorPicker({
         name: 'Tick Minor',
         path: 'tickMinorColor',
         category: ['Coloring'],
-        defaultValue: '#000000',
+        defaultValue: FACE_COLOR_DEFAULTS.tickMinorColor,
         description: 'Color of the minor ticks',
       })
 
@@ -451,7 +465,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Tick Width Minor',
         path: 'tickWidthMinor',
         description: 'Width of the minor ticks in pixels',
-        defaultValue: 1,
+        defaultValue: TICK_WIDTH_MINOR_DEFAULT,
         settings: {
           placeHolder: '1',
           min: 0,
