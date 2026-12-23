@@ -11,6 +11,7 @@ import {
   GaugeOptions,
   MarkerOptions,
   NEEDLE_STYLE_DEFAULT,
+  NEEDLE_STYLE_DESCRIPTION,
   NEEDLE_STYLE_OPTIONS,
   OperatorOptions,
 } from 'components/types';
@@ -164,7 +165,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
       .addSelect({
         name: 'Needle Style',
         path: 'needleStyle',
-        description: 'Classic stroked needle, or the industrial blade with metal hub cap',
+        description: NEEDLE_STYLE_DESCRIPTION,
         category: ['Needle Options'],
         defaultValue: NEEDLE_STYLE_DEFAULT,
         settings: {

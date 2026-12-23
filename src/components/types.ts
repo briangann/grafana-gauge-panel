@@ -123,6 +123,8 @@ export const NEEDLE_STYLE_OPTIONS: SelectableValue[] = [
   { label: 'Classic', value: 'classic' },
   { label: 'Industrial', value: 'industrial' },
 ];
+export const NEEDLE_STYLE_DESCRIPTION =
+  'Classic stroked needle, or the industrial blade with metal hub cap. End/start markers are ignored in Industrial';
 export const GLASS_DEFAULT: GlassVariant = 'off';
 export const GLASS_OPTIONS: SelectableValue[] = [
   { label: 'Off', value: 'off' },

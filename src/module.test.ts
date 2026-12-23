@@ -1,4 +1,10 @@
-import { GLASS_DEFAULT, GLASS_OPTIONS, NEEDLE_STYLE_DEFAULT, NEEDLE_STYLE_OPTIONS } from './components/types';
+import {
+  GLASS_DEFAULT,
+  GLASS_OPTIONS,
+  NEEDLE_STYLE_DEFAULT,
+  NEEDLE_STYLE_DESCRIPTION,
+  NEEDLE_STYLE_OPTIONS,
+} from './components/types';
 
 describe('module test', () => {
   it('plugin should be defined', () => {
@@ -13,5 +19,9 @@ describe('module test', () => {
   it('exposes the needle style select values and default', () => {
     expect(NEEDLE_STYLE_OPTIONS.map((o) => o.value)).toEqual(['classic', 'industrial']);
     expect(NEEDLE_STYLE_DEFAULT).toBe('classic');
+  });
+
+  it('documents in the needle style help that markers are ignored', () => {
+    expect(NEEDLE_STYLE_DESCRIPTION ?? '').toContain('ignored');
   });
 });
