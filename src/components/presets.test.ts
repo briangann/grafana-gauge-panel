@@ -1,31 +1,126 @@
-import { AXIS_DEFAULTS, applyPreset, dialFamilyOf, matchPreset, PRESET_DEFINITIONS, themeDelta } from './presets';
+import {
+  AXIS_DEFAULTS,
+  applyPreset,
+  dialFamilyOf,
+  matchPreset,
+  PRESET_DEFINITIONS,
+  PresetBundle,
+  themeDelta,
+} from './presets';
 import { GaugeOptions, PresetId } from './types';
 
 const base: Partial<GaugeOptions> = { ...AXIS_DEFAULTS };
 
-describe('PRESET_DEFINITIONS', () => {
-  it('pins the twelve showcase combos', () => {
-    expect(PRESET_DEFINITIONS.map((p) => p.id)).toEqual([
-      'flat',
-      'depth',
-      'chrome',
-      'vu-dark',
-      'vu-dark-rim',
-      'vu-dark-smoked',
-      'industrial',
-      'compass',
-      'vintage',
-      'vintage-smoked',
-      'vu',
-      'vu-compass',
-    ]);
-    expect(PRESET_DEFINITIONS.find((p) => p.id === 'vu-dark-rim')?.bundle).toEqual({
+const SPEC_TABLE: Array<[PresetId, PresetBundle]> = [
+  [
+    'flat',
+    { faceStyle: 'none', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid' },
+  ],
+  [
+    'depth',
+    { faceStyle: 'depth', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid' },
+  ],
+  [
+    'chrome',
+    {
+      faceStyle: 'chrome',
+      glassVariant: 'off',
+      needleStyle: 'classic',
+      compassRose: 'off',
+      compassStarFinish: 'solid',
+    },
+  ],
+  [
+    'vu-dark',
+    {
+      faceStyle: 'vu-dark',
+      glassVariant: 'off',
+      needleStyle: 'classic',
+      compassRose: 'off',
+      compassStarFinish: 'solid',
+    },
+  ],
+  [
+    'vu-dark-rim',
+    {
       faceStyle: 'vu-dark',
       glassVariant: 'rim',
       needleStyle: 'classic',
       compassRose: 'off',
       compassStarFinish: 'solid',
-    });
+    },
+  ],
+  [
+    'vu-dark-smoked',
+    {
+      faceStyle: 'vu-dark',
+      glassVariant: 'smoked',
+      needleStyle: 'classic',
+      compassRose: 'off',
+      compassStarFinish: 'solid',
+    },
+  ],
+  [
+    'industrial',
+    {
+      faceStyle: 'none',
+      glassVariant: 'off',
+      needleStyle: 'industrial',
+      compassRose: 'off',
+      compassStarFinish: 'solid',
+    },
+  ],
+  [
+    'compass',
+    {
+      faceStyle: 'none',
+      glassVariant: 'off',
+      needleStyle: 'compass',
+      compassRose: 'cardinal',
+      compassStarFinish: 'solid',
+    },
+  ],
+  [
+    'vintage',
+    {
+      faceStyle: 'vintage',
+      glassVariant: 'off',
+      needleStyle: 'classic',
+      compassRose: 'off',
+      compassStarFinish: 'solid',
+    },
+  ],
+  [
+    'vintage-smoked',
+    {
+      faceStyle: 'vintage',
+      glassVariant: 'smoked',
+      needleStyle: 'classic',
+      compassRose: 'off',
+      compassStarFinish: 'solid',
+    },
+  ],
+  [
+    'vu',
+    { faceStyle: 'vu', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid' },
+  ],
+  [
+    'vu-compass',
+    {
+      faceStyle: 'vu',
+      glassVariant: 'off',
+      needleStyle: 'compass',
+      compassRose: 'cardinal',
+      compassStarFinish: 'solid',
+    },
+  ],
+];
+
+describe('PRESET_DEFINITIONS', () => {
+  it('pins the twelve showcase combos', () => {
+    expect(PRESET_DEFINITIONS.map((preset) => [preset.id, preset.bundle] as [PresetId, PresetBundle])).toEqual(
+      SPEC_TABLE
+    );
   });
 
   it('gives non-compass rows inert rose defaults', () => {

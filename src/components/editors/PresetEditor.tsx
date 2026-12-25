@@ -1,5 +1,5 @@
 import React from 'react';
-import { StandardEditorProps } from '@grafana/data';
+import { SelectableValue, StandardEditorProps } from '@grafana/data';
 import { Select, useTheme2 } from '@grafana/ui';
 import { matchPreset, PRESET_DEFINITIONS } from '../presets';
 import { GaugeOptions, PresetId } from '../types';
@@ -12,9 +12,9 @@ export const PresetEditor: React.FC<Props> = ({ onChange, context }) => {
   const theme = useTheme2();
   const derived = matchPreset(context.options ?? {}, theme.isLight);
 
-  const options = [
+  const options: Array<SelectableValue<PresetId | 'custom'>> = [
     ...PRESET_DEFINITIONS.map((preset) => ({ label: preset.label, value: preset.id })),
-    { label: 'Custom', value: CUSTOM_VALUE as const },
+    { label: 'Custom', value: CUSTOM_VALUE },
   ];
 
   return (

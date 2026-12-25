@@ -15,7 +15,14 @@ import { AXIS_DEFAULTS } from '../presets';
 import { GaugeOptions, PresetId } from '../types';
 
 const renderEditor = (options: Partial<GaugeOptions>, onChange: (value?: PresetId) => void = jest.fn()) =>
-  render(<PresetEditor value="none" onChange={onChange} item={{ path: 'preset' }} context={{ data: [], options }} />);
+  render(
+    <PresetEditor
+      value="none"
+      onChange={onChange}
+      item={{ id: 'preset', name: 'Preset' }}
+      context={{ data: [], options: options as GaugeOptions }}
+    />
+  );
 
 describe('PresetEditor', () => {
   beforeEach(() => {

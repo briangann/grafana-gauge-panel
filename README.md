@@ -39,8 +39,9 @@ The React port has separated the configuration options into multiple searchable 
 ![Presets](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/presets-vu-compass.png)
 
 The Presets option applies a curated combination of face style, glass, needle
-style and compass rose in a single pick. Picking rewrites only those five
-options; limits, fonts, colors and tick geometry keep their current values.
+style, compass rose and star finish in a single pick. Picking rewrites only
+those five options; limits, fonts, colors and tick geometry keep their current
+values.
 The select shows the preset matching the current combination, or **Custom**
 when any of the five diverges, and switching the dashboard theme can flip the
 label back to Custom until the preset is picked again.
@@ -64,6 +65,9 @@ glass keep that choice in every theme.
 | Vintage smoked    | vintage    | smoked | classic    | off      |
 | VU backlit        | vu         | off    | classic    | off      |
 | VU compass        | vu         | off    | compass    | cardinal |
+
+Star finish is `solid` in every preset; the two-tone star stays a manual pick
+afterwards.
 
 #### Standard Options
 
