@@ -1,6 +1,11 @@
 import { FieldConfigProperty, PanelPlugin } from '@grafana/data';
 import { GaugePanel } from './components/GaugePanel';
 import {
+  COMPASS_FINISH_OPTIONS,
+  COMPASS_FINISH_SHOW_IF,
+  COMPASS_ROSE_OPTIONS,
+  COMPASS_SOUTH_COLOR_DEFAULT,
+  COMPASS_SOUTH_SHOW_IF,
   FACE_COLOR_DEFAULTS,
   FaceStyleOptions,
   GLASS_DEFAULT,
@@ -173,6 +178,31 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         },
       })
 
+      // compassRose
+      .addSelect({
+        name: 'Compass Rose',
+        path: 'compassRose',
+        description: 'Dial rose behind the needle: bare star, with cardinal or intercardinal letters',
+        category: ['Needle Options'],
+        defaultValue: 'off',
+        settings: {
+          options: COMPASS_ROSE_OPTIONS,
+        },
+      })
+
+      // compassStarFinish
+      .addSelect({
+        name: 'Rose Star Finish',
+        path: 'compassStarFinish',
+        description: 'Star point painting: solid fill, or two-tone halves per point',
+        category: ['Needle Options'],
+        defaultValue: 'solid',
+        showIf: COMPASS_FINISH_SHOW_IF,
+        settings: {
+          options: COMPASS_FINISH_OPTIONS,
+        },
+      })
+
       // animateNeedleValueTransition
       .addBooleanSwitch({
         name: 'Animate Needle Transition',
@@ -324,6 +354,14 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         category: ['Coloring'],
         defaultValue: FACE_COLOR_DEFAULTS.needleColor,
         description: 'Color of the needle',
+      })
+      .addColorPicker({
+        name: 'Needle South Color',
+        path: 'compassSouthColor',
+        category: ['Coloring'],
+        defaultValue: COMPASS_SOUTH_COLOR_DEFAULT,
+        description: 'Color of the compass needle south half',
+        showIf: COMPASS_SOUTH_SHOW_IF,
       })
       .addColorPicker({
         name: 'Units Label',

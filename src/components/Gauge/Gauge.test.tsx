@@ -21,7 +21,7 @@ jest.mock('d3', () => ({
     };
     return scale;
   },
-  interpolateString: (a: string, b: string) => (t: number) => t === 0 ? a : b,
+  interpolateString: (a: string, b: string) => (t: number) => (t === 0 ? a : b),
   select: () => ({
     transition: () => ({
       duration: () => ({
@@ -46,7 +46,7 @@ jest.mock('d3', () => ({
 jest.mock('d3-ease', () => ({ easeQuadIn: (t: number) => t * t }));
 
 import { Gauge } from './Gauge';
-import { GaugeOptions } from '../types';
+import { FACE_COLOR_DEFAULTS, GaugeOptions } from '../types';
 
 const defaultOptions: GaugeOptions = {
   displayFormatted: '50.0',
@@ -118,6 +118,75 @@ const defaultOptions: GaugeOptions = {
 };
 
 describe('Gauge', () => {
+  describe('compass', () => {
+    it('renders the compass needle and rose layer together', () => {
+      const { container } = render(<Gauge {...defaultOptions} needleStyle="compass" compassRose="cardinal" />);
+      expect(container.querySelector('#needleCompass')).not.toBeNull();
+      const rose = container.querySelector('#compassRose');
+      expect(rose).not.toBeNull();
+      expect(rose?.textContent).toContain('N');
+    });
+
+    it('renders no rose layer when the rose is off', () => {
+      const { container } = render(<Gauge {...defaultOptions} needleStyle="compass" compassRose="off" />);
+      expect(container.querySelector('#compassRose')).toBeNull();
+      expect(container.querySelector('#needleCompass')).not.toBeNull();
+    });
+
+    it('applies the south color override without a rose', () => {
+      const { container } = render(
+        <Gauge {...defaultOptions} needleStyle="compass" compassRose="off" compassSouthColor="#ff0000" />
+      );
+      const kites = container.querySelectorAll('#needleCompass > g path');
+      expect(kites[1]?.getAttribute('fill')).toBe('#ff0000');
+      expect(container.querySelector('#compassRose')).toBeNull();
+    });
+
+    it('keeps the rotating group id for animation', () => {
+      const { container } = render(<Gauge {...defaultOptions} needleStyle="compass" />);
+      const rotating = container.querySelector('#needleCompass > g');
+      expect(rotating).not.toBeNull();
+      expect(rotating?.getAttribute('id')).toBeTruthy();
+      expect(rotating?.querySelectorAll('path')).toHaveLength(2);
+    });
+
+    it('tints the rose from the face style tick colors', () => {
+      // tickMajorColor must stay at the schema default so the face palette is not treated as customized
+      const paletteNeutral = { ...defaultOptions, tickMajorColor: FACE_COLOR_DEFAULTS.tickMajorColor };
+      const plain = render(<Gauge {...paletteNeutral} needleStyle="compass" compassRose="star" faceStyle="none" />);
+      const dark = render(<Gauge {...paletteNeutral} needleStyle="compass" compassRose="star" faceStyle="vu-dark" />);
+      const fillPlain = plain.container.querySelector('#compassRose path')?.getAttribute('fill');
+      const fillDark = dark.container.querySelector('#compassRose path')?.getAttribute('fill');
+      expect(fillPlain).not.toBeNull();
+      expect(fillDark).not.toBeNull();
+      expect(fillPlain).not.toBe(fillDark);
+    });
+
+    it('draws the rose beneath threshold bands', () => {
+      const { container } = render(
+        <Gauge
+          {...defaultOptions}
+          needleStyle="compass"
+          compassRose="star"
+          showThresholdBandOnGauge={true}
+          showThresholdBandLowerRange={true}
+          thresholds={{
+            mode: ThresholdsMode.Absolute,
+            steps: [
+              { value: -Infinity, color: 'green' },
+              { value: 80, color: 'red' },
+            ],
+          }}
+        />
+      );
+      const rose = container.querySelector('#compassRose');
+      const band = container.querySelector('svg > g > path');
+      expect(rose).not.toBeNull();
+      expect(band).not.toBeNull();
+      expect(rose!.compareDocumentPosition(band as Node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+  });
+
   describe('SVG structure', () => {
     it('renders an SVG element', () => {
       const { container } = render(<Gauge {...defaultOptions} />);

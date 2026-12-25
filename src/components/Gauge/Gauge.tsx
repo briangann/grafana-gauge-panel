@@ -5,13 +5,15 @@ import { scaleLinear } from 'd3';
 import { useStyles2, useTheme2 } from '@grafana/ui';
 import { getActiveThreshold, GrafanaTheme2 } from '@grafana/data';
 
-import { FACE_STYLE_IDS, FaceStyleId, GaugeOptions, NEEDLE_STYLE_DEFAULT } from '../types';
+import { COMPASS_SOUTH_COLOR_DEFAULT, FACE_STYLE_IDS, FaceStyleId, GaugeOptions, NEEDLE_STYLE_DEFAULT } from '../types';
 import { createNeedleMarkers, labelYCalc } from './utils';
 import { computeNeedleAngle } from './needle_utils';
 import {
   renderCircleGroup,
   renderMajorTickLabels,
+  renderCompassRose,
   renderNeedle,
+  renderNeedleCompass,
   renderNeedleIndustrial,
   renderThresholdBands,
   renderTicks,
@@ -166,7 +168,45 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
   });
 
   const needleStyle = options.needleStyle ?? NEEDLE_STYLE_DEFAULT;
+  const compassRose = options.compassRose ?? 'off';
+  const roseElement = useMemo(
+    () =>
+      compassRose === 'off'
+        ? null
+        : renderCompassRose(
+            originX,
+            originY,
+            innerEdgeRadius,
+            faceColors.tickMajorColor,
+            faceColors.tickLabelColor,
+            compassRose,
+            options.compassStarFinish ?? 'solid'
+          ),
+    [
+      compassRose,
+      options.compassStarFinish,
+      originX,
+      originY,
+      innerEdgeRadius,
+      faceColors.tickMajorColor,
+      faceColors.tickLabelColor,
+    ]
+  );
   const needleElement = useMemo(() => {
+    if (needleStyle === 'compass') {
+      return renderNeedleCompass(
+        needleId,
+        faceStyle,
+        options.zeroNeedleAngle,
+        originX,
+        originY,
+        innerEdgeRadius,
+        faceColors.needleColor,
+        options.compassSouthColor ?? COMPASS_SOUTH_COLOR_DEFAULT,
+        needleWidth,
+        initialNeedleTransform
+      );
+    }
     if (needleStyle === 'industrial') {
       return renderNeedleIndustrial(
         needleId,
@@ -203,6 +243,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
     innerEdgeRadius,
     needleId,
     options.zeroNeedleAngle,
+    options.compassSouthColor,
     originX,
     originY,
     needlePathStart,
@@ -483,6 +524,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
         {faceStyleDefs}
         <g>
           {circleGroup}
+          {roseElement}
           {thresholdBands}
           {ticks}
           {options.showTickLabels !== false && majorTickLabelElements}
