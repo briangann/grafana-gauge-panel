@@ -9,6 +9,7 @@ All changes noted here.
 - Register the Preset editor with derived label and Custom divergence state
 - Apply panel presets through the GaugePanel options-change effect
 - Add presets module with bundle table, theme delta, apply and match helpers
+- Remove the soft and crystal glass variants; the menu is now off/rim/smoked
 - Merge the crystal glass variant into soft and faint the dome sheen for glare-free dark faces
 - Drop the crystal capture and table row from the README glass section
 - Document the compass needle style, dial rose layers and parked outline/presets in the README
