@@ -22,6 +22,15 @@ jest.mock('./gauge_panel_styles', () => ({
   }),
 }));
 
+const mockTheme = { isLight: false };
+jest.mock('@grafana/ui', () => {
+  const { getThemeById } = jest.requireActual('@grafana/data');
+  return {
+    ...jest.requireActual('@grafana/ui'),
+    useTheme2: () => ({ ...getThemeById('dark'), isLight: mockTheme.isLight }),
+  };
+});
+
 import { GaugePanel } from './GaugePanel';
 import { GaugeOptions } from './types';
 
@@ -173,6 +182,49 @@ const makeFieldData = (
 describe('GaugePanel', () => {
   beforeEach(() => {
     mockGaugeProps.length = 0;
+    mockTheme.isLight = false;
+  });
+
+  describe('preset applier', () => {
+    it('applies the picked bundle and resets the trigger on dark UI', () => {
+      const onOptionsChange = jest.fn();
+      render(<GaugePanel {...makeProps({ preset: 'compass' }, { onOptionsChange })} />);
+      expect(onOptionsChange).toHaveBeenCalledTimes(1);
+      expect(onOptionsChange.mock.calls[0][0]).toEqual(
+        expect.objectContaining({
+          needleStyle: 'compass',
+          compassRose: 'cardinal',
+          glassVariant: 'rim',
+          preset: 'none',
+        })
+      );
+    });
+
+    it('preserves non-axis keys', () => {
+      const onOptionsChange = jest.fn();
+      render(<GaugePanel {...makeProps({ preset: 'compass', minValue: 5, valueFontSize: 30 }, { onOptionsChange })} />);
+      expect(onOptionsChange.mock.calls[0][0]).toEqual(expect.objectContaining({ minValue: 5, valueFontSize: 30 }));
+    });
+
+    it('tunes glass on light UI', () => {
+      mockTheme.isLight = true;
+      const onOptionsChange = jest.fn();
+      render(<GaugePanel {...makeProps({ preset: 'vintage' }, { onOptionsChange })} />);
+      expect(onOptionsChange.mock.calls[0][0]).toEqual(expect.objectContaining({ glassVariant: 'smoked' }));
+    });
+
+    it('no-ops without a trigger', () => {
+      const onOptionsChange = jest.fn();
+      render(<GaugePanel {...makeProps({}, { onOptionsChange })} />);
+      expect(onOptionsChange).not.toHaveBeenCalled();
+    });
+
+    it('re-applies when the same preset is picked again', () => {
+      const onOptionsChange = jest.fn();
+      const { rerender } = render(<GaugePanel {...makeProps({}, { onOptionsChange })} />);
+      rerender(<GaugePanel {...makeProps({ preset: 'compass' }, { onOptionsChange })} />);
+      expect(onOptionsChange).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('renders without crashing', () => {

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   DataFrame,
   Field,
@@ -9,6 +9,7 @@ import {
   formattedValueToString,
 } from '@grafana/data';
 import { GaugeOptions } from './types';
+import { applyPreset } from './presets';
 import { Gauge } from './Gauge';
 import { css, cx } from '@emotion/css';
 import { Icon, Tooltip, useStyles2, useTheme2 } from '@grafana/ui';
@@ -26,9 +27,16 @@ export const GaugePanel: React.FC<Props> = ({
   replaceVariables,
   fieldConfig,
   timeZone,
+  onOptionsChange,
 }) => {
   const styles = useStyles2(getComponentStyles);
   const theme2 = useTheme2();
+
+  useEffect(() => {
+    if (options.preset && options.preset !== 'none') {
+      onOptionsChange(applyPreset(options, options.preset, theme2.isLight));
+    }
+  }, [options.preset, options, onOptionsChange, theme2]);
 
   const gaugeRadiusCalc = useMemo(() => {
     if (options.gaugeRadius === 0) {

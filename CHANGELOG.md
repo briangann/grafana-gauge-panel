@@ -4,6 +4,11 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Address presets review: typed select options, full bundle table pin, README star-finish note
+- Document panel presets, the Custom label and theme delta in the README
+- Register the Preset editor with derived label and Custom divergence state
+- Apply panel presets through the GaugePanel options-change effect
+- Add presets module with bundle table, theme delta, apply and match helpers
 - Remove the soft and crystal glass variants; the menu is now off/rim/smoked
 - Merge the crystal glass variant into soft and faint the dome sheen for glare-free dark faces
 - Drop the crystal capture and table row from the README glass section

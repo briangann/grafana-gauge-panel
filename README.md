@@ -34,6 +34,41 @@ for [Grafana](https://www.grafana.com) 10.0+
 
 The React port has separated the configuration options into multiple searchable sections and added new features.
 
+#### Presets
+
+![Presets](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/presets-vu-compass.png)
+
+The Presets option applies a curated combination of face style, glass, needle
+style, compass rose and star finish in a single pick. Picking rewrites only
+those five options; limits, fonts, colors and tick geometry keep their current
+values.
+The select shows the preset matching the current combination, or **Custom**
+when any of the five diverges, and switching the dashboard theme can flip the
+label back to Custom until the preset is picked again.
+
+Off-glass presets tune glass for the dashboard theme at apply time: cream dials
+pick smoked glass on a light UI, dark dials pick rim glass on a dark UI, and
+the opposite theme leaves glass off. Presets that already choose rim or smoked
+glass keep that choice in every theme.
+
+| Preset            | Face style | Glass  | Needle     | Rose     |
+| ----------------- | ---------- | ------ | ---------- | -------- |
+| Flat classic      | none       | off    | classic    | off      |
+| Depth polished    | depth      | off    | classic    | off      |
+| Chrome automotive | chrome     | off    | classic    | off      |
+| VU dark dial      | vu-dark    | off    | classic    | off      |
+| VU dark + rim     | vu-dark    | rim    | classic    | off      |
+| VU dark + smoked  | vu-dark    | smoked | classic    | off      |
+| Industrial        | none       | off    | industrial | off      |
+| Compass           | none       | off    | compass    | cardinal |
+| Vintage panel     | vintage    | off    | classic    | off      |
+| Vintage smoked    | vintage    | smoked | classic    | off      |
+| VU backlit        | vu         | off    | classic    | off      |
+| VU compass        | vu         | off    | compass    | cardinal |
+
+Star finish is `solid` in every preset; the two-tone star stays a manual pick
+afterwards.
+
 #### Standard Options
 
 ![Standard Options](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/react-config-standard-options.png)
