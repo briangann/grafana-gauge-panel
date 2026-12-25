@@ -49,6 +49,7 @@ export interface GaugeOptions {
   // Face styles
   faceStyle?: FaceStyleId;
   glassVariant?: GlassVariant;
+  preset?: PresetId;
   needleStyle?: NeedleStyleId;
   compassRose?: CompassRoseId;
   compassStarFinish?: CompassFinishId;
@@ -127,6 +128,21 @@ export type NeedleStyleId = 'classic' | 'industrial' | 'compass';
 export type CompassRoseId = 'off' | 'star' | 'cardinal' | 'intercardinal';
 
 export type CompassFinishId = 'solid' | 'twotone';
+
+export type PresetId =
+  | 'none'
+  | 'flat'
+  | 'depth'
+  | 'chrome'
+  | 'vu-dark'
+  | 'vu-dark-rim'
+  | 'vu-dark-smoked'
+  | 'industrial'
+  | 'compass'
+  | 'vintage'
+  | 'vintage-smoked'
+  | 'vu'
+  | 'vu-compass';
 
 export const COMPASS_SOUTH_COLOR_DEFAULT = '#a9b0b6';
 
