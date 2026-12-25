@@ -1,12 +1,6 @@
 import React from 'react';
 
-import {
-  FACE_COLOR_DEFAULTS,
-  FaceStyleId,
-  GaugeOptions,
-  GlassVariant,
-  TICK_WIDTH_MINOR_DEFAULT,
-} from '../types';
+import { FACE_COLOR_DEFAULTS, FaceStyleId, GaugeOptions, GlassVariant, TICK_WIDTH_MINOR_DEFAULT } from '../types';
 
 export interface FaceStyleIds {
   bezel: string;
@@ -278,14 +272,14 @@ export const renderFaceStyleDefs = (
         opacity: palette.glow.opacity,
       }
     : palette.dropShadow
-    ? {
-        dx: palette.dropShadow.dx,
-        dy: palette.dropShadow.dy,
-        std: palette.dropShadow.std,
-        color: palette.dropShadow.color,
-        opacity: palette.dropShadow.opacity,
-      }
-    : null;
+      ? {
+          dx: palette.dropShadow.dx,
+          dy: palette.dropShadow.dy,
+          std: palette.dropShadow.std,
+          color: palette.dropShadow.color,
+          opacity: palette.dropShadow.opacity,
+        }
+      : null;
   return (
     <defs>
       <linearGradient id={ids.bezel} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -361,37 +355,14 @@ export const renderGlassVariant = (
     return (
       <g pointerEvents="none">
         <defs>
+          {/* Faint dome: glare-free on dark and chrome faces. */}
           <radialGradient id={`${ids.glass}-exp`} cx="50%" cy="35%" r="75%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.6" />
-            <stop offset="60%" stopColor="#ffffff" stopOpacity="0.22" />
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.15" />
+            <stop offset="60%" stopColor="#ffffff" stopOpacity="0.05" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </radialGradient>
-          {variant === 'crystal' && (
-            <linearGradient id={`${ids.glass}-streak`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-              <stop offset="45%" stopColor="#ffffff" stopOpacity="0.55" />
-              <stop offset="55%" stopColor="#ffffff" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-            </linearGradient>
-          )}
         </defs>
-        <ellipse
-          cx={originX}
-          cy={originY - r * 0.38}
-          rx={r * 0.84}
-          ry={r * 0.52}
-          fill={`url(#${ids.glass}-exp)`}
-        />
-        {variant === 'crystal' && (
-          <ellipse
-            cx={originX - r * 0.25}
-            cy={originY - r * 0.3}
-            rx={r * 0.75}
-            ry={r * 0.16}
-            transform={`rotate(-24 ${originX - r * 0.25} ${originY - r * 0.3})`}
-            fill={`url(#${ids.glass}-streak)`}
-          />
-        )}
+        <ellipse cx={originX} cy={originY - r * 0.38} rx={r * 0.84} ry={r * 0.52} fill={`url(#${ids.glass}-exp)`} />
       </g>
     );
   }

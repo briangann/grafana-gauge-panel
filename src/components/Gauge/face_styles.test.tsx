@@ -26,7 +26,7 @@ const baseOptions = (over: Partial<GaugeOptions> = {}): GaugeOptions =>
     needleColor: FACE_COLOR_DEFAULTS.needleColor,
     pivotColor: FACE_COLOR_DEFAULTS.pivotColor,
     ...over,
-  } as GaugeOptions);
+  }) as GaugeOptions;
 
 const html = (el: React.ReactElement | null): string => {
   const { container } = render(<>{el}</>);
@@ -122,9 +122,7 @@ describe('style defs and glass', () => {
   it('renders no defs for none and a defs block per styled face', () => {
     expect(renderFaceStyleDefs('none', ids, facePaletteFor('none', false, EDGE_COLORS))).toBe(null);
     for (const style of FACE_STYLE_IDS.filter((s) => s !== 'none')) {
-      expect(
-        html(renderFaceStyleDefs(style, ids, facePaletteFor(style, false, EDGE_COLORS)))
-      ).toContain('<defs');
+      expect(html(renderFaceStyleDefs(style, ids, facePaletteFor(style, false, EDGE_COLORS)))).toContain('<defs');
     }
     // Rendered outside an <svg> root these land in the HTML namespace, which serializes lowercase.
     const vuHtml = html(renderFaceStyleDefs('vu', ids, facePaletteFor('vu', false, EDGE_COLORS)));
@@ -148,11 +146,12 @@ describe('renderGlassVariant', () => {
     expect(renderGlassVariant('off', ids, 100, 100, 80)).toBeNull();
   });
 
-  it('adds the specular streak only for crystal', () => {
+  it('renders crystal as soft: dome only, no specular streak', () => {
+    // Crystal merged into soft before release; saved panels keep the dome, lose the streak.
     const crystal = html(renderGlassVariant('crystal', ids, 100, 100, 80));
     const soft = html(renderGlassVariant('soft', ids, 100, 100, 80));
-    expect(crystal).toContain('lineargradient');
-    expect(soft).not.toContain('lineargradient');
+    expect(crystal).toBe(soft);
+    expect(crystal).not.toContain('lineargradient');
   });
 
   it('renders nothing for a variant outside the shipped set', () => {

@@ -4,6 +4,8 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Merge the crystal glass variant into soft and faint the dome sheen for glare-free dark faces
+- Drop the crystal capture and table row from the README glass section
 - Document the compass needle style, dial rose layers and parked outline/presets in the README
 - Address review: prettier formatting, rotating-id guard, rose description copy
 - Add Compass needle style, compass rose and star finish selects with showIf gating
