@@ -170,20 +170,17 @@ place of the tinted background.
 The Glass option layers a glass treatment over any face style. Choosing a
 variant replaces the built-in style sheen, so the dial never gets double-glossed.
 Off (the default) keeps each style's own lighting: chrome, vu and vu-dark keep
-their sheen, the rest stay bare. The sheen variants are dark-dial treatments;
+their sheen, the rest stay bare. The sheen variant is a dark-dial treatment;
 on light faces the rim and smoked variants carry the effect.
 
 | Glass   | Treatment                                              |
 | ------- | ------------------------------------------------------ |
 | Off     | Style-owned sheen only (chrome/vu/vu-dark), else none  |
 | Soft    | Soft top-light sheen ellipse                           |
-| Crystal | Sheen plus a diagonal specular streak                  |
 | Rim     | Bright ring at the inner edge of the dial              |
 | Smoked  | Dark vignette around the dial rim                      |
 
 ![Glass soft sheen](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/glass-soft.png)
-
-![Glass crystal streak](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/glass-crystal.png)
 
 ![Glass rim reflection](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/glass-rim.png)
 

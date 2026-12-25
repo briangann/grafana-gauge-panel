@@ -16,7 +16,7 @@ describe('module test', () => {
   });
 
   it('exposes the glass select values and default', () => {
-    expect(GLASS_OPTIONS.map((o) => o.value)).toEqual(['off', 'soft', 'crystal', 'rim', 'smoked']);
+    expect(GLASS_OPTIONS.map((o) => o.value)).toEqual(['off', 'soft', 'rim', 'smoked']);
     expect(GLASS_DEFAULT).toBe('off');
   });
 
