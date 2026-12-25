@@ -24,6 +24,7 @@ import { PanelMigrationHandler } from './migrations';
 import { TickMapEditor } from 'components/TickMaps/TickMapEditor';
 import { TickMapItemType } from 'components/TickMaps/types';
 import { RangeEditor } from 'components/editors/RangeEditor';
+import { PresetEditor } from 'components/editors/PresetEditor';
 
 export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
   .setMigrationHandler(PanelMigrationHandler)
@@ -45,6 +46,16 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
   })
   .setPanelOptions((builder) => {
     builder
+      // Presets
+      .addCustomEditor({
+        id: 'preset',
+        name: 'Preset',
+        path: 'preset',
+        defaultValue: 'none',
+        category: ['Presets'],
+        description: 'Apply a curated combination of face, glass, needle and rose settings',
+        editor: PresetEditor,
+      })
       // General Settings
       .addBooleanSwitch({
         name: 'Show Display Name on Gauge',
