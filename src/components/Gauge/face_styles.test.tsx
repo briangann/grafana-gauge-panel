@@ -146,12 +146,10 @@ describe('renderGlassVariant', () => {
     expect(renderGlassVariant('off', ids, 100, 100, 80)).toBeNull();
   });
 
-  it('renders crystal as soft: dome only, no specular streak', () => {
-    // Crystal merged into soft before release; saved panels keep the dome, lose the streak.
-    const crystal = html(renderGlassVariant('crystal', ids, 100, 100, 80));
-    const soft = html(renderGlassVariant('soft', ids, 100, 100, 80));
-    expect(crystal).toBe(soft);
-    expect(crystal).not.toContain('lineargradient');
+  it('renders nothing for sheen variants removed from the shipped set', () => {
+    // soft and crystal were removed before release; saved JSON falls back to off.
+    expect(renderGlassVariant('soft' as GlassVariant, ids, 100, 100, 80)).toBeNull();
+    expect(renderGlassVariant('crystal' as GlassVariant, ids, 100, 100, 80)).toBeNull();
   });
 
   it('renders nothing for a variant outside the shipped set', () => {
@@ -160,8 +158,8 @@ describe('renderGlassVariant', () => {
   });
 
   it('keeps variant gradient ids disjoint between instances', () => {
-    const a = html(renderGlassVariant('soft', makeFaceStyleIds('a'), 0, 0, 80));
-    const b = html(renderGlassVariant('soft', makeFaceStyleIds('b'), 0, 0, 80));
+    const a = html(renderGlassVariant('smoked', makeFaceStyleIds('a'), 0, 0, 80));
+    const b = html(renderGlassVariant('smoked', makeFaceStyleIds('b'), 0, 0, 80));
     expect(a).not.toContain('b-fs-glass');
     expect(b).not.toContain('a-fs-glass');
   });

@@ -118,9 +118,7 @@ export const FaceStyleOptions: SelectableValue[] = [
 
 export const TICK_WIDTH_MINOR_DEFAULT = 1;
 
-// crystal is legacy: merged into soft before release; kept so saved panel JSON
-// keeps rendering (dome only), but it is not in GLASS_OPTIONS.
-export type GlassVariant = 'off' | 'soft' | 'crystal' | 'rim' | 'smoked';
+export type GlassVariant = 'off' | 'rim' | 'smoked';
 
 export type NeedleStyleId = 'classic' | 'industrial' | 'compass';
 
@@ -157,7 +155,6 @@ export const NEEDLE_STYLE_DESCRIPTION =
 export const GLASS_DEFAULT: GlassVariant = 'off';
 export const GLASS_OPTIONS: SelectableValue[] = [
   { label: 'Off', value: 'off' },
-  { label: 'Soft sheen', value: 'soft' },
   { label: 'Rim', value: 'rim' },
   { label: 'Smoked', value: 'smoked' },
 ];

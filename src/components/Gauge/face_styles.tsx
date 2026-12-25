@@ -351,21 +351,6 @@ export const renderGlassVariant = (
     return null;
   }
   const r = innerEdgeRadius;
-  if (variant === 'soft' || variant === 'crystal') {
-    return (
-      <g pointerEvents="none">
-        <defs>
-          {/* Faint dome: glare-free on dark and chrome faces. */}
-          <radialGradient id={`${ids.glass}-exp`} cx="50%" cy="35%" r="75%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.15" />
-            <stop offset="60%" stopColor="#ffffff" stopOpacity="0.05" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <ellipse cx={originX} cy={originY - r * 0.38} rx={r * 0.84} ry={r * 0.52} fill={`url(#${ids.glass}-exp)`} />
-      </g>
-    );
-  }
   if (variant === 'rim') {
     return (
       <circle
