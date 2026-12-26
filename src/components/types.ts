@@ -50,6 +50,7 @@ export interface GaugeOptions {
   faceStyle?: FaceStyleId;
   glassVariant?: GlassVariant;
   preset?: PresetId;
+  presetApplied?: PresetId;
   needleStyle?: NeedleStyleId;
   compassRose?: CompassRoseId;
   compassStarFinish?: CompassFinishId;

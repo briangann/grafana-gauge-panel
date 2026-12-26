@@ -32,6 +32,7 @@ jest.mock('@grafana/ui', () => {
 });
 
 import { GaugePanel } from './GaugePanel';
+import { BASE_BUNDLE } from './presets';
 import { GaugeOptions } from './types';
 
 const defaultOptions: GaugeOptions = {
@@ -192,18 +193,22 @@ describe('GaugePanel', () => {
       expect(onOptionsChange).toHaveBeenCalledTimes(1);
       expect(onOptionsChange.mock.calls[0][0]).toEqual(
         expect.objectContaining({
+          ...BASE_BUNDLE,
+          glassVariant: 'rim',
           needleStyle: 'compass',
           compassRose: 'cardinal',
-          glassVariant: 'rim',
           preset: 'none',
+          presetApplied: 'compass',
         })
       );
     });
 
-    it('preserves non-axis keys', () => {
+    it('preserves data-coupled keys', () => {
       const onOptionsChange = jest.fn();
-      render(<GaugePanel {...makeProps({ preset: 'compass', minValue: 5, valueFontSize: 30 }, { onOptionsChange })} />);
-      expect(onOptionsChange.mock.calls[0][0]).toEqual(expect.objectContaining({ minValue: 5, valueFontSize: 30 }));
+      render(
+        <GaugePanel {...makeProps({ preset: 'compass', minValue: 5, tickSpacingMajor: 7 }, { onOptionsChange })} />
+      );
+      expect(onOptionsChange.mock.calls[0][0]).toEqual(expect.objectContaining({ minValue: 5, tickSpacingMajor: 7 }));
     });
 
     it('tunes glass on light UI', () => {
@@ -261,33 +266,36 @@ describe('GaugePanel', () => {
         { value: 90, color: 'red' },
       ],
     };
-    const props = makeProps({}, {
-      data: {
-        state: LoadingState.Done,
-        series: [
-          {
-            name: 'test',
-            fields: [
-              {
-                name: 'value',
-                type: FieldType.number,
-                values: [42],
-                config: {
-                  thresholds: perFieldThresholds,
+    const props = makeProps(
+      {},
+      {
+        data: {
+          state: LoadingState.Done,
+          series: [
+            {
+              name: 'test',
+              fields: [
+                {
+                  name: 'value',
+                  type: FieldType.number,
+                  values: [42],
+                  config: {
+                    thresholds: perFieldThresholds,
+                  },
+                  state: {},
                 },
-                state: {},
-              },
-            ],
-            length: 1,
+              ],
+              length: 1,
+            },
+          ],
+          timeRange: {
+            from: new Date('2024-01-01'),
+            to: new Date('2024-01-02'),
+            raw: { from: 'now-1h', to: 'now' },
           },
-        ],
-        timeRange: {
-          from: new Date('2024-01-01'),
-          to: new Date('2024-01-02'),
-          raw: { from: 'now-1h', to: 'now' },
         },
-      },
-    });
+      }
+    );
     render(<GaugePanel {...props} />);
     const gaugeProps = mockGaugeProps[0];
     expect(gaugeProps.thresholds).toEqual(perFieldThresholds);
@@ -430,56 +438,38 @@ describe('GaugePanel', () => {
 
   describe('wrapValues', () => {
     it('wraps negative value into range when enabled', () => {
-      const props = makeProps(
-        { minValue: 0, maxValue: 360, wrapValues: true },
-        makeFieldData([-90], {})
-      );
+      const props = makeProps({ minValue: 0, maxValue: 360, wrapValues: true }, makeFieldData([-90], {}));
       render(<GaugePanel {...props} />);
       expect(mockGaugeProps[0].displayValue).toBe(270);
     });
 
     it('wraps value exceeding max into range', () => {
-      const props = makeProps(
-        { minValue: 0, maxValue: 360, wrapValues: true },
-        makeFieldData([400], {})
-      );
+      const props = makeProps({ minValue: 0, maxValue: 360, wrapValues: true }, makeFieldData([400], {}));
       render(<GaugePanel {...props} />);
       expect(mockGaugeProps[0].displayValue).toBe(40);
     });
 
     it('does not wrap when disabled', () => {
-      const props = makeProps(
-        { minValue: 0, maxValue: 360, wrapValues: false },
-        makeFieldData([-90], {})
-      );
+      const props = makeProps({ minValue: 0, maxValue: 360, wrapValues: false }, makeFieldData([-90], {}));
       render(<GaugePanel {...props} />);
       expect(mockGaugeProps[0].displayValue).toBe(-90);
     });
 
     it('passes through in-range values unchanged', () => {
-      const props = makeProps(
-        { minValue: 0, maxValue: 360, wrapValues: true },
-        makeFieldData([180], {})
-      );
+      const props = makeProps({ minValue: 0, maxValue: 360, wrapValues: true }, makeFieldData([180], {}));
       render(<GaugePanel {...props} />);
       expect(mockGaugeProps[0].displayValue).toBe(180);
     });
 
     it('wraps with non-zero minValue', () => {
-      const props = makeProps(
-        { minValue: 10, maxValue: 110, wrapValues: true },
-        makeFieldData([5], {})
-      );
+      const props = makeProps({ minValue: 10, maxValue: 110, wrapValues: true }, makeFieldData([5], {}));
       render(<GaugePanel {...props} />);
       // range=100, (5-10)%100 = -5, (-5+100)%100 = 95, 95+10 = 105
       expect(mockGaugeProps[0].displayValue).toBe(105);
     });
 
     it('wraps value at exactly max to min', () => {
-      const props = makeProps(
-        { minValue: 0, maxValue: 360, wrapValues: true },
-        makeFieldData([360], {})
-      );
+      const props = makeProps({ minValue: 0, maxValue: 360, wrapValues: true }, makeFieldData([360], {}));
       render(<GaugePanel {...props} />);
       expect(mockGaugeProps[0].displayValue).toBe(0);
     });

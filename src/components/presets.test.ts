@@ -1,27 +1,47 @@
 import {
-  AXIS_DEFAULTS,
   applyPreset,
+  BASE_BUNDLE,
+  bundleMatches,
+  DEFAULT_BASE,
   dialFamilyOf,
-  matchPreset,
   PRESET_DEFINITIONS,
   PresetBundle,
   themeDelta,
 } from './presets';
-import { GaugeOptions, PresetId } from './types';
+import {
+  COMPASS_SOUTH_COLOR_DEFAULT,
+  FACE_COLOR_DEFAULTS,
+  FontFamilyOptions,
+  FontSizes,
+  GaugeOptions,
+  MarkerOptions,
+  NEEDLE_STYLE_DEFAULT,
+  PresetId,
+  TICK_WIDTH_MINOR_DEFAULT,
+} from './types';
 
-const base: Partial<GaugeOptions> = { ...AXIS_DEFAULTS };
+const IDENTITY_KEYS: Array<keyof PresetBundle> = [
+  'faceStyle',
+  'glassVariant',
+  'needleStyle',
+  'compassRose',
+  'compassStarFinish',
+];
 
-const SPEC_TABLE: Array<[PresetId, PresetBundle]> = [
+const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
   [
     'flat',
+    'Flat classic',
     { faceStyle: 'none', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid' },
   ],
   [
     'depth',
+    'Depth polished',
     { faceStyle: 'depth', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid' },
   ],
   [
     'chrome',
+    'Chrome automotive',
     {
       faceStyle: 'chrome',
       glassVariant: 'off',
@@ -32,6 +52,7 @@ const SPEC_TABLE: Array<[PresetId, PresetBundle]> = [
   ],
   [
     'vu-dark',
+    'VU dark dial',
     {
       faceStyle: 'vu-dark',
       glassVariant: 'off',
@@ -42,6 +63,7 @@ const SPEC_TABLE: Array<[PresetId, PresetBundle]> = [
   ],
   [
     'vu-dark-rim',
+    'VU dark + rim',
     {
       faceStyle: 'vu-dark',
       glassVariant: 'rim',
@@ -52,6 +74,7 @@ const SPEC_TABLE: Array<[PresetId, PresetBundle]> = [
   ],
   [
     'vu-dark-smoked',
+    'VU dark + smoked',
     {
       faceStyle: 'vu-dark',
       glassVariant: 'smoked',
@@ -62,6 +85,7 @@ const SPEC_TABLE: Array<[PresetId, PresetBundle]> = [
   ],
   [
     'industrial',
+    'Industrial',
     {
       faceStyle: 'none',
       glassVariant: 'off',
@@ -72,6 +96,7 @@ const SPEC_TABLE: Array<[PresetId, PresetBundle]> = [
   ],
   [
     'compass',
+    'Compass',
     {
       faceStyle: 'none',
       glassVariant: 'off',
@@ -82,6 +107,7 @@ const SPEC_TABLE: Array<[PresetId, PresetBundle]> = [
   ],
   [
     'vintage',
+    'Vintage panel',
     {
       faceStyle: 'vintage',
       glassVariant: 'off',
@@ -92,6 +118,7 @@ const SPEC_TABLE: Array<[PresetId, PresetBundle]> = [
   ],
   [
     'vintage-smoked',
+    'Vintage smoked',
     {
       faceStyle: 'vintage',
       glassVariant: 'smoked',
@@ -102,10 +129,12 @@ const SPEC_TABLE: Array<[PresetId, PresetBundle]> = [
   ],
   [
     'vu',
+    'VU backlit',
     { faceStyle: 'vu', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid' },
   ],
   [
     'vu-compass',
+    'VU compass',
     {
       faceStyle: 'vu',
       glassVariant: 'off',
@@ -116,18 +145,80 @@ const SPEC_TABLE: Array<[PresetId, PresetBundle]> = [
   ],
 ];
 
+describe('BASE_BUNDLE', () => {
+  it('equals the module default vector', () => {
+    expect(BASE_BUNDLE).toEqual({
+      showTitle: false,
+      showValue: true,
+      showTickLabels: true,
+      valueFont: FontFamilyOptions[3].value,
+      valueFontSize: FontSizes[17].value,
+      titleFont: FontFamilyOptions[3].value,
+      titleFontSize: FontSizes[17].value,
+      tickLabelFontSize: FontSizes[14].value,
+      tickFont: FontFamilyOptions[3].value,
+      animateNeedleValueTransition: true,
+      animateNeedleValueTransitionSpeed: 100,
+      allowNeedleCrossLimits: true,
+      needleCrossLimitDegrees: 5,
+      markerEndEnabled: false,
+      markerEndShape: MarkerOptions[0].value,
+      markerStartEnabled: false,
+      markerStartShape: MarkerOptions[1].value,
+      outerEdgeColor: '#0099cc',
+      innerColor: '#ffffff',
+      pivotColor: FACE_COLOR_DEFAULTS.pivotColor,
+      needleColor: FACE_COLOR_DEFAULTS.needleColor,
+      unitsLabelColor: FACE_COLOR_DEFAULTS.unitsLabelColor,
+      tickLabelColor: FACE_COLOR_DEFAULTS.tickLabelColor,
+      tickMajorColor: FACE_COLOR_DEFAULTS.tickMajorColor,
+      tickMinorColor: FACE_COLOR_DEFAULTS.tickMinorColor,
+      compassSouthColor: COMPASS_SOUTH_COLOR_DEFAULT,
+      faceStyle: 'none',
+      glassVariant: 'off',
+      needleStyle: NEEDLE_STYLE_DEFAULT,
+      compassRose: 'off',
+      compassStarFinish: 'solid',
+      gaugeRadius: 0,
+      pivotRadius: 0.1,
+      padding: 0.05,
+      edgeWidth: 0.05,
+      tickEdgeGap: 0.05,
+      tickLengthMaj: 0.15,
+      tickWidthMajor: 5,
+      tickLengthMin: 0.05,
+      tickWidthMinor: TICK_WIDTH_MINOR_DEFAULT,
+      needleWidth: 5,
+      needleTickGap: 0.05,
+      needleLengthNeg: 0,
+      zeroTickAngle: 60,
+      maxTickAngle: 300,
+      zeroNeedleAngle: 40,
+      maxNeedleAngle: 320,
+      valueYOffset: 0,
+      titleYOffset: 0,
+      formatTickLabelsWithUnit: false,
+    });
+  });
+});
+
 describe('PRESET_DEFINITIONS', () => {
   it('pins the twelve showcase combos', () => {
-    expect(PRESET_DEFINITIONS.map((preset) => [preset.id, preset.bundle] as [PresetId, PresetBundle])).toEqual(
-      SPEC_TABLE
-    );
+    expect(
+      PRESET_DEFINITIONS.map((preset) => [
+        preset.id,
+        preset.label,
+        IDENTITY_KEYS.reduce((axes, key) => ({ ...axes, [key]: preset.bundle[key] }), {} as Partial<PresetBundle>),
+      ])
+    ).toEqual(SPEC_TABLE);
   });
 
-  it('gives non-compass rows inert rose defaults', () => {
+  it('keeps non-identity keys at the base vector', () => {
     for (const preset of PRESET_DEFINITIONS) {
-      if (preset.bundle.needleStyle !== 'compass') {
-        expect(preset.bundle.compassRose).toBe('off');
-        expect(preset.bundle.compassStarFinish).toBe('solid');
+      for (const key of Object.keys(BASE_BUNDLE) as Array<keyof PresetBundle>) {
+        if (!IDENTITY_KEYS.includes(key)) {
+          expect(preset.bundle[key]).toBe(BASE_BUNDLE[key]);
+        }
       }
     }
   });
@@ -155,56 +246,53 @@ describe('themeDelta', () => {
 });
 
 describe('applyPreset', () => {
-  it('rewrites only the combo axes and resets the trigger', () => {
-    const options: Partial<GaugeOptions> = {
-      ...base,
+  it('writes the full bundle, the theme delta, the marker and resets the trigger', () => {
+    const options: Partial<GaugeOptions> = { minValue: 5, valueFontSize: 30, preset: 'compass' };
+    expect(applyPreset(options, 'compass', false)).toEqual({
+      ...BASE_BUNDLE,
+      glassVariant: 'rim',
+      needleStyle: 'compass',
+      compassRose: 'cardinal',
       minValue: 5,
-      valueFontSize: 30,
-      preset: 'compass',
-    };
-    const applied = applyPreset(options, 'compass', false);
-    expect(applied.needleStyle).toBe('compass');
-    expect(applied.compassRose).toBe('cardinal');
-    expect(applied.compassStarFinish).toBe('solid');
-    expect(applied.glassVariant).toBe('rim');
-    expect(applied.preset).toBe('none');
-    expect(applied.minValue).toBe(5);
-    expect(applied.valueFontSize).toBe(30);
+      preset: 'none',
+      presetApplied: 'compass',
+    });
   });
 
   it('returns the input unchanged for an unknown id', () => {
-    const options: Partial<GaugeOptions> = { ...base };
+    const options: Partial<GaugeOptions> = {};
     expect(applyPreset(options, 'nope' as PresetId, false)).toBe(options);
   });
 });
 
-describe('matchPreset', () => {
-  it('resolves an untouched legacy panel to the default bundle', () => {
-    expect(matchPreset({}, false)).toBe('flat');
-    expect(matchPreset({}, true)).toBe('flat');
+describe('bundleMatches', () => {
+  it('matches a freshly applied preset and the untouched base look', () => {
+    const applied = applyPreset({}, 'compass', false);
+    expect(bundleMatches('compass', applied, false)).toBe(true);
+    expect(bundleMatches('flat', {}, false)).toBe(true);
+    expect(DEFAULT_BASE).toBe('flat');
   });
 
-  it('compares against the bundle plus the current theme delta', () => {
-    const lightVintage: Partial<GaugeOptions> = {
-      ...AXIS_DEFAULTS,
-      faceStyle: 'vintage',
-      glassVariant: 'smoked',
-    };
-    expect(matchPreset(lightVintage, true)).toBe('vintage');
-    // vintage + smoked is itself the vintage-smoked preset, so it matches on
-    // every theme; the theme-switch flip needs a combo that is not standalone.
-    const compassOnDark: Partial<GaugeOptions> = {
-      ...AXIS_DEFAULTS,
-      needleStyle: 'compass',
-      compassRose: 'cardinal',
-      glassVariant: 'rim',
-    };
-    expect(matchPreset(compassOnDark, false)).toBe('compass');
-    expect(matchPreset(compassOnDark, true)).toBe('custom');
+  it('diverges on one bundled non-color field', () => {
+    expect(bundleMatches('flat', { ...BASE_BUNDLE, needleWidth: 9 }, false)).toBe(false);
   });
 
-  it('scopes divergence to the combo axes', () => {
-    expect(matchPreset({ ...base, valueFontSize: 30 }, false)).toBe('flat');
-    expect(matchPreset({ ...base, faceStyle: 'depth', needleStyle: 'industrial' }, false)).toBe('custom');
+  it('compares colors case-insensitively', () => {
+    const upper = FACE_COLOR_DEFAULTS.needleColor.toUpperCase();
+    expect(bundleMatches('flat', { ...BASE_BUNDLE, needleColor: upper }, false)).toBe(true);
+  });
+
+  it('ignores data-coupled keys', () => {
+    expect(bundleMatches('flat', { ...BASE_BUNDLE, minValue: 5, showThresholdBandOnGauge: true }, false)).toBe(true);
+  });
+
+  it('matches through the theme-adjusted glass', () => {
+    const lightVintage = applyPreset({}, 'vintage', true);
+    expect(bundleMatches('vintage', lightVintage, true)).toBe(true);
+    expect(bundleMatches('vintage', lightVintage, false)).toBe(false);
+  });
+
+  it('returns false for an unknown id', () => {
+    expect(bundleMatches('nope' as PresetId, {}, false)).toBe(false);
   });
 });

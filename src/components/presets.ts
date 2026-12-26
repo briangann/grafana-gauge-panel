@@ -1,20 +1,130 @@
 import {
+  COMPASS_SOUTH_COLOR_DEFAULT,
   CompassFinishId,
   CompassRoseId,
+  FACE_COLOR_DEFAULTS,
   FaceStyleId,
+  FontFamilyOptions,
+  FontSizes,
   GaugeOptions,
   GlassVariant,
+  MarkerOptions,
+  NEEDLE_STYLE_DEFAULT,
   NeedleStyleId,
   PresetId,
+  TICK_WIDTH_MINOR_DEFAULT,
 } from './types';
 
 export interface PresetBundle {
+  showTitle: boolean;
+  showValue: boolean;
+  showTickLabels: boolean;
+  valueFont: string;
+  valueFontSize: number;
+  titleFont: string;
+  titleFontSize: number;
+  tickLabelFontSize: number;
+  tickFont: string;
+  animateNeedleValueTransition: boolean;
+  animateNeedleValueTransitionSpeed: number;
+  allowNeedleCrossLimits: boolean;
+  needleCrossLimitDegrees: number;
+  markerEndEnabled: boolean;
+  markerEndShape: string;
+  markerStartEnabled: boolean;
+  markerStartShape: string;
+  outerEdgeColor: string;
+  innerColor: string;
+  pivotColor: string;
+  needleColor: string;
+  unitsLabelColor: string;
+  tickLabelColor: string;
+  tickMajorColor: string;
+  tickMinorColor: string;
+  compassSouthColor: string;
   faceStyle: FaceStyleId;
   glassVariant: GlassVariant;
   needleStyle: NeedleStyleId;
   compassRose: CompassRoseId;
   compassStarFinish: CompassFinishId;
+  gaugeRadius: number;
+  pivotRadius: number;
+  padding: number;
+  edgeWidth: number;
+  tickEdgeGap: number;
+  tickLengthMaj: number;
+  tickWidthMajor: number;
+  tickLengthMin: number;
+  tickWidthMinor: number;
+  needleWidth: number;
+  needleTickGap: number;
+  needleLengthNeg: number;
+  zeroTickAngle: number;
+  maxTickAngle: number;
+  zeroNeedleAngle: number;
+  maxNeedleAngle: number;
+  valueYOffset: number;
+  titleYOffset: number;
+  formatTickLabelsWithUnit: boolean;
 }
+
+// The static visualization vector every preset carries: the module default look.
+// A panel that has never picked a preset (or predates presets) renders this vector,
+// so flat classic must stay equal to it or the base chip stops being truthful.
+export const BASE_BUNDLE: PresetBundle = {
+  showTitle: false,
+  showValue: true,
+  showTickLabels: true,
+  valueFont: FontFamilyOptions[3].value,
+  valueFontSize: FontSizes[17].value,
+  titleFont: FontFamilyOptions[3].value,
+  titleFontSize: FontSizes[17].value,
+  tickLabelFontSize: FontSizes[14].value,
+  tickFont: FontFamilyOptions[3].value,
+  animateNeedleValueTransition: true,
+  animateNeedleValueTransitionSpeed: 100,
+  allowNeedleCrossLimits: true,
+  needleCrossLimitDegrees: 5,
+  markerEndEnabled: false,
+  markerEndShape: MarkerOptions[0].value,
+  markerStartEnabled: false,
+  markerStartShape: MarkerOptions[1].value,
+  outerEdgeColor: '#0099cc',
+  innerColor: '#ffffff',
+  pivotColor: FACE_COLOR_DEFAULTS.pivotColor,
+  needleColor: FACE_COLOR_DEFAULTS.needleColor,
+  unitsLabelColor: FACE_COLOR_DEFAULTS.unitsLabelColor,
+  tickLabelColor: FACE_COLOR_DEFAULTS.tickLabelColor,
+  tickMajorColor: FACE_COLOR_DEFAULTS.tickMajorColor,
+  tickMinorColor: FACE_COLOR_DEFAULTS.tickMinorColor,
+  compassSouthColor: COMPASS_SOUTH_COLOR_DEFAULT,
+  faceStyle: 'none',
+  glassVariant: 'off',
+  needleStyle: NEEDLE_STYLE_DEFAULT,
+  compassRose: 'off',
+  compassStarFinish: 'solid',
+  gaugeRadius: 0,
+  pivotRadius: 0.1,
+  padding: 0.05,
+  edgeWidth: 0.05,
+  tickEdgeGap: 0.05,
+  tickLengthMaj: 0.15,
+  tickWidthMajor: 5,
+  tickLengthMin: 0.05,
+  tickWidthMinor: TICK_WIDTH_MINOR_DEFAULT,
+  needleWidth: 5,
+  needleTickGap: 0.05,
+  needleLengthNeg: 0,
+  zeroTickAngle: 60,
+  maxTickAngle: 300,
+  zeroNeedleAngle: 40,
+  maxNeedleAngle: 320,
+  valueYOffset: 0,
+  titleYOffset: 0,
+  formatTickLabelsWithUnit: false,
+};
+
+export const DEFAULT_BASE: PresetId = 'flat';
 
 export interface PresetDefinition {
   id: PresetId;
@@ -26,144 +136,64 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
   {
     id: 'flat',
     label: 'Flat classic',
-    bundle: {
-      faceStyle: 'none',
-      glassVariant: 'off',
-      needleStyle: 'classic',
-      compassRose: 'off',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE },
   },
   {
     id: 'depth',
     label: 'Depth polished',
-    bundle: {
-      faceStyle: 'depth',
-      glassVariant: 'off',
-      needleStyle: 'classic',
-      compassRose: 'off',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE, faceStyle: 'depth' },
   },
   {
     id: 'chrome',
     label: 'Chrome automotive',
-    bundle: {
-      faceStyle: 'chrome',
-      glassVariant: 'off',
-      needleStyle: 'classic',
-      compassRose: 'off',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE, faceStyle: 'chrome' },
   },
   {
     id: 'vu-dark',
     label: 'VU dark dial',
-    bundle: {
-      faceStyle: 'vu-dark',
-      glassVariant: 'off',
-      needleStyle: 'classic',
-      compassRose: 'off',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE, faceStyle: 'vu-dark' },
   },
   {
     id: 'vu-dark-rim',
     label: 'VU dark + rim',
-    bundle: {
-      faceStyle: 'vu-dark',
-      glassVariant: 'rim',
-      needleStyle: 'classic',
-      compassRose: 'off',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE, faceStyle: 'vu-dark', glassVariant: 'rim' },
   },
   {
     id: 'vu-dark-smoked',
     label: 'VU dark + smoked',
-    bundle: {
-      faceStyle: 'vu-dark',
-      glassVariant: 'smoked',
-      needleStyle: 'classic',
-      compassRose: 'off',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE, faceStyle: 'vu-dark', glassVariant: 'smoked' },
   },
   {
     id: 'industrial',
     label: 'Industrial',
-    bundle: {
-      faceStyle: 'none',
-      glassVariant: 'off',
-      needleStyle: 'industrial',
-      compassRose: 'off',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE, needleStyle: 'industrial' },
   },
   {
     id: 'compass',
     label: 'Compass',
-    bundle: {
-      faceStyle: 'none',
-      glassVariant: 'off',
-      needleStyle: 'compass',
-      compassRose: 'cardinal',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE, needleStyle: 'compass', compassRose: 'cardinal' },
   },
   {
     id: 'vintage',
     label: 'Vintage panel',
-    bundle: {
-      faceStyle: 'vintage',
-      glassVariant: 'off',
-      needleStyle: 'classic',
-      compassRose: 'off',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE, faceStyle: 'vintage' },
   },
   {
     id: 'vintage-smoked',
     label: 'Vintage smoked',
-    bundle: {
-      faceStyle: 'vintage',
-      glassVariant: 'smoked',
-      needleStyle: 'classic',
-      compassRose: 'off',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE, faceStyle: 'vintage', glassVariant: 'smoked' },
   },
   {
     id: 'vu',
     label: 'VU backlit',
-    bundle: {
-      faceStyle: 'vu',
-      glassVariant: 'off',
-      needleStyle: 'classic',
-      compassRose: 'off',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE, faceStyle: 'vu' },
   },
   {
     id: 'vu-compass',
     label: 'VU compass',
-    bundle: {
-      faceStyle: 'vu',
-      glassVariant: 'off',
-      needleStyle: 'compass',
-      compassRose: 'cardinal',
-      compassStarFinish: 'solid',
-    },
+    bundle: { ...BASE_BUNDLE, faceStyle: 'vu', needleStyle: 'compass', compassRose: 'cardinal' },
   },
 ];
-
-export const AXIS_DEFAULTS: PresetBundle = {
-  faceStyle: 'none',
-  glassVariant: 'off',
-  needleStyle: 'classic',
-  compassRose: 'off',
-  compassStarFinish: 'solid',
-};
 
 export type DialFamily = 'dark' | 'cream';
 
@@ -181,16 +211,26 @@ export function themeDelta(preset: PresetDefinition, isLight: boolean): Partial<
   return isLight ? {} : { glassVariant: 'rim' };
 }
 
-const AXIS_KEYS: Array<keyof PresetBundle> = [
-  'faceStyle',
-  'glassVariant',
-  'needleStyle',
-  'compassRose',
-  'compassStarFinish',
+// The Grafana color picker emits lowercase hex while some schema defaults carry
+// legacy uppercase, so color comparison is case-insensitive or a re-picked default
+// swatch would read as diverged.
+const COLOR_KEYS: Array<keyof PresetBundle> = [
+  'outerEdgeColor',
+  'innerColor',
+  'pivotColor',
+  'needleColor',
+  'unitsLabelColor',
+  'tickLabelColor',
+  'tickMajorColor',
+  'tickMinorColor',
+  'compassSouthColor',
 ];
 
-function axesMatch(bundle: PresetBundle, options: Partial<GaugeOptions>): boolean {
-  return AXIS_KEYS.every((key) => (options[key] ?? AXIS_DEFAULTS[key]) === bundle[key]);
+function valueEquals(key: keyof PresetBundle, a: unknown, b: unknown): boolean {
+  if (COLOR_KEYS.includes(key) && typeof a === 'string' && typeof b === 'string') {
+    return a.toLowerCase() === b.toLowerCase();
+  }
+  return a === b;
 }
 
 export function applyPreset<T extends Partial<GaugeOptions>>(options: T, id: PresetId, isLight: boolean): T {
@@ -198,13 +238,28 @@ export function applyPreset<T extends Partial<GaugeOptions>>(options: T, id: Pre
   if (!preset) {
     return options;
   }
-  return { ...options, ...preset.bundle, ...themeDelta(preset, isLight), preset: 'none' };
+  return { ...options, ...preset.bundle, ...themeDelta(preset, isLight), preset: 'none', presetApplied: id };
 }
+
+export function bundleMatches(id: PresetId, options: Partial<GaugeOptions>, isLight: boolean): boolean {
+  const preset = PRESET_DEFINITIONS.find((candidate) => candidate.id === id);
+  if (!preset) {
+    return false;
+  }
+  const targets: Array<PresetBundle> = [preset.bundle, { ...preset.bundle, ...themeDelta(preset, isLight) }];
+  return targets.some((bundle) =>
+    (Object.keys(bundle) as Array<keyof PresetBundle>).every((key) =>
+      valueEquals(key, options[key] ?? BASE_BUNDLE[key], bundle[key])
+    )
+  );
+}
+
+// Transitional exports for PresetEditor and its tests; Task 2 removes both.
+export const AXIS_DEFAULTS: PresetBundle = BASE_BUNDLE;
 
 export function matchPreset(options: Partial<GaugeOptions>, isLight: boolean): PresetId | 'custom' {
   for (const preset of PRESET_DEFINITIONS) {
-    const adjusted: PresetBundle = { ...preset.bundle, ...themeDelta(preset, isLight) };
-    if (axesMatch(preset.bundle, options) || axesMatch(adjusted, options)) {
+    if (bundleMatches(preset.id, options, isLight)) {
       return preset.id;
     }
   }
