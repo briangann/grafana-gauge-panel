@@ -260,9 +260,9 @@ describe('applyPreset', () => {
     });
   });
 
-  it('returns the input unchanged for an unknown id', () => {
-    const options: Partial<GaugeOptions> = {};
-    expect(applyPreset(options, 'nope' as PresetId, false)).toBe(options);
+  it('clears an unknown trigger so stale ids converge', () => {
+    const options: Partial<GaugeOptions> = { preset: 'ghost' as PresetId };
+    expect(applyPreset(options, 'nope' as PresetId, false)).toEqual({ ...options, preset: 'none' });
   });
 });
 

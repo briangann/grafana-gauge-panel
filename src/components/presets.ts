@@ -240,11 +240,13 @@ function valueEquals(key: keyof PresetBundle, a: unknown, b: unknown): boolean {
 export function applyPreset<T extends Partial<GaugeOptions>>(options: T, id: PresetId, isLight: boolean): T {
   const preset = PRESET_DEFINITIONS.find((candidate) => candidate.id === id);
   if (!preset) {
-    return options;
+    // Clear the dead trigger so a stale id in hand-edited JSON converges instead of re-firing forever.
+    return { ...options, preset: 'none' };
   }
   // Spread order is load-bearing: the bundle overrides the user's current values on bundled keys, the theme
-  // delta overrides the bundle, and the trigger reset plus the applied marker stay last so re-picking the
-  // same preset re-applies it.
+  // delta overrides the bundle, and the trigger reset plus the applied marker sit after every spread so a
+  // re-pick re-applies and the fresh marker beats the stale one. TS does not verify the returned shape;
+  // both real callers pass full or partial options.
   return { ...options, ...preset.bundle, ...themeDelta(preset, isLight), preset: 'none', presetApplied: id };
 }
 
@@ -253,13 +255,14 @@ export function bundleMatches(id: PresetId, options: Partial<GaugeOptions>, isLi
   if (!preset) {
     return false;
   }
-  // A panel matches if it equals the bundle as shipped or as theme-adjusted, so the chip never depends on
-  // which theme was active when the preset was applied. Missing keys fall back to BASE_BUNDLE, the way
-  // Grafana applies defaults to options a legacy panel never stored.
+  // A panel matches if it equals the bundle as shipped or as adjusted for the current theme, so the chip
+  // reads truthfully under either theme; a pick made under the matching theme can still flip to Modified on
+  // a theme change until re-picked (README). Missing keys fall back to BASE_BUNDLE, the same defaults
+  // fallback this helper has always used; a stored null is divergence, not absence.
   const looks: PresetBundle[] = [preset.bundle, { ...preset.bundle, ...themeDelta(preset, isLight) }];
   return looks.some((bundle) =>
     (Object.keys(bundle) as Array<keyof PresetBundle>).every((key) =>
-      valueEquals(key, options[key] ?? BASE_BUNDLE[key], bundle[key])
+      valueEquals(key, options[key] === undefined ? BASE_BUNDLE[key] : options[key], bundle[key])
     )
   );
 }

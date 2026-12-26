@@ -49,6 +49,8 @@ export interface GaugeOptions {
   // Face styles
   faceStyle?: FaceStyleId;
   glassVariant?: GlassVariant;
+  // `preset` is a one-shot apply trigger (registered; applyPreset resets it to 'none'); `presetApplied` is
+  // the hidden marker of the last successfully applied preset, read only by the preset editor chip.
   preset?: PresetId;
   presetApplied?: PresetId;
   needleStyle?: NeedleStyleId;

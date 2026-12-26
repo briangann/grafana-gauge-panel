@@ -53,7 +53,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         path: 'preset',
         defaultValue: 'none',
         category: ['Presets'],
-        description: 'Apply a curated combination of face, glass, needle and rose settings',
+        description: 'Apply the preset full static look in one pick: face, glass, needle, rose, colors, fonts, geometry, angles, markers',
         editor: PresetEditor,
       })
       // General Settings

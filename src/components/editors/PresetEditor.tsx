@@ -33,7 +33,7 @@ export const PresetEditor: React.FC<Props> = ({ onChange, context }) => {
       ) : (
         <>
           <Text color="secondary">Modified</Text>
-          <Button size="sm" variant="secondary" onClick={() => onChange(base)}>
+          <Button size="sm" variant="secondary" data-testid="preset-reset" onClick={() => onChange(base)}>
             Reset
           </Button>
         </>
