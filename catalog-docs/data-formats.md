@@ -4,7 +4,8 @@ description: 'Learn what data formats the D3 Gauge panel accepts.'
 sidebar_position: 2
 ---
 
-This document explains the data the D3 Gauge panel needs from a query, so you can build a matching query or check your test data.
+This document explains the data the D3 Gauge panel needs from a query, so you can build a
+matching query or check your test data.
 
 ## Supported data shape
 
@@ -12,7 +13,7 @@ The panel reduces every numeric field in the query result with the selected **St
 operator and displays the first field's result as the gauge value. The result can be a time
 series or a table; the panel needs at least one numeric field to show a value.
 
-#### Example
+### Example
 
 | Time             | cpu_usage |
 | ---------------- | --------- |
@@ -21,9 +22,9 @@ series or a table; the panel needs at least one numeric field to show a value.
 | 2026-12-26 09:10 | 39.6      |
 | 2026-12-26 09:15 | 52.3      |
 
-Fields configured with the `percent` or `percentunit` unit take their needle range from the
-field's configured Min and Max values instead of the panel limits: 0-100 for `percent` and
-0-1 for `percentunit`.
+Fields configured with the `percent` or `percentunit` unit get their display range from the
+field's Min and Max values (defaulting to 0-100 and 0-1) before the display processor runs.
+The needle itself always follows the panel's Minimum Value and Maximum Value options.
 
 ## Field mapping
 
@@ -36,7 +37,8 @@ field, falling back to the panel-level defaults.
 
 ## Check what your query returns
 
-To see the data the panel receives, open the panel editor, click **Query inspector** and select the **Data** tab. You can also turn on **Table view** at the top of the panel editor to see the data as a table.
+To see the data the panel receives, open the panel editor, click **Query inspector** and select the **Data**
+tab. You can also turn on **Table view** at the top of the panel editor to see the data as a table.
 
 ## Reshape data that doesn't match
 

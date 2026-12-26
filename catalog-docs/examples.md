@@ -49,6 +49,8 @@ intercardinal points through tick maps.
     "minValue": 0,
     "maxValue": 360,
     "wrapValues": true,
+    "tickSpacingMajor": 45,
+    "tickSpacingMinor": 15,
     "zeroTickAngle": 180,
     "maxTickAngle": 540,
     "zeroNeedleAngle": 180,

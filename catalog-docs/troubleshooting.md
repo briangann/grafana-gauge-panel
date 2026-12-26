@@ -4,7 +4,8 @@ description: 'Troubleshoot the D3 Gauge panel.'
 sidebar_position: 6
 ---
 
-This page explains how to fix common issues when you use the D3 Gauge panel. For the data the panel expects, refer to [Data formats](./data-formats.md).
+This page explains how to fix common issues when you use the D3 Gauge panel.
+For the data the panel expects, refer to [Data formats](./data-formats.md).
 
 ## A warning icon appears on the gauge
 

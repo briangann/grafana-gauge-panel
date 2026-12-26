@@ -118,7 +118,7 @@ override them until you change them again.
 
 | Option  | Type            | Default | Description                                                                              |
 | ------- | --------------- | ------- | ------------------------------------------------------------------------------------------ |
-| Tick Maps | Tick map editor | `[]`  | Substitute text for tick values at chosen positions; compass-style dials use tick maps to place cardinal labels |
+| Tick Maps | Tick map editor | `{ tickMaps: [] }` | Substitute text for tick values at chosen positions; compass-style dials use tick maps to place cardinal labels |
 
 ### Thresholds
 
