@@ -2,6 +2,7 @@ import { PanelModel, ThresholdsMode } from '@grafana/data';
 import { config } from '@grafana/runtime';
 
 import { FontFamilies, GaugeOptions } from './components/types';
+import { bundleMatches } from './components/presets';
 import {
   PanelMigrationHandler,
   convertOperators,
@@ -11,6 +12,28 @@ import {
   migrateValueAndRangeMaps,
   hasRobotoFont,
 } from './migrations';
+
+describe('pre-feature panels under the preset base fallback', () => {
+  it('passes a pre-feature panel through without inventing preset state', () => {
+    const options: Partial<GaugeOptions> = {
+      operatorName: 'avg',
+      minValue: 0,
+      maxValue: 100,
+      faceStyle: 'vintage',
+      glassVariant: 'smoked',
+      needleStyle: 'classic',
+    };
+    const panel: PanelModel = {
+      id: 1,
+      type: 'panel',
+      options: options as GaugeOptions,
+      fieldConfig: { defaults: {}, overrides: [] },
+    };
+    const migrated = PanelMigrationHandler(panel);
+    expect(migrated).toEqual(options);
+    expect(bundleMatches('flat', migrated as Partial<GaugeOptions>, false)).toBe(false);
+  });
+});
 
 describe('D3Gauge -> D3GaugeV2 migrations', () => {
   it('migrates empty d3gauge', () => {

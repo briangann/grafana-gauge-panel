@@ -41,6 +41,12 @@ describe('PresetEditor', () => {
     expect(screen.getByRole('button', { name: /reset/i })).toBeTruthy();
   });
 
+  it('reads a legacy panel with pre-feature persisted face style as Modified', () => {
+    renderEditor({ faceStyle: 'vintage', glassVariant: 'smoked' });
+    expect(screen.getByText('Flat classic')).toBeTruthy();
+    expect(screen.getByText('Modified')).toBeTruthy();
+  });
+
   it('resets to the applied preset', () => {
     const onChange = jest.fn();
     renderEditor({ presetApplied: 'compass', needleWidth: 9 }, onChange);
