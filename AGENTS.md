@@ -378,7 +378,7 @@ be installed on this repository.
 | Release                  | `release.yml`                | Push on `v*` tags                                |
 | Release Please           | `release-please.yml`         | workflow_dispatch (deliberate cut)               |
 | Compatibility Check      | `is-compatible.yml`          | `workflow_dispatch`                              |
-| Bundle Stats             | `bundle-stats.yml`           | PRs                                              |
+| Bundle Stats             | `bundle-stats.yml`           | PRs, pushes to `main`, `workflow_dispatch`       |
 | Coverage Report          | `coverage.yml`               | PRs                                              |
 | Create Plugin Update     | `cp-update.yml`              | `workflow_dispatch`, monthly cron                |
 
@@ -479,7 +479,7 @@ Pin every third-party action to a **full-length commit SHA** with a trailing ver
 comment:
 
 ```yaml
-- uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 ```
 
 Enforced by `zizmor` in `.github/workflows/lint-actions.yml`. Resolve a tag to a SHA with:

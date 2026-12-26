@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout PR branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
@@ -45,9 +47,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.ref }}
           clean: true
+          persist-credentials: false
 
       - name: Install dependencies (base)
-        run: pnpm install --prefer-offline
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Run tests with coverage (base)
         run: pnpm exec jest --ci --coverage --coverageReporters=json-summary --coverageReporters=json --maxWorkers=4
