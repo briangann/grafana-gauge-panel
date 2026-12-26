@@ -7,6 +7,7 @@ All changes noted here.
 - Add a catalog Documentation tab: catalog-docs/ pages ship with each release; README slims to overview
 - Move option tables, presets gallery and worked examples out of the README into catalog-docs/
 - Add validate-docs.yml workflow (SHA-pinned, Node 26) running docs:validate on docs changes
+- Build docs before packaging in CI so the shipped zip includes catalog-docs (validator docs-path-exists)
 
 - Workflow hygiene: unify checkout pins on v7, minimal cp-update permissions, frozen-lockfile coverage base install
 - Correct the AGENTS.md Bundle Stats triggers and refresh the stale action-pin example
