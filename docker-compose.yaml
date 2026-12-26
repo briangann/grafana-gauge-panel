@@ -5,9 +5,10 @@ services:
       service: grafana
     build:
       args:
-        # Local dev floor: the plugin declares grafanaDependency >=12.3.0; the
-        # .config/ base default (12.2.0) is below it. CI overrides per matrix.
-        grafana_version: ${GRAFANA_VERSION:-12.4.17}
+        # Local dev target: the plugin builds against @grafana 13.4.1 headers
+        # while keeping the >=12.3.0 runtime floor (levitate + e2e verified on
+        # 12.4.17). CI overrides per matrix.
+        grafana_version: ${GRAFANA_VERSION:-13.4.1}
     ports:
       - 3000:3000/tcp
     environment:

@@ -4,6 +4,10 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Upgrade @grafana core packages from 12.4.2 to 13.4.1; levitate confirms continued >=12.3.0 floor compatibility
+- Move react, react-dom and their types to 19 and @testing-library/react to 16; Grafana 13 peers require React >=19
+- Cap Renovate @grafana/** updates below 14.0.0 now that the 13.x generation is adopted
+- Default the local Grafana container to 13.4.1 in docker-compose
 - Bump @grafana/plugin-e2e from 3.8.0 to 4.2.0; its engines (>=22) drop the <=24 Node cap so Node 26 installs cleanly
 - Add @axe-core/playwright devDependency; required peer of @grafana/plugin-e2e 4.x
 - Upgrade @grafana/sign-plugin from 3.3.3 to 4.0.0; drops proxy-agent for Node-native proxyEnv (needs Node >=24.5)

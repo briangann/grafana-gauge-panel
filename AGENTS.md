@@ -201,7 +201,7 @@ Outputs an AMD module compatible with Grafana's plugin system.
 
 ### Stack
 
-- Language: TypeScript + React 18 (functional components only).
+- Language: TypeScript + React 19 (functional components only).
 - Visualization: D3.js v7 (+ `d3-scale`, `d3-ease`).
 - Styling: `@emotion/css` with Grafana's `useStyles2(getStyles)` pattern.
 - Package manager: `pnpm` v12 (pinned via `packageManager` in `package.json`). pnpm 11+
@@ -317,7 +317,7 @@ be installed on this repository.
   session, chromium project reuses it. Base URL defaults to `http://localhost:3000`
   (override with `GRAFANA_URL`).
 - **Local e2e loop:** `docker compose up --build -d` (mounts `dist/`; Grafana version
-  defaults to 12.4.17, override with `GRAFANA_VERSION`), wait for `/api/health` to
+  defaults to 13.4.1, override with `GRAFANA_VERSION`), wait for `/api/health` to
   return 200, then `pnpm e2e`. Keep the container running between iterations —
   rebuilding `dist/` (e.g. `pnpm dev`) is enough; no container restart needed.
 
@@ -512,8 +512,8 @@ gh api repos/<owner>/<repo>/commits/<tag> -q .sha
 #### Dependency management
 
 - Renovate is the automated dep tool (`renovate.json`). Dependabot is disabled.
-- `@grafana/**@13.x` is blocked via Renovate until the `grafanaDependency` upper bound in
-  `src/plugin.json` is raised past `<13.0.0`.
+- `@grafana/**` updates are capped below `<14.0.0` (Grafana 13 generation) via Renovate;
+  the plugin builds against 13.4.1 headers and keeps the `>=12.3.0` runtime floor.
 - `@types/node` pinned below v25 to match `engines.node >= 24`.
 
 ### Forbidden
