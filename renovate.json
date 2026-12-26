@@ -23,7 +23,7 @@
   },
   "packageRules": [
     {
-      "description": "Cap @grafana/** at the Grafana 13 generation; the plugin builds against 13.4.1 headers while keeping the >=12.3.0 runtime floor.",
+      "description": "Cap @grafana/** at the Grafana 13 generation; the plugin builds against 13.4.1 headers while keeping the >=12.4.0 runtime floor.",
       "matchPackageNames": ["@grafana/**"],
       "allowedVersions": "<14.0.0"
     },

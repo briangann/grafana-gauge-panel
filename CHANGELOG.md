@@ -4,6 +4,7 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Raise the Grafana floor to >=12.4.0 (12.3 went EOL 2026-08-19); CI matrix input and interaction-test gate follow
 - Sweep in-range dev deps: webpack 5.114, @swc/core 1.16, @typescript-eslint 8.77, eslint 9.39.5
 - Bump exact pins: d3 7.9.2, d3-ease 3.0.2, d3-scale 4.0.3, tslib 2.9.1, cspell 10.7.0
 - Upgrade @stylistic/eslint-plugin to 6 and @testing-library/jest-dom to 8 with its @testing-library/dom 10 peer

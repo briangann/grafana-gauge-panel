@@ -6,7 +6,7 @@ services:
     build:
       args:
         # Local dev target: the plugin builds against @grafana 13.4.1 headers
-        # while keeping the >=12.3.0 runtime floor (levitate + e2e verified on
+        # while keeping the >=12.4.0 runtime floor (levitate + e2e verified on
         # 12.4.17). CI overrides per matrix.
         grafana_version: ${GRAFANA_VERSION:-13.4.1}
     ports:

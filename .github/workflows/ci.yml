@@ -162,7 +162,7 @@ jobs:
         uses: grafana/plugin-actions/e2e-version@e7022755532ccbdcd470c999be9155e7d257dd8a # e2e-version/v4.0.1
         with:
           version-resolver-type: plugin-grafana-dependency
-          grafana-dependency: '>=12.3.0'
+          grafana-dependency: '>=12.4.0'
           skip-grafana-nightly-image: false
 
   playwright-tests:
