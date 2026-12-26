@@ -38,18 +38,23 @@ The React port has separated the configuration options into multiple searchable 
 
 ![Presets](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/presets-vu-compass.png)
 
-The Presets option applies a curated combination of face style, glass, needle
-style, compass rose and star finish in a single pick. Picking rewrites only
-those five options; limits, fonts, colors and tick geometry keep their current
-values.
-The select shows the preset matching the current combination, or **Custom**
-when any of the five diverges, and switching the dashboard theme can flip the
-label back to Custom until the preset is picked again.
+The Presets option applies a curated look in a single pick: face style, glass,
+needle style, compass rose and star finish, plus the needle and center
+settings, fonts, colors, geometry, angles and markers that define how the dial
+reads. Picking rewrites that static vector; data-coupled options — limits,
+thresholds and tick maps — keep their current values.
+
+The select always shows a base preset: the one last picked, or **Flat classic**
+for a panel that never picked one, including panels loaded from older
+dashboards. A chip beside the select reads **Preset default** while the panel
+still matches the preset look, or **Modified** with a Reset button once any
+bundled option diverges; Reset re-applies the preset.
 
 Off-glass presets tune glass for the dashboard theme at apply time: cream dials
 pick smoked glass on a light UI, dark dials pick rim glass on a dark UI, and
 the opposite theme leaves glass off. Presets that already choose rim or smoked
-glass keep that choice in every theme.
+glass keep that choice in every theme. A panel applied under one theme can read
+Modified on the other until the preset is picked again.
 
 | Preset            | Face style | Glass  | Needle     | Rose     |
 | ----------------- | ---------- | ------ | ---------- | -------- |
@@ -67,7 +72,8 @@ glass keep that choice in every theme.
 | VU compass        | vu         | off    | compass    | cardinal |
 
 Star finish is `solid` in every preset; the two-tone star stays a manual pick
-afterwards.
+afterwards. The table lists the identity axes; each preset also carries the
+full static vector described above.
 
 #### Standard Options
 

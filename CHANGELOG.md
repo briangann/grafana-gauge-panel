@@ -5,6 +5,7 @@ All changes noted here.
 ## v2.4.0 (unreleased)
 
 - Presets apply the full static look vector and track the applied preset
+- Preset select always shows the base preset with a modified/reset chip
 - Address presets review: typed select options, full bundle table pin, README star-finish note
 - Document panel presets, the Custom label and theme delta in the README
 - Register the Preset editor with derived label and Custom divergence state

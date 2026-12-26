@@ -253,15 +253,3 @@ export function bundleMatches(id: PresetId, options: Partial<GaugeOptions>, isLi
     )
   );
 }
-
-// Transitional exports for PresetEditor and its tests; Task 2 removes both.
-export const AXIS_DEFAULTS: PresetBundle = BASE_BUNDLE;
-
-export function matchPreset(options: Partial<GaugeOptions>, isLight: boolean): PresetId | 'custom' {
-  for (const preset of PRESET_DEFINITIONS) {
-    if (bundleMatches(preset.id, options, isLight)) {
-      return preset.id;
-    }
-  }
-  return 'custom';
-}
