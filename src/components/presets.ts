@@ -203,6 +203,8 @@ export function dialFamilyOf(faceStyle: FaceStyleId): DialFamily {
   return faceStyle === 'vintage' || faceStyle === 'vu' ? 'cream' : 'dark';
 }
 
+// A preset with a chosen glass keeps that choice everywhere. Off-glass bundles follow the theme:
+// cream dials get smoked glass on light UI, dark dials get rim glass on dark UI.
 export function themeDelta(preset: PresetDefinition, isLight: boolean): Partial<PresetBundle> {
   if (preset.bundle.glassVariant !== 'off') {
     return {};
@@ -240,6 +242,9 @@ export function applyPreset<T extends Partial<GaugeOptions>>(options: T, id: Pre
   if (!preset) {
     return options;
   }
+  // Spread order is load-bearing: the bundle overrides the user's current values on bundled keys, the theme
+  // delta overrides the bundle, and the trigger reset plus the applied marker stay last so re-picking the
+  // same preset re-applies it.
   return { ...options, ...preset.bundle, ...themeDelta(preset, isLight), preset: 'none', presetApplied: id };
 }
 
@@ -248,8 +253,11 @@ export function bundleMatches(id: PresetId, options: Partial<GaugeOptions>, isLi
   if (!preset) {
     return false;
   }
-  const targets: PresetBundle[] = [preset.bundle, { ...preset.bundle, ...themeDelta(preset, isLight) }];
-  return targets.some((bundle) =>
+  // A panel matches if it equals the bundle as shipped or as theme-adjusted, so the chip never depends on
+  // which theme was active when the preset was applied. Missing keys fall back to BASE_BUNDLE, the way
+  // Grafana applies defaults to options a legacy panel never stored.
+  const looks: PresetBundle[] = [preset.bundle, { ...preset.bundle, ...themeDelta(preset, isLight) }];
+  return looks.some((bundle) =>
     (Object.keys(bundle) as Array<keyof PresetBundle>).every((key) =>
       valueEquals(key, options[key] ?? BASE_BUNDLE[key], bundle[key])
     )

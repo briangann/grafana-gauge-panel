@@ -10,7 +10,9 @@ export const PresetEditor: React.FC<Props> = ({ onChange, context }) => {
   const theme = useTheme2();
   const options: Partial<GaugeOptions> = context.options ?? {};
   const applied = options.presetApplied;
-  const base: PresetId = applied && PRESET_DEFINITIONS.some((preset) => preset.id === applied) ? applied : DEFAULT_BASE;
+  // An unknown or legacy marker falls back to the base preset; the chip carries any divergence from it.
+  const shipped = PRESET_DEFINITIONS.find((preset) => preset.id === applied);
+  const base: PresetId = shipped ? shipped.id : DEFAULT_BASE;
   const pristine = bundleMatches(base, options, theme.isLight);
 
   const selectOptions: Array<SelectableValue<PresetId>> = PRESET_DEFINITIONS.map((preset) => ({
