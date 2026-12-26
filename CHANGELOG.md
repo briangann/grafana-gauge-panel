@@ -4,6 +4,13 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Sweep in-range dev deps: webpack 5.114, @swc/core 1.16, @typescript-eslint 8.77, eslint 9.39.5
+- Bump exact pins: d3 7.9.2, d3-ease 3.0.2, d3-scale 4.0.3, tslib 2.9.1, cspell 10.7.0
+- Upgrade @stylistic/eslint-plugin to 6 and @testing-library/jest-dom to 8 with its @testing-library/dom 10 peer
+- Upgrade jest-junit to 17; its uuid ^14 dependency clears the uuid advisory that 16's uuid 8 hit
+- Move packageManager to pnpm 12.31.0
+- Cut pnpm audit from 20 findings to 1 with scoped glob 14 / minimatch 11 overrides in the jest chain
+- Accept the remaining i18next moderate: pinned by @grafana/i18n's i18next-pseudo; i18next is a bundle external
 - Upgrade @grafana core packages from 12.4.2 to 13.4.1; levitate confirms continued >=12.3.0 floor compatibility
 - Move react, react-dom and their types to 19 and @testing-library/react to 16; Grafana 13 peers require React >=19
 - Cap Renovate @grafana/** updates below 14.0.0 now that the 13.x generation is adopted
