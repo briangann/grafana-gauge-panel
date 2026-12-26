@@ -187,6 +187,7 @@ describe('BASE_BUNDLE', () => {
       tickLengthMaj: 0.15,
       tickWidthMajor: 5,
       tickLengthMin: 0.05,
+      ticknessGaugeBasis: 200,
       tickWidthMinor: TICK_WIDTH_MINOR_DEFAULT,
       needleWidth: 5,
       needleTickGap: 0.05,

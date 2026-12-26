@@ -55,6 +55,7 @@ export interface PresetBundle {
   tickLengthMaj: number;
   tickWidthMajor: number;
   tickLengthMin: number;
+  ticknessGaugeBasis: number;
   tickWidthMinor: number;
   needleWidth: number;
   needleTickGap: number;
@@ -111,6 +112,7 @@ export const BASE_BUNDLE: PresetBundle = {
   tickLengthMaj: 0.15,
   tickWidthMajor: 5,
   tickLengthMin: 0.05,
+  ticknessGaugeBasis: 200,
   tickWidthMinor: TICK_WIDTH_MINOR_DEFAULT,
   needleWidth: 5,
   needleTickGap: 0.05,
