@@ -38,18 +38,23 @@ The React port has separated the configuration options into multiple searchable 
 
 ![Presets](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/presets-vu-compass.png)
 
-The Presets option applies a curated combination of face style, glass, needle
-style, compass rose and star finish in a single pick. Picking rewrites only
-those five options; limits, fonts, colors and tick geometry keep their current
-values.
-The select shows the preset matching the current combination, or **Custom**
-when any of the five diverges, and switching the dashboard theme can flip the
-label back to Custom until the preset is picked again.
+The Presets option applies the panel's full static look in a single pick
+(~51 options: face, glass, needle and center settings, fonts, colors,
+geometry, angles, markers and visibility flags). Picking rewrites that
+vector; data-coupled options — limits, thresholds and tick maps — keep
+their current values.
+
+The select always shows a base preset: the one last picked, or **Flat classic**
+for a panel that never picked one, including panels loaded from older
+dashboards. A chip beside the select reads **Preset default** while the panel
+still matches the preset look, or **Modified** with a Reset button once any
+bundled option diverges; Reset re-applies the preset.
 
 Off-glass presets tune glass for the dashboard theme at apply time: cream dials
 pick smoked glass on a light UI, dark dials pick rim glass on a dark UI, and
 the opposite theme leaves glass off. Presets that already choose rim or smoked
-glass keep that choice in every theme.
+glass keep that choice in every theme. A panel applied under one theme can read
+Modified on the other until the preset is picked again.
 
 | Preset            | Face style | Glass  | Needle     | Rose     |
 | ----------------- | ---------- | ------ | ---------- | -------- |
@@ -67,33 +72,34 @@ glass keep that choice in every theme.
 | VU compass        | vu         | off    | compass    | cardinal |
 
 Star finish is `solid` in every preset; the two-tone star stays a manual pick
-afterwards.
+afterwards. The table lists the identity axes; each preset also carries the
+full static vector described above.
 
 #### Standard Options
 
 ![Standard Options](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/react-config-standard-options.png)
 
-| Option                       | Description                                                               |
-| ---------------------------- | ------------------------------------------------------------------------- |
-| Show Display Name on Gauge   | Show the field or series name above the value on the gauge                |
-| Show Value on Gauge          | Show the numeric value on the gauge                                       |
-| Show Tick Labels             | Show numeric labels next to the major ticks                               |
-| Stat                         | The statistic to be displayed on the gauge                                |
-| Unit                         | A unit for the value displayed. This will be used to abbreviate as needed |
-| Decimals                     | Maximum number of decimals to display if any are required                 |
+| Option                     | Description                                                               |
+| -------------------------- | ------------------------------------------------------------------------- |
+| Show Display Name on Gauge | Show the field or series name above the value on the gauge                |
+| Show Value on Gauge        | Show the numeric value on the gauge                                       |
+| Show Tick Labels           | Show numeric labels next to the major ticks                               |
+| Stat                       | The statistic to be displayed on the gauge                                |
+| Unit                       | A unit for the value displayed. This will be used to abbreviate as needed |
+| Decimals                   | Maximum number of decimals to display if any are required                 |
 
 #### Font Settings
 
 ![Font Settings](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/react-config-font-settings.png)
 
-| Option                  | Description                                          |
-| ----------------------- | ---------------------------------------------------- |
-| Display Name Font       | Font used for the display name shown above the value |
-| Display Name Font Size  | Font size of the display name                        |
-| Value Font              | Font to be used on the value displayed               |
-| Value Font Size         | Font size for the value displayed                    |
-| Tick Label Font         | Font to be used on the tick labels                   |
-| Tick Label Font Size    | Font size to be used for the tick labels             |
+| Option                 | Description                                          |
+| ---------------------- | ---------------------------------------------------- |
+| Display Name Font      | Font used for the display name shown above the value |
+| Display Name Font Size | Font size of the display name                        |
+| Value Font             | Font to be used on the value displayed               |
+| Value Font Size        | Font size for the value displayed                    |
+| Tick Label Font        | Font to be used on the tick labels                   |
+| Tick Label Font Size   | Font size to be used for the tick labels             |
 
 #### Needle Options
 
@@ -140,11 +146,11 @@ and allows the needle to cross the limit (burying the needle).
 
 ![Limits](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/react-config-limits.png)
 
-| Option               | Description                                                        |
-| -------------------- | ------------------------------------------------------------------ |
-| Minimum Value        | Minimum Value allowed on the face                                  |
-| Maximum Value        | Maximum Value allowed on the face                                  |
-| Wrap Values to Range | Wrap out-of-range values using modulo arithmetic (for compass)     |
+| Option               | Description                                                    |
+| -------------------- | -------------------------------------------------------------- |
+| Minimum Value        | Minimum Value allowed on the face                              |
+| Maximum Value        | Maximum Value allowed on the face                              |
+| Wrap Values to Range | Wrap out-of-range values using modulo arithmetic (for compass) |
 
 When you change the Minimum or Maximum Value, tick spacing is
 automatically recalculated if the new range would produce more than
@@ -208,11 +214,11 @@ Off (the default) keeps each style's own lighting: chrome, vu and vu-dark keep
 their sheen, the rest stay bare. The rim and smoked variants carry the effect
 on light faces.
 
-| Glass   | Treatment                                              |
-| ------- | ------------------------------------------------------ |
-| Off     | Style-owned sheen only (chrome/vu/vu-dark), else none  |
-| Rim     | Bright ring at the inner edge of the dial              |
-| Smoked  | Dark vignette around the dial rim                      |
+| Glass  | Treatment                                             |
+| ------ | ----------------------------------------------------- |
+| Off    | Style-owned sheen only (chrome/vu/vu-dark), else none |
+| Rim    | Bright ring at the inner edge of the dial             |
+| Smoked | Dark vignette around the dial rim                     |
 
 ![Glass rim reflection](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/glass-rim.png)
 
@@ -225,22 +231,22 @@ Adjust in small increments to see how they affect the gauge.
 
 ![Radial Customization](https://raw.githubusercontent.com/briangann/grafana-gauge-panel/main/src/screenshots/react-radial-customization.png)
 
-| Option                            | Description                                                             |
-| --------------------------------- | ----------------------------------------------------------------------- |
-| Radius                            | Specifies size of gauge by radius. Value 0 will auto-scale to fit panel |
-| Tickness Gauge Basis              | Scaling for tick, a lower value will autoscale poorly                   |
-| Pivot Radius                      | Size of the center pivot, as a percentage of radius                     |
-| Value Y-Offset (Vertical)         | Sets a vertical offset to better place the displayed metric             |
-| Display Name Y-Offset (Vertical)  | Sets a vertical offset to better place the display name                 |
-| Padding                           | Adds space between the ticks and outer edge                             |
-| Edge Width                        | Thickness of the circle around the edge, as a percentage of radius      |
-| Tick Edge Gap                     | Spacing between ticks and the outer circle, as a percentage of radius   |
-| Tick Length Major                 | Length of the major ticks, as a percentage of the gauge radius          |
-| Tick Width Major                  | Width of the major ticks in pixels                                      |
-| Tick Length Minor                 | Length of the minor ticks, as a percentage of the gauge radius          |
-| Tick Width Minor                  | Width of the minor ticks in pixels                                      |
-| Needle Tick Gap                   | Spacing between ticks and needle end, as a percentage of gauge radius   |
-| Needle Length Stem                | Length of the needle beyond the centre, as a percentage of gauge radius |
+| Option                           | Description                                                             |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| Radius                           | Specifies size of gauge by radius. Value 0 will auto-scale to fit panel |
+| Tickness Gauge Basis             | Scaling for tick, a lower value will autoscale poorly                   |
+| Pivot Radius                     | Size of the center pivot, as a percentage of radius                     |
+| Value Y-Offset (Vertical)        | Sets a vertical offset to better place the displayed metric             |
+| Display Name Y-Offset (Vertical) | Sets a vertical offset to better place the display name                 |
+| Padding                          | Adds space between the ticks and outer edge                             |
+| Edge Width                       | Thickness of the circle around the edge, as a percentage of radius      |
+| Tick Edge Gap                    | Spacing between ticks and the outer circle, as a percentage of radius   |
+| Tick Length Major                | Length of the major ticks, as a percentage of the gauge radius          |
+| Tick Width Major                 | Width of the major ticks in pixels                                      |
+| Tick Length Minor                | Length of the minor ticks, as a percentage of the gauge radius          |
+| Tick Width Minor                 | Width of the minor ticks in pixels                                      |
+| Needle Tick Gap                  | Spacing between ticks and needle end, as a percentage of gauge radius   |
+| Needle Length Stem               | Length of the needle beyond the centre, as a percentage of gauge radius |
 
 #### Gauge Degrees
 

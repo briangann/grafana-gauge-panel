@@ -4,6 +4,35 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Workflow hygiene: unify checkout pins on v7, minimal cp-update permissions, frozen-lockfile coverage base install
+- Correct the AGENTS.md Bundle Stats triggers and refresh the stale action-pin example
+- Raise the Grafana floor to >=12.4.0 (12.3 went EOL 2026-08-19); CI matrix input and interaction-test gate follow
+- Sweep in-range dev deps: webpack 5.114, @swc/core 1.16, @typescript-eslint 8.77, eslint 9.39.5
+- Bump exact pins: d3 7.9.2, d3-ease 3.0.2, d3-scale 4.0.3, tslib 2.9.1, cspell 10.7.0
+- Upgrade @stylistic/eslint-plugin to 6 and @testing-library/jest-dom to 8 with its @testing-library/dom 10 peer
+- Upgrade jest-junit to 17; its uuid ^14 dependency clears the uuid advisory that 16's uuid 8 hit
+- Move packageManager to pnpm 12.31.0
+- Cut pnpm audit from 20 findings to 1 with scoped glob 14 / minimatch 11 overrides in the jest chain
+- Accept the remaining i18next moderate: pinned by @grafana/i18n's i18next-pseudo; i18next is a bundle external
+- Upgrade @grafana core packages from 12.4.2 to 13.4.1; levitate confirms continued >=12.3.0 floor compatibility
+- Move react, react-dom and their types to 19 and @testing-library/react to 16; Grafana 13 peers require React >=19
+- Cap Renovate @grafana/** updates below 14.0.0 now that the 13.x generation is adopted
+- Default the local Grafana container to 13.4.1 in docker-compose
+- Bump @grafana/plugin-e2e from 3.8.0 to 4.2.0; its engines (>=22) drop the <=24 Node cap so Node 26 installs cleanly
+- Add @axe-core/playwright devDependency; required peer of @grafana/plugin-e2e 4.x
+- Upgrade @grafana/sign-plugin from 3.3.3 to 4.0.0; drops proxy-agent for Node-native proxyEnv (needs Node >=24.5)
+- Bump @grafana/tsconfig from 2.1.0 to 2.2.0; config contents unchanged
+- Address PR review nits: changelog order, unused import, null chip pin, test name
+- Cover the post-apply resting state, re-pick cycle, legacy Reset and unknown-marker fallback
+- Revert drive-by test reformatting so the feature diff stays focused
+- Derive the preset bundle from GaugeOptions and share static defaults between module.ts and presets
+- Clarify the preset option description, converge unknown triggers and make chip matching null-safe
+- Comment the load-bearing preset spread, theme and match logic
+- Lint cleanup: array type annotation in preset bundle matching
+- Characterize pre-feature panel loading under the preset base fallback
+- Include ticknessGaugeBasis in the preset bundle
+- Preset select always shows the base preset with a modified/reset chip
+- Presets apply the full static look vector and track the applied preset
 - Address presets review: typed select options, full bundle table pin, README star-finish note
 - Document panel presets, the Custom label and theme delta in the README
 - Register the Preset editor with derived label and Custom divergence state

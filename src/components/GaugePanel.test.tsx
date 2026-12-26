@@ -32,6 +32,7 @@ jest.mock('@grafana/ui', () => {
 });
 
 import { GaugePanel } from './GaugePanel';
+import { BASE_BUNDLE } from './presets';
 import { GaugeOptions } from './types';
 
 const defaultOptions: GaugeOptions = {
@@ -192,18 +193,41 @@ describe('GaugePanel', () => {
       expect(onOptionsChange).toHaveBeenCalledTimes(1);
       expect(onOptionsChange.mock.calls[0][0]).toEqual(
         expect.objectContaining({
+          ...BASE_BUNDLE,
+          glassVariant: 'rim',
           needleStyle: 'compass',
           compassRose: 'cardinal',
-          glassVariant: 'rim',
           preset: 'none',
+          presetApplied: 'compass',
         })
       );
     });
 
-    it('preserves non-axis keys', () => {
+    it('preserves data-coupled keys', () => {
       const onOptionsChange = jest.fn();
-      render(<GaugePanel {...makeProps({ preset: 'compass', minValue: 5, valueFontSize: 30 }, { onOptionsChange })} />);
-      expect(onOptionsChange.mock.calls[0][0]).toEqual(expect.objectContaining({ minValue: 5, valueFontSize: 30 }));
+      render(
+        <GaugePanel {...makeProps({ preset: 'compass', minValue: 5, tickSpacingMajor: 7 }, { onOptionsChange })} />
+      );
+      expect(onOptionsChange.mock.calls[0][0]).toEqual(expect.objectContaining({ minValue: 5, tickSpacingMajor: 7 }));
+    });
+
+    it('stays quiescent at the post-apply resting state', () => {
+      const onOptionsChange = jest.fn();
+      render(<GaugePanel {...makeProps({ preset: 'none' }, { onOptionsChange })} />);
+      expect(onOptionsChange).not.toHaveBeenCalled();
+    });
+
+    it('clobbers diverged keys when the same preset is picked again', () => {
+      const onOptionsChange = jest.fn();
+      const { rerender } = render(
+        <GaugePanel {...makeProps({ preset: 'compass', needleWidth: 9 }, { onOptionsChange })} />
+      );
+      expect(onOptionsChange).toHaveBeenCalledTimes(1);
+      rerender(<GaugePanel {...makeProps({ preset: 'none', needleWidth: 9 }, { onOptionsChange })} />);
+      expect(onOptionsChange).toHaveBeenCalledTimes(1);
+      rerender(<GaugePanel {...makeProps({ preset: 'compass', needleWidth: 9 }, { onOptionsChange })} />);
+      expect(onOptionsChange).toHaveBeenCalledTimes(2);
+      expect(onOptionsChange.mock.calls[1][0]).toEqual(expect.objectContaining({ needleWidth: 5 }));
     });
 
     it('tunes glass on light UI', () => {

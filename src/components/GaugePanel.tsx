@@ -32,6 +32,8 @@ export const GaugePanel: React.FC<Props> = ({
   const styles = useStyles2(getComponentStyles);
   const theme2 = useTheme2();
 
+  // The `preset` option is a one-shot trigger: applyPreset resets it to 'none' after applying, so this
+  // effect fires only on a fresh pick and the panel rests quiescent afterwards.
   useEffect(() => {
     if (options.preset && options.preset !== 'none') {
       onOptionsChange(applyPreset(options, options.preset, theme2.isLight));

@@ -49,7 +49,10 @@ export interface GaugeOptions {
   // Face styles
   faceStyle?: FaceStyleId;
   glassVariant?: GlassVariant;
+  // `preset` is a one-shot apply trigger (registered; applyPreset resets it to 'none'); `presetApplied` is
+  // the hidden marker of the last successfully applied preset, read only by the preset editor chip.
   preset?: PresetId;
+  presetApplied?: PresetId;
   needleStyle?: NeedleStyleId;
   compassRose?: CompassRoseId;
   compassStarFinish?: CompassFinishId;
@@ -127,8 +130,7 @@ export type CompassRoseId = 'off' | 'star' | 'cardinal' | 'intercardinal';
 
 export type CompassFinishId = 'solid' | 'twotone';
 
-export type PresetId =
-  | 'none'
+export type PresetChoiceId =
   | 'flat'
   | 'depth'
   | 'chrome'
@@ -141,6 +143,8 @@ export type PresetId =
   | 'vintage-smoked'
   | 'vu'
   | 'vu-compass';
+
+export type PresetId = 'none' | PresetChoiceId;
 
 export const COMPASS_SOUTH_COLOR_DEFAULT = '#a9b0b6';
 
@@ -185,6 +189,42 @@ export const FACE_COLOR_DEFAULTS = {
   needleColor: '#0099cc',
   pivotColor: '#999999',
 };
+
+// Single source of truth for the raw static-look scalars: the module.ts registrations and the preset
+// BASE_BUNDLE both read these, so the curation invariant (flat classic equals the module defaults)
+// holds by construction instead of by duplicated literals.
+export const STATIC_DEFAULTS = {
+  showTitle: false,
+  showValue: true,
+  showTickLabels: true,
+  animateNeedleValueTransition: true,
+  animateNeedleValueTransitionSpeed: 100,
+  allowNeedleCrossLimits: true,
+  needleCrossLimitDegrees: 5,
+  markerEndEnabled: false,
+  markerStartEnabled: false,
+  outerEdgeColor: '#0099cc',
+  innerColor: '#ffffff',
+  gaugeRadius: 0,
+  ticknessGaugeBasis: 200,
+  pivotRadius: 0.1,
+  valueYOffset: 0,
+  titleYOffset: 0,
+  padding: 0.05,
+  edgeWidth: 0.05,
+  tickEdgeGap: 0.05,
+  tickLengthMaj: 0.15,
+  tickWidthMajor: 5,
+  tickLengthMin: 0.05,
+  needleWidth: 5,
+  needleTickGap: 0.05,
+  needleLengthNeg: 0,
+  zeroTickAngle: 60,
+  maxTickAngle: 300,
+  zeroNeedleAngle: 40,
+  maxNeedleAngle: 320,
+  formatTickLabelsWithUnit: false,
+} as const;
 
 export enum FontFamilies {
   ARIAL = 'Arial',

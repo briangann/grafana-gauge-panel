@@ -201,7 +201,7 @@ Outputs an AMD module compatible with Grafana's plugin system.
 
 ### Stack
 
-- Language: TypeScript + React 18 (functional components only).
+- Language: TypeScript + React 19 (functional components only).
 - Visualization: D3.js v7 (+ `d3-scale`, `d3-ease`).
 - Styling: `@emotion/css` with Grafana's `useStyles2(getStyles)` pattern.
 - Package manager: `pnpm` v12 (pinned via `packageManager` in `package.json`). pnpm 11+
@@ -212,7 +212,7 @@ Outputs an AMD module compatible with Grafana's plugin system.
 - Build: Webpack (from `.config/webpack/`), SWC → ES2015, AMD output. Grafana runtime libs
   (`@grafana/data`, `@grafana/ui`, `@grafana/runtime`, `react`, `@emotion/css`, `d3`) are
   externals.
-- Deployment target: Grafana panel plugin (`grafanaDependency: ">=12.3.0"`).
+- Deployment target: Grafana panel plugin (`grafanaDependency: ">=12.4.0"`).
 
 ### Commands
 
@@ -317,7 +317,7 @@ be installed on this repository.
   session, chromium project reuses it. Base URL defaults to `http://localhost:3000`
   (override with `GRAFANA_URL`).
 - **Local e2e loop:** `docker compose up --build -d` (mounts `dist/`; Grafana version
-  defaults to 12.4.17, override with `GRAFANA_VERSION`), wait for `/api/health` to
+  defaults to 13.4.1, override with `GRAFANA_VERSION`), wait for `/api/health` to
   return 200, then `pnpm e2e`. Keep the container running between iterations —
   rebuilding `dist/` (e.g. `pnpm dev`) is enough; no container restart needed.
 
@@ -378,7 +378,7 @@ be installed on this repository.
 | Release                  | `release.yml`                | Push on `v*` tags                                |
 | Release Please           | `release-please.yml`         | workflow_dispatch (deliberate cut)               |
 | Compatibility Check      | `is-compatible.yml`          | `workflow_dispatch`                              |
-| Bundle Stats             | `bundle-stats.yml`           | PRs                                              |
+| Bundle Stats             | `bundle-stats.yml`           | PRs, pushes to `main`, `workflow_dispatch`       |
 | Coverage Report          | `coverage.yml`               | PRs                                              |
 | Create Plugin Update     | `cp-update.yml`              | `workflow_dispatch`, monthly cron                |
 
@@ -460,12 +460,12 @@ Check CI status with `gh pr checks <PR-number>`.
     we own: `page.locator('label').filter({ hasText: '<option name>' })`, and click the
     label — Grafana renders a label overlay that intercepts clicks on the input. Below
     Grafana 12 the pane has no stable id convention; gate such tests with
-    `gte(grafanaVersion, '12.3.0')`.
+    `gte(grafanaVersion, '12.4.0')`.
 - **Always gate edit-mode interaction tests on a Grafana version floor** via
   `test.skip(!gte(grafanaVersion, '<floor>'), '…')` in a describe-level `beforeEach`.
   Panel-editor chrome (Options group aria labels, option-id attributes, portal layout)
   diverges enough across majors that a locator that passes on one version will often
-  fail on an earlier one. For this repo today the floor is **Grafana 12.0.0**. Keep
+  fail on an earlier one. For this repo today the floor is **Grafana 12.4.0**. Keep
   render-level smoke coverage on older versions via tests that only assert on the
   rendered SVG, not on editor chrome.
 - **Verify on the matrix floor before declaring a locator stable.** Local verification
@@ -479,7 +479,7 @@ Pin every third-party action to a **full-length commit SHA** with a trailing ver
 comment:
 
 ```yaml
-- uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 ```
 
 Enforced by `zizmor` in `.github/workflows/lint-actions.yml`. Resolve a tag to a SHA with:
@@ -512,8 +512,8 @@ gh api repos/<owner>/<repo>/commits/<tag> -q .sha
 #### Dependency management
 
 - Renovate is the automated dep tool (`renovate.json`). Dependabot is disabled.
-- `@grafana/**@13.x` is blocked via Renovate until the `grafanaDependency` upper bound in
-  `src/plugin.json` is raised past `<13.0.0`.
+- `@grafana/**` updates are capped below `<14.0.0` (Grafana 13 generation) via Renovate;
+  the plugin builds against 13.4.1 headers and keeps the `>=12.4.0` runtime floor.
 - `@types/node` pinned below v25 to match `engines.node >= 24`.
 
 ### Forbidden

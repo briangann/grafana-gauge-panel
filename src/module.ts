@@ -19,6 +19,7 @@ import {
   NEEDLE_STYLE_DESCRIPTION,
   NEEDLE_STYLE_OPTIONS,
   OperatorOptions,
+  STATIC_DEFAULTS,
 } from 'components/types';
 import { PanelMigrationHandler } from './migrations';
 import { TickMapEditor } from 'components/TickMaps/TickMapEditor';
@@ -53,28 +54,29 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         path: 'preset',
         defaultValue: 'none',
         category: ['Presets'],
-        description: 'Apply a curated combination of face, glass, needle and rose settings',
+        description:
+          'Apply the preset full static look in one pick: face, glass, needle, rose, colors, fonts, geometry, angles, markers',
         editor: PresetEditor,
       })
       // General Settings
       .addBooleanSwitch({
         name: 'Show Display Name on Gauge',
         path: 'showTitle',
-        defaultValue: false,
+        defaultValue: STATIC_DEFAULTS.showTitle,
         category: ['Standard options'],
         description: 'Show the field or series name above the value on the gauge',
       })
       .addBooleanSwitch({
         name: 'Show Value on Gauge',
         path: 'showValue',
-        defaultValue: true,
+        defaultValue: STATIC_DEFAULTS.showValue,
         category: ['Standard options'],
         description: 'Show the numeric value on the gauge',
       })
       .addBooleanSwitch({
         name: 'Show Tick Labels',
         path: 'showTickLabels',
-        defaultValue: true,
+        defaultValue: STATIC_DEFAULTS.showTickLabels,
         category: ['Standard options'],
         description: 'Show numeric labels next to the major ticks',
       })
@@ -218,7 +220,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
       .addBooleanSwitch({
         name: 'Animate Needle Transition',
         path: 'animateNeedleValueTransition',
-        defaultValue: true,
+        defaultValue: STATIC_DEFAULTS.animateNeedleValueTransition,
         category: ['Needle Options'],
         description: 'Animate needle when value changes',
       })
@@ -227,7 +229,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Transition Speed (MS)',
         path: 'animateNeedleValueTransitionSpeed',
         description: 'How fast to move the needle when value changes in milliseconds, default is 500',
-        defaultValue: 100,
+        defaultValue: STATIC_DEFAULTS.animateNeedleValueTransitionSpeed,
         settings: {
           placeHolder: '100',
           min: 50,
@@ -240,7 +242,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
       .addBooleanSwitch({
         name: 'Allow Crossing Limits',
         path: 'allowNeedleCrossLimits',
-        defaultValue: true,
+        defaultValue: STATIC_DEFAULTS.allowNeedleCrossLimits,
         category: ['Needle Options'],
         description: 'Allow needle to render below and above limits',
       })
@@ -248,7 +250,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Needle Cross Limit Degrees',
         path: 'needleCrossLimitDegrees',
         description: 'How many degrees to cross below and above minimum and maximum limit, default is 5 degrees',
-        defaultValue: 5,
+        defaultValue: STATIC_DEFAULTS.needleCrossLimitDegrees,
         settings: {
           placeHolder: '5',
           min: 0,
@@ -262,7 +264,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Needle Width',
         path: 'needleWidth',
         description: 'Width of Needle, default is 5',
-        defaultValue: 5,
+        defaultValue: STATIC_DEFAULTS.needleWidth,
         settings: {
           placeHolder: '5',
           min: 1,
@@ -274,7 +276,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
       .addBooleanSwitch({
         name: 'Show End Marker',
         path: 'markerEndEnabled',
-        defaultValue: false,
+        defaultValue: STATIC_DEFAULTS.markerEndEnabled,
         category: ['Needle Options'],
         description: 'Display a marker at end of needle',
       })
@@ -294,7 +296,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
       .addBooleanSwitch({
         name: 'Show Start Marker',
         path: 'markerStartEnabled',
-        defaultValue: false,
+        defaultValue: STATIC_DEFAULTS.markerStartEnabled,
         category: ['Needle Options'],
         description: 'Display a marker at beginning of needle',
       })
@@ -342,14 +344,14 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Outer Edge',
         path: 'outerEdgeColor',
         category: ['Coloring'],
-        defaultValue: '#0099cc',
+        defaultValue: STATIC_DEFAULTS.outerEdgeColor,
         description: 'Color of the outer circle',
       })
       .addColorPicker({
         name: 'Inner (Face)',
         path: 'innerColor',
         category: ['Coloring'],
-        defaultValue: '#ffffff',
+        defaultValue: STATIC_DEFAULTS.innerColor,
         description: 'Color of the gauge face',
       })
       .addColorPicker({
@@ -408,7 +410,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Radius',
         path: 'gaugeRadius',
         description: 'The radius of the gauge in pixels (0 for autoscaling)',
-        defaultValue: 0,
+        defaultValue: STATIC_DEFAULTS.gaugeRadius,
         settings: {
           placeHolder: '0',
           min: 0,
@@ -420,7 +422,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Tickness Gauge Basis',
         path: 'ticknessGaugeBasis',
         description: 'Scaling factor for ticks',
-        defaultValue: 200,
+        defaultValue: STATIC_DEFAULTS.ticknessGaugeBasis,
         settings: {
           placeHolder: '200',
           min: 1,
@@ -433,7 +435,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         path: 'pivotRadius',
         description:
           "Size of the central 'pivot' circle, on which the needle sits, as a percentage of the gauge radius",
-        defaultValue: 0.1,
+        defaultValue: STATIC_DEFAULTS.pivotRadius,
         settings: {
           placeHolder: '0.1',
           min: 0,
@@ -447,7 +449,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         path: 'valueYOffset',
         description:
           'Adjust the displayed value up or down the Y-Axis, use negative value to move up, positive for down',
-        defaultValue: 0,
+        defaultValue: STATIC_DEFAULTS.valueYOffset,
         settings: {
           integer: true,
         },
@@ -458,7 +460,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Display Name Y-Offset (Vertical)',
         path: 'titleYOffset',
         description: 'Adjust the display name up or down the Y-Axis, use negative value to move up, positive for down',
-        defaultValue: 0,
+        defaultValue: STATIC_DEFAULTS.titleYOffset,
         settings: {
           integer: true,
         },
@@ -469,7 +471,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         path: 'padding',
         description:
           'Padding between gauge radius and the outer circle of the gauge, as a percentage of the gauge radius',
-        defaultValue: 0.05,
+        defaultValue: STATIC_DEFAULTS.padding,
         settings: {
           placeHolder: '0.05',
           min: 0,
@@ -481,7 +483,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Edge Width',
         path: 'edgeWidth',
         description: 'The thickness of the circle around the edge of the gauge, as a percentage of the gauge radius',
-        defaultValue: 0.05,
+        defaultValue: STATIC_DEFAULTS.edgeWidth,
         settings: {
           placeHolder: '0.05',
           min: 0,
@@ -494,7 +496,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Tick Edge Gap',
         path: 'tickEdgeGap',
         description: 'Spacing between ticks and the outer circle, as a percentage of the gauge radius',
-        defaultValue: 0.05,
+        defaultValue: STATIC_DEFAULTS.tickEdgeGap,
         settings: {
           placeHolder: '0.05',
           min: 0,
@@ -506,7 +508,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Tick Length Major',
         path: 'tickLengthMaj',
         description: 'Length of the major ticks, as a percentage of the gauge radius',
-        defaultValue: 0.15,
+        defaultValue: STATIC_DEFAULTS.tickLengthMaj,
         settings: {
           placeHolder: '0.15',
           min: 0,
@@ -518,7 +520,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Tick Width Major',
         path: 'tickWidthMajor',
         description: 'Width of the major ticks in pixels',
-        defaultValue: 5,
+        defaultValue: STATIC_DEFAULTS.tickWidthMajor,
         settings: {
           placeHolder: '5',
           min: 0,
@@ -530,7 +532,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Tick Length Minor',
         path: 'tickLengthMin',
         description: 'Length of the minor ticks, as a percentage of the gauge radius',
-        defaultValue: 0.05,
+        defaultValue: STATIC_DEFAULTS.tickLengthMin,
         settings: {
           placeHolder: '0.05',
           min: 0,
@@ -554,7 +556,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Needle Tick Gap',
         path: 'needleTickGap',
         description: 'Spacing between ticks the needle end, as a percentage of the gauge radius',
-        defaultValue: 0.05,
+        defaultValue: STATIC_DEFAULTS.needleTickGap,
         settings: {
           placeHolder: '0.05',
           min: 0,
@@ -567,7 +569,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         path: 'needleLengthNeg',
         description:
           'Length of the needle section extending beyond the centre of the gauge, as a percentage of the gauge radius',
-        defaultValue: 0,
+        defaultValue: STATIC_DEFAULTS.needleLengthNeg,
         settings: {
           placeHolder: '0',
           min: 0,
@@ -580,7 +582,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Zero Tick Angle',
         path: 'zeroTickAngle',
         description: 'Angle where the tick value (0) starts (default 60)',
-        defaultValue: 60,
+        defaultValue: STATIC_DEFAULTS.zeroTickAngle,
         settings: {
           placeHolder: '60',
           min: 0,
@@ -592,7 +594,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Max Tick Angle',
         path: 'maxTickAngle',
         description: 'Angle where the tick value ends (default 300)',
-        defaultValue: 300,
+        defaultValue: STATIC_DEFAULTS.maxTickAngle,
         settings: {
           placeHolder: '300',
           min: 0,
@@ -604,7 +606,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Zero Needle Angle',
         path: 'zeroNeedleAngle',
         description: 'Angle where needle is at minimum value (default 40)',
-        defaultValue: 40,
+        defaultValue: STATIC_DEFAULTS.zeroNeedleAngle,
         settings: {
           placeHolder: '40',
           min: 0,
@@ -616,7 +618,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
         name: 'Max Needle Angle',
         path: 'maxNeedleAngle',
         description: 'Angle where needle is at maximum value (default 320)',
-        defaultValue: 320,
+        defaultValue: STATIC_DEFAULTS.maxNeedleAngle,
         settings: {
           placeHolder: '320',
           min: 0,
@@ -652,7 +654,7 @@ export const plugin = new PanelPlugin<GaugeOptions>(GaugePanel)
       .addBooleanSwitch({
         name: 'Format Tick Labels with Unit',
         path: 'formatTickLabelsWithUnit',
-        defaultValue: false,
+        defaultValue: STATIC_DEFAULTS.formatTickLabelsWithUnit,
         category: ['Gauge Readings'],
         description: 'Format tick labels using the configured unit (e.g., 100000000 displays as 100 MB/s)',
       })
