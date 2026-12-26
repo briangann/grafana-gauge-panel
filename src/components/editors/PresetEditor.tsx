@@ -1,7 +1,7 @@
 import React from 'react';
 import { SelectableValue, StandardEditorProps } from '@grafana/data';
 import { Button, Select, Text, useTheme2 } from '@grafana/ui';
-import { bundleMatches, DEFAULT_BASE, PRESET_DEFINITIONS } from '../presets';
+import { bundleMatches, DEFAULT_BASE, findPreset, PRESET_DEFINITIONS } from '../presets';
 import { GaugeOptions, PresetId } from '../types';
 
 interface Props extends StandardEditorProps<PresetId, unknown, GaugeOptions> {}
@@ -10,8 +10,8 @@ export const PresetEditor: React.FC<Props> = ({ onChange, context }) => {
   const theme = useTheme2();
   const options: Partial<GaugeOptions> = context.options ?? {};
   const applied = options.presetApplied;
-  // An unknown or legacy marker falls back to the base preset; the chip carries any divergence from it.
-  const shipped = PRESET_DEFINITIONS.find((preset) => preset.id === applied);
+  // An unknown or absent marker falls back to the base preset; the chip carries any divergence from it.
+  const shipped = findPreset(applied);
   const base: PresetId = shipped ? shipped.id : DEFAULT_BASE;
   const pristine = bundleMatches(base, options, theme.isLight);
 

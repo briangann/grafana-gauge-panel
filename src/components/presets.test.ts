@@ -28,6 +28,10 @@ const IDENTITY_KEYS: Array<keyof PresetBundle> = [
   'compassStarFinish',
 ];
 
+const NON_IDENTITY_KEYS: Array<keyof PresetBundle> = (Object.keys(BASE_BUNDLE) as Array<keyof PresetBundle>).filter(
+  (key) => !IDENTITY_KEYS.includes(key)
+);
+
 const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
   [
     'flat',
@@ -162,9 +166,9 @@ describe('BASE_BUNDLE', () => {
       allowNeedleCrossLimits: true,
       needleCrossLimitDegrees: 5,
       markerEndEnabled: false,
-      markerEndShape: MarkerOptions[0].value,
+      markerEndShape: 'arrow',
       markerStartEnabled: false,
-      markerStartShape: MarkerOptions[1].value,
+      markerStartShape: 'circle',
       outerEdgeColor: '#0099cc',
       innerColor: '#ffffff',
       pivotColor: FACE_COLOR_DEFAULTS.pivotColor,
@@ -209,19 +213,21 @@ describe('PRESET_DEFINITIONS', () => {
       PRESET_DEFINITIONS.map((preset) => [
         preset.id,
         preset.label,
-        IDENTITY_KEYS.reduce((axes, key) => ({ ...axes, [key]: preset.bundle[key] }), {} as Partial<PresetBundle>),
+        Object.fromEntries(IDENTITY_KEYS.map((key) => [key, preset.bundle[key]] as const)),
       ])
     ).toEqual(SPEC_TABLE);
   });
 
   it('keeps non-identity keys at the base vector', () => {
     for (const preset of PRESET_DEFINITIONS) {
-      for (const key of Object.keys(BASE_BUNDLE) as Array<keyof PresetBundle>) {
-        if (!IDENTITY_KEYS.includes(key)) {
-          expect(preset.bundle[key]).toBe(BASE_BUNDLE[key]);
-        }
+      for (const key of NON_IDENTITY_KEYS) {
+        expect(preset.bundle[key]).toBe(BASE_BUNDLE[key]);
       }
     }
+  });
+
+  it('defaults the base preset to flat classic', () => {
+    expect(DEFAULT_BASE).toBe('flat');
   });
 });
 
@@ -271,7 +277,6 @@ describe('bundleMatches', () => {
     const applied = applyPreset({}, 'compass', false);
     expect(bundleMatches('compass', applied, false)).toBe(true);
     expect(bundleMatches('flat', {}, false)).toBe(true);
-    expect(DEFAULT_BASE).toBe('flat');
   });
 
   it('diverges on one bundled non-color field', () => {

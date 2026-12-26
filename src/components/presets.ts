@@ -1,97 +1,90 @@
 import {
   COMPASS_SOUTH_COLOR_DEFAULT,
-  CompassFinishId,
-  CompassRoseId,
   FACE_COLOR_DEFAULTS,
   FaceStyleId,
   FontFamilyOptions,
   FontSizes,
   GaugeOptions,
-  GlassVariant,
   MarkerOptions,
   NEEDLE_STYLE_DEFAULT,
-  NeedleStyleId,
+  PresetChoiceId,
   PresetId,
+  STATIC_DEFAULTS,
   TICK_WIDTH_MINOR_DEFAULT,
 } from './types';
 
-export interface PresetBundle {
-  showTitle: boolean;
-  showValue: boolean;
-  showTickLabels: boolean;
-  valueFont: string;
-  valueFontSize: number;
-  titleFont: string;
-  titleFontSize: number;
-  tickLabelFontSize: number;
-  tickFont: string;
-  animateNeedleValueTransition: boolean;
-  animateNeedleValueTransitionSpeed: number;
-  allowNeedleCrossLimits: boolean;
-  needleCrossLimitDegrees: number;
-  markerEndEnabled: boolean;
-  markerEndShape: string;
-  markerStartEnabled: boolean;
-  markerStartShape: string;
-  outerEdgeColor: string;
-  innerColor: string;
-  pivotColor: string;
-  needleColor: string;
-  unitsLabelColor: string;
-  tickLabelColor: string;
-  tickMajorColor: string;
-  tickMinorColor: string;
-  compassSouthColor: string;
-  faceStyle: FaceStyleId;
-  glassVariant: GlassVariant;
-  needleStyle: NeedleStyleId;
-  compassRose: CompassRoseId;
-  compassStarFinish: CompassFinishId;
-  gaugeRadius: number;
-  pivotRadius: number;
-  padding: number;
-  edgeWidth: number;
-  tickEdgeGap: number;
-  tickLengthMaj: number;
-  tickWidthMajor: number;
-  tickLengthMin: number;
-  ticknessGaugeBasis: number;
-  tickWidthMinor: number;
-  needleWidth: number;
-  needleTickGap: number;
-  needleLengthNeg: number;
-  zeroTickAngle: number;
-  maxTickAngle: number;
-  zeroNeedleAngle: number;
-  maxNeedleAngle: number;
-  valueYOffset: number;
-  titleYOffset: number;
-  formatTickLabelsWithUnit: boolean;
-}
+// The static visualization vector every preset carries: every key applyPreset rewrites in one pick.
+// Derived from GaugeOptions so a rename, removal or type change on a bundled key fails here.
+export interface PresetBundle extends Required<
+  Pick<
+    GaugeOptions,
+    | 'showTitle'
+    | 'showValue'
+    | 'showTickLabels'
+    | 'valueFont'
+    | 'valueFontSize'
+    | 'titleFont'
+    | 'titleFontSize'
+    | 'tickLabelFontSize'
+    | 'tickFont'
+    | 'animateNeedleValueTransition'
+    | 'animateNeedleValueTransitionSpeed'
+    | 'allowNeedleCrossLimits'
+    | 'needleCrossLimitDegrees'
+    | 'markerEndEnabled'
+    | 'markerEndShape'
+    | 'markerStartEnabled'
+    | 'markerStartShape'
+    | 'outerEdgeColor'
+    | 'innerColor'
+    | 'pivotColor'
+    | 'needleColor'
+    | 'unitsLabelColor'
+    | 'tickLabelColor'
+    | 'tickMajorColor'
+    | 'tickMinorColor'
+    | 'compassSouthColor'
+    | 'faceStyle'
+    | 'glassVariant'
+    | 'needleStyle'
+    | 'compassRose'
+    | 'compassStarFinish'
+    | 'gaugeRadius'
+    | 'pivotRadius'
+    | 'padding'
+    | 'edgeWidth'
+    | 'tickEdgeGap'
+    | 'tickLengthMaj'
+    | 'tickWidthMajor'
+    | 'tickLengthMin'
+    | 'ticknessGaugeBasis'
+    | 'tickWidthMinor'
+    | 'needleWidth'
+    | 'needleTickGap'
+    | 'needleLengthNeg'
+    | 'zeroTickAngle'
+    | 'maxTickAngle'
+    | 'zeroNeedleAngle'
+    | 'maxNeedleAngle'
+    | 'valueYOffset'
+    | 'titleYOffset'
+    | 'formatTickLabelsWithUnit'
+  >
+> {}
 
 // The static visualization vector every preset carries: the module default look.
 // A panel that has never picked a preset (or predates presets) renders this vector,
 // so flat classic must stay equal to it or the base chip stops being truthful.
-export const BASE_BUNDLE: PresetBundle = {
-  showTitle: false,
-  showValue: true,
-  showTickLabels: true,
+export const BASE_BUNDLE: Readonly<PresetBundle> = {
+  ...STATIC_DEFAULTS,
   valueFont: FontFamilyOptions[3].value,
   valueFontSize: FontSizes[17].value,
   titleFont: FontFamilyOptions[3].value,
   titleFontSize: FontSizes[17].value,
   tickLabelFontSize: FontSizes[14].value,
   tickFont: FontFamilyOptions[3].value,
-  animateNeedleValueTransition: true,
-  animateNeedleValueTransitionSpeed: 100,
-  allowNeedleCrossLimits: true,
-  needleCrossLimitDegrees: 5,
-  markerEndEnabled: false,
   markerEndShape: MarkerOptions[0].value,
-  markerStartEnabled: false,
   markerStartShape: MarkerOptions[1].value,
-  outerEdgeColor: '#0099cc',
-  innerColor: '#ffffff',
   pivotColor: FACE_COLOR_DEFAULTS.pivotColor,
   needleColor: FACE_COLOR_DEFAULTS.needleColor,
   unitsLabelColor: FACE_COLOR_DEFAULTS.unitsLabelColor,
@@ -104,37 +97,18 @@ export const BASE_BUNDLE: PresetBundle = {
   needleStyle: NEEDLE_STYLE_DEFAULT,
   compassRose: 'off',
   compassStarFinish: 'solid',
-  gaugeRadius: 0,
-  pivotRadius: 0.1,
-  padding: 0.05,
-  edgeWidth: 0.05,
-  tickEdgeGap: 0.05,
-  tickLengthMaj: 0.15,
-  tickWidthMajor: 5,
-  tickLengthMin: 0.05,
-  ticknessGaugeBasis: 200,
   tickWidthMinor: TICK_WIDTH_MINOR_DEFAULT,
-  needleWidth: 5,
-  needleTickGap: 0.05,
-  needleLengthNeg: 0,
-  zeroTickAngle: 60,
-  maxTickAngle: 300,
-  zeroNeedleAngle: 40,
-  maxNeedleAngle: 320,
-  valueYOffset: 0,
-  titleYOffset: 0,
-  formatTickLabelsWithUnit: false,
 };
 
-export const DEFAULT_BASE: PresetId = 'flat';
+export const DEFAULT_BASE: PresetChoiceId = 'flat';
 
 export interface PresetDefinition {
-  id: PresetId;
+  id: PresetChoiceId;
   label: string;
-  bundle: PresetBundle;
+  bundle: Readonly<PresetBundle>;
 }
 
-export const PRESET_DEFINITIONS: PresetDefinition[] = [
+export const PRESET_DEFINITIONS: readonly PresetDefinition[] = [
   {
     id: 'flat',
     label: 'Flat classic',
@@ -199,8 +173,22 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
 
 export type DialFamily = 'dark' | 'cream';
 
+// Exhaustive over FaceStyleId: a new face style breaks the build until classified.
+const DIAL_FAMILY: Record<FaceStyleId, DialFamily> = {
+  none: 'dark',
+  depth: 'dark',
+  vintage: 'cream',
+  chrome: 'dark',
+  vu: 'cream',
+  'vu-dark': 'dark',
+};
+
 export function dialFamilyOf(faceStyle: FaceStyleId): DialFamily {
-  return faceStyle === 'vintage' || faceStyle === 'vu' ? 'cream' : 'dark';
+  return DIAL_FAMILY[faceStyle];
+}
+
+export function findPreset(id: PresetId | undefined): PresetDefinition | undefined {
+  return PRESET_DEFINITIONS.find((preset) => preset.id === id);
 }
 
 // A preset with a chosen glass keeps that choice everywhere. Off-glass bundles follow the theme:
@@ -215,9 +203,9 @@ export function themeDelta(preset: PresetDefinition, isLight: boolean): Partial<
   return isLight ? {} : { glassVariant: 'rim' };
 }
 
-// The Grafana color picker emits lowercase hex while some schema defaults carry
-// legacy uppercase, so color comparison is case-insensitive or a re-picked default
-// swatch would read as diverged.
+// The Grafana color picker emits lowercase hex while one schema default
+// (tickMajorColor) carries legacy uppercase, so color comparison is
+// case-insensitive or a re-picked default swatch would read as diverged.
 const COLOR_KEYS: Array<keyof PresetBundle> = [
   'outerEdgeColor',
   'innerColor',
@@ -230,15 +218,15 @@ const COLOR_KEYS: Array<keyof PresetBundle> = [
   'compassSouthColor',
 ];
 
-function valueEquals(key: keyof PresetBundle, a: unknown, b: unknown): boolean {
-  if (COLOR_KEYS.includes(key) && typeof a === 'string' && typeof b === 'string') {
-    return a.toLowerCase() === b.toLowerCase();
+function valueEquals(key: keyof PresetBundle, actual: unknown, expected: unknown): boolean {
+  if (COLOR_KEYS.includes(key) && typeof actual === 'string' && typeof expected === 'string') {
+    return actual.toLowerCase() === expected.toLowerCase();
   }
-  return a === b;
+  return actual === expected;
 }
 
 export function applyPreset<T extends Partial<GaugeOptions>>(options: T, id: PresetId, isLight: boolean): T {
-  const preset = PRESET_DEFINITIONS.find((candidate) => candidate.id === id);
+  const preset = findPreset(id);
   if (!preset) {
     // Clear the dead trigger so a stale id in hand-edited JSON converges instead of re-firing forever.
     return { ...options, preset: 'none' };
@@ -251,7 +239,7 @@ export function applyPreset<T extends Partial<GaugeOptions>>(options: T, id: Pre
 }
 
 export function bundleMatches(id: PresetId, options: Partial<GaugeOptions>, isLight: boolean): boolean {
-  const preset = PRESET_DEFINITIONS.find((candidate) => candidate.id === id);
+  const preset = findPreset(id);
   if (!preset) {
     return false;
   }

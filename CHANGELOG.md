@@ -5,6 +5,7 @@ All changes noted here.
 ## v2.4.0 (unreleased)
 
 - Presets apply the full static look vector and track the applied preset
+- Derive the preset bundle from GaugeOptions and share static defaults between module.ts and presets
 - Clarify the preset option description, converge unknown triggers and make chip matching null-safe
 - Comment the load-bearing preset spread, theme and match logic
 - Lint cleanup: array type annotation in preset bundle matching
