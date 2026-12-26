@@ -30,21 +30,34 @@ describe('PresetEditor', () => {
 
   it('reads a legacy panel without marker as the base preset default', () => {
     renderEditor({});
-    expect(screen.getByText('Flat classic')).toBeTruthy();
-    expect(screen.getByText('Preset default')).toBeTruthy();
+    screen.getByText('Flat classic');
+    screen.getByText('Preset default');
   });
 
   it('reads customized options as Modified with a Reset control', () => {
     renderEditor({ needleWidth: 9 });
-    expect(screen.getByText('Flat classic')).toBeTruthy();
-    expect(screen.getByText('Modified')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /reset/i })).toBeTruthy();
+    screen.getByText('Flat classic');
+    screen.getByText('Modified');
+    screen.getByRole('button', { name: /reset/i });
   });
 
   it('reads a legacy panel with pre-feature persisted face style as Modified', () => {
     renderEditor({ faceStyle: 'vintage', glassVariant: 'smoked' });
-    expect(screen.getByText('Flat classic')).toBeTruthy();
-    expect(screen.getByText('Modified')).toBeTruthy();
+    screen.getByText('Flat classic');
+    screen.getByText('Modified');
+  });
+
+  it('resets a legacy panel to the base preset', () => {
+    const onChange = jest.fn();
+    renderEditor({ needleWidth: 9 }, onChange);
+    fireEvent.click(screen.getByRole('button', { name: /reset/i }));
+    expect(onChange).toHaveBeenCalledWith('flat');
+  });
+
+  it('falls back to the base preset for an unknown marker', () => {
+    renderEditor({ presetApplied: 'removed-in-future' as PresetId, needleWidth: 9 });
+    screen.getByText('Flat classic');
+    screen.getByText('Modified');
   });
 
   it('resets to the applied preset', () => {
@@ -58,7 +71,7 @@ describe('PresetEditor', () => {
     const { container } = renderEditor({});
     fireEvent.mouseDown(container.querySelector('input')!);
     expect(screen.queryByText('Custom')).toBeNull();
-    expect(screen.getByText('Compass')).toBeTruthy();
+    screen.getByText('Compass');
   });
 
   it('writes the picked preset through onChange', () => {
@@ -77,13 +90,13 @@ describe('PresetEditor', () => {
     };
     mockTheme.isLight = true;
     const lightRender = renderEditor(lightVintage);
-    expect(screen.getByText('Vintage panel')).toBeTruthy();
-    expect(screen.getByText('Preset default')).toBeTruthy();
+    screen.getByText('Vintage panel');
+    screen.getByText('Preset default');
     lightRender.unmount();
 
     mockTheme.isLight = false;
     renderEditor(lightVintage);
-    expect(screen.getByText('Vintage panel')).toBeTruthy();
-    expect(screen.getByText('Modified')).toBeTruthy();
+    screen.getByText('Vintage panel');
+    screen.getByText('Modified');
   });
 });
