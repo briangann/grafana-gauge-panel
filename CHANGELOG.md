@@ -4,7 +4,7 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
-- Presets apply the full static look vector and track the applied preset
+- Address PR review nits: changelog order, unused import, null chip pin, test name
 - Cover the post-apply resting state, re-pick cycle, legacy Reset and unknown-marker fallback
 - Revert drive-by test reformatting so the feature diff stays focused
 - Derive the preset bundle from GaugeOptions and share static defaults between module.ts and presets
@@ -14,6 +14,7 @@ All changes noted here.
 - Characterize pre-feature panel loading under the preset base fallback
 - Include ticknessGaugeBasis in the preset bundle
 - Preset select always shows the base preset with a modified/reset chip
+- Presets apply the full static look vector and track the applied preset
 - Address presets review: typed select options, full bundle table pin, README star-finish note
 - Document panel presets, the Custom label and theme delta in the README
 - Register the Preset editor with derived label and Custom divergence state

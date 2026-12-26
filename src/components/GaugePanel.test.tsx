@@ -217,7 +217,7 @@ describe('GaugePanel', () => {
       expect(onOptionsChange).not.toHaveBeenCalled();
     });
 
-    it('re-applies the bundle when the same preset is picked again', () => {
+    it('clobbers diverged keys when the same preset is picked again', () => {
       const onOptionsChange = jest.fn();
       const { rerender } = render(
         <GaugePanel {...makeProps({ preset: 'compass', needleWidth: 9 }, { onOptionsChange })} />

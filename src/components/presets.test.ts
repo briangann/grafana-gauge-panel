@@ -14,7 +14,6 @@ import {
   FontFamilyOptions,
   FontSizes,
   GaugeOptions,
-  MarkerOptions,
   NEEDLE_STYLE_DEFAULT,
   PresetId,
   TICK_WIDTH_MINOR_DEFAULT,
@@ -296,6 +295,11 @@ describe('bundleMatches', () => {
     const lightVintage = applyPreset({}, 'vintage', true);
     expect(bundleMatches('vintage', lightVintage, true)).toBe(true);
     expect(bundleMatches('vintage', lightVintage, false)).toBe(false);
+  });
+
+  it('treats a stored null as divergence, not absence', () => {
+    const corrupt = { ...BASE_BUNDLE, needleWidth: null } as unknown as Partial<GaugeOptions>;
+    expect(bundleMatches('flat', corrupt, false)).toBe(false);
   });
 
   it('returns false for an unknown id', () => {

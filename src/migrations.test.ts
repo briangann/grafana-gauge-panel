@@ -1,8 +1,8 @@
 import { PanelModel, ThresholdsMode } from '@grafana/data';
 import { config } from '@grafana/runtime';
 
-import { FontFamilies, GaugeOptions } from './components/types';
 import { bundleMatches } from './components/presets';
+import { FontFamilies, GaugeOptions } from './components/types';
 import {
   PanelMigrationHandler,
   convertOperators,
@@ -31,7 +31,7 @@ describe('pre-feature panels under the preset base fallback', () => {
     };
     const migrated = PanelMigrationHandler(panel);
     expect(migrated).toEqual(options);
-    expect(bundleMatches('flat', migrated as Partial<GaugeOptions>, false)).toBe(false);
+    expect(bundleMatches('flat', migrated, false)).toBe(false);
   });
 });
 
