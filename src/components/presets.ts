@@ -248,7 +248,7 @@ export function bundleMatches(id: PresetId, options: Partial<GaugeOptions>, isLi
   if (!preset) {
     return false;
   }
-  const targets: Array<PresetBundle> = [preset.bundle, { ...preset.bundle, ...themeDelta(preset, isLight) }];
+  const targets: PresetBundle[] = [preset.bundle, { ...preset.bundle, ...themeDelta(preset, isLight) }];
   return targets.some((bundle) =>
     (Object.keys(bundle) as Array<keyof PresetBundle>).every((key) =>
       valueEquals(key, options[key] ?? BASE_BUNDLE[key], bundle[key])

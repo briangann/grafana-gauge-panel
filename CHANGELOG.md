@@ -5,6 +5,7 @@ All changes noted here.
 ## v2.4.0 (unreleased)
 
 - Presets apply the full static look vector and track the applied preset
+- Lint cleanup: array type annotation in preset bundle matching
 - Characterize pre-feature panel loading under the preset base fallback
 - Include ticknessGaugeBasis in the preset bundle
 - Preset select always shows the base preset with a modified/reset chip
