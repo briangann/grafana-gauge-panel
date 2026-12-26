@@ -4,6 +4,10 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Bump @grafana/plugin-e2e from 3.8.0 to 4.2.0; its engines (>=22) drop the <=24 Node cap so Node 26 installs cleanly
+- Add @axe-core/playwright devDependency; required peer of @grafana/plugin-e2e 4.x
+- Upgrade @grafana/sign-plugin from 3.3.3 to 4.0.0; drops proxy-agent for Node-native proxyEnv (needs Node >=24.5)
+- Bump @grafana/tsconfig from 2.1.0 to 2.2.0; config contents unchanged
 - Address PR review nits: changelog order, unused import, null chip pin, test name
 - Cover the post-apply resting state, re-pick cycle, legacy Reset and unknown-marker fallback
 - Revert drive-by test reformatting so the feature diff stays focused
