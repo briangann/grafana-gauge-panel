@@ -109,6 +109,28 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
     },
   ],
   [
+    'vu-dark-industrial',
+    'VU dark + industrial',
+    {
+      faceStyle: 'vu-dark',
+      glassVariant: 'off',
+      needleStyle: 'industrial',
+      compassRose: 'off',
+      compassStarFinish: 'solid',
+    },
+  ],
+  [
+    'vu-dark-compass',
+    'VU dark + compass',
+    {
+      faceStyle: 'vu-dark',
+      glassVariant: 'off',
+      needleStyle: 'compass',
+      compassRose: 'cardinal',
+      compassStarFinish: 'solid',
+    },
+  ],
+  [
     'vintage',
     'Vintage panel',
     {
@@ -207,7 +229,7 @@ describe('BASE_BUNDLE', () => {
 });
 
 describe('PRESET_DEFINITIONS', () => {
-  it('pins the twelve showcase combos', () => {
+  it('pins the fourteen showcase combos', () => {
     expect(
       PRESET_DEFINITIONS.map((preset) => [
         preset.id,
@@ -248,6 +270,9 @@ describe('themeDelta', () => {
     const rimmed = PRESET_DEFINITIONS.find((p) => p.id === 'vu-dark-rim')!;
     expect(themeDelta(rimmed, true)).toEqual({});
     expect(themeDelta(rimmed, false)).toEqual({});
+    const darkIndustrial = PRESET_DEFINITIONS.find((p) => p.id === 'vu-dark-industrial')!;
+    expect(themeDelta(darkIndustrial, true)).toEqual({});
+    expect(themeDelta(darkIndustrial, false)).toEqual({ glassVariant: 'rim' });
   });
 });
 

@@ -23,20 +23,22 @@ variant keeps it in every theme.
 
 ## The presets
 
-| Preset             | Look                                                             |
-| ------------------ | ---------------------------------------------------------------- |
-| Flat classic       | The default look: no face treatment, no glass, classic needle    |
-| Depth polished     | Depth face style                                                 |
-| Chrome automotive  | Chrome face style                                                |
-| Vintage panel      | Vintage face style                                               |
-| Vintage smoked     | Vintage face style with smoked glass                             |
-| VU backlit         | VU face style                                                    |
-| VU dark dial       | VU dark face style                                               |
-| VU dark + rim      | VU dark face style with rim glass                                |
-| VU dark + smoked   | VU dark face style with smoked glass                             |
-| Industrial         | Industrial needle with metal hub cap                             |
-| Compass            | Compass needle with a cardinal dial rose                         |
-| VU compass         | VU face style with the compass needle and cardinal rose          |
+| Preset               | Look                                                          |
+| -------------------- | ------------------------------------------------------------- |
+| Flat classic         | The default look: no face treatment, no glass, classic needle |
+| Depth polished       | Depth face style                                              |
+| Chrome automotive    | Chrome face style                                             |
+| Vintage panel        | Vintage face style                                            |
+| Vintage smoked       | Vintage face style with smoked glass                          |
+| VU backlit           | VU face style                                                 |
+| VU dark dial         | VU dark face style                                            |
+| VU dark + rim        | VU dark face style with rim glass                             |
+| VU dark + smoked     | VU dark face style with smoked glass                          |
+| Industrial           | Industrial needle with metal hub cap                          |
+| Compass              | Compass needle with a cardinal dial rose                      |
+| VU dark + industrial | Industrial needle on the VU dark dial                         |
+| VU dark + compass    | VU dark dial with the compass needle and cardinal rose        |
+| VU compass           | VU face style with the compass needle and cardinal rose       |
 
 ## Gallery
 
@@ -59,5 +61,9 @@ variant keeps it in every theme.
 ![Industrial needle](img/react-needle-industrial.png)
 
 ![Compass needle with rose](img/react-needle-compass.png)
+
+![Industrial needle on VU dark](img/react-needle-industrial-vu-dark.png)
+
+![Compass needle with rose on VU dark](img/react-needle-compass-vu-dark.png)
 
 ![VU compass preset](img/presets-vu-compass.png)

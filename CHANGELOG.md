@@ -5,6 +5,7 @@ All changes noted here.
 ## v2.4.0 (unreleased)
 
 - Retake gallery screenshots without Grafana chrome; align band wording in examples with the 0-100 dial
+- Add VU dark + industrial and VU dark + compass presets; gallery needle images show each on its shipped face
 - Add a catalog Documentation tab: catalog-docs/ pages ship with each release; README slims to overview
 - Move option tables, presets gallery and worked examples out of the README into catalog-docs/
 - Add validate-docs.yml workflow (SHA-pinned, Node 26) running docs:validate on docs changes

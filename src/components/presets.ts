@@ -150,6 +150,16 @@ export const PRESET_DEFINITIONS: readonly PresetDefinition[] = [
     bundle: { ...BASE_BUNDLE, needleStyle: 'compass', compassRose: 'cardinal' },
   },
   {
+    id: 'vu-dark-industrial',
+    label: 'VU dark + industrial',
+    bundle: { ...BASE_BUNDLE, faceStyle: 'vu-dark', needleStyle: 'industrial' },
+  },
+  {
+    id: 'vu-dark-compass',
+    label: 'VU dark + compass',
+    bundle: { ...BASE_BUNDLE, faceStyle: 'vu-dark', needleStyle: 'compass', compassRose: 'cardinal' },
+  },
+  {
     id: 'vintage',
     label: 'Vintage panel',
     bundle: { ...BASE_BUNDLE, faceStyle: 'vintage' },
