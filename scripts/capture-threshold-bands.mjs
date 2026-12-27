@@ -15,7 +15,9 @@ const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } })
 const page = await ctx.newPage();
 await page.goto(BASE + '/login');
 const login = await ctx.request.post(BASE + '/login', { data: { user: 'admin', password: 'admin' } });
-if (login.status() !== 200) throw new Error('login failed: ' + login.status());
+if (login.status() !== 200) {
+  throw new Error('login failed: ' + login.status());
+}
 await ctx.request.put(BASE + '/api/user/preferences', { data: { theme: 'dark' } });
 await page.goto(BASE + '/d/d3gauge-threshold-bands/d3-gauge-threshold-bands');
 await page.waitForLoadState('networkidle');

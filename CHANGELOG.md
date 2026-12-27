@@ -7,7 +7,7 @@ All changes noted here.
 - Fix grammar and coherence issues in catalog-docs (option tables, page openings, duplicated steps, trailing newlines)
 - Retake every preset screenshot at 432×448 with preset-id filenames; the gallery is captioned and linked from the table
 - Give each gallery panel a distinct two-decimal test value so the needles vary across the preset set
-- Commit the preset-gallery dashboard JSON and capture script so the gallery screenshots are reproducible
+- Commit the eslint-clean preset-gallery dashboard JSON and capture script so the gallery screenshots are reproducible
 - Add a five-panel threshold-band showcase to examples with its own reproducible dashboard and capture script
 - Give the compass preset a contrasting rose/tick color so the rose reads against the blue needle
 - Retake gallery screenshots without Grafana chrome; align band wording in examples with the 0-100 dial
