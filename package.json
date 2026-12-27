@@ -13,6 +13,8 @@
     "lint": "eslint --cache .",
     "lint:fix": "pnpm run lint --fix && prettier --write --list-different .",
     "e2e": "playwright test",
+    "capture:gallery": "node scripts/capture-preset-gallery.mjs",
+    "capture:bands": "node scripts/capture-threshold-bands.mjs",
     "server": "docker compose up --build",
     "sign": "sign-plugin",
     "spellcheck": "cspell -c cspell.config.json \"**/*.{ts,tsx,js,go,md,mdx,yml,yaml,json,scss,css}\"",

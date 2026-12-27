@@ -1,0 +1,325 @@
+{
+  "editable": true,
+  "id": null,
+  "panels": [
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 30
+              },
+              {
+                "color": "red",
+                "value": 65
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10,
+        "showThresholdBandOnGauge": true,
+        "showThresholdBandLowerRange": true,
+        "showThresholdBandMiddleRange": true,
+        "showThresholdBandUpperRange": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "42.35"
+        }
+      ],
+      "title": "Bands on the dial",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10,
+        "showThresholdBandOnGauge": true,
+        "showThresholdBandLowerRange": false,
+        "showThresholdBandMiddleRange": false,
+        "showThresholdBandUpperRange": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "84.60"
+        }
+      ],
+      "title": "Upper ranges only",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 50
+              },
+              {
+                "color": "red",
+                "value": 75
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "id": 3,
+      "options": {
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10,
+        "showThresholdBandOnGauge": true,
+        "showThresholdBandLowerRange": true,
+        "showThresholdBandMiddleRange": true,
+        "showThresholdBandUpperRange": true,
+        "showThresholdStateOnValue": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "76.15"
+        }
+      ],
+      "title": "Value takes the threshold color",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "#f1c40f",
+                "value": 25
+              },
+              {
+                "color": "#e67e22",
+                "value": 50
+              },
+              {
+                "color": "#e74c3c",
+                "value": 70
+              },
+              {
+                "color": "#8e44ad",
+                "value": 90
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      },
+      "id": 4,
+      "options": {
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10,
+        "showThresholdBandOnGauge": true,
+        "showThresholdBandLowerRange": true,
+        "showThresholdBandMiddleRange": true,
+        "showThresholdBandUpperRange": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "55.90"
+        }
+      ],
+      "title": "Five-step fine bands",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 40
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "id": 5,
+      "options": {
+        "faceStyle": "vu-dark",
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10,
+        "showThresholdBandOnGauge": true,
+        "showThresholdBandLowerRange": true,
+        "showThresholdBandMiddleRange": true,
+        "showThresholdBandUpperRange": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "63.45"
+        }
+      ],
+      "title": "Bands on the VU dark face",
+      "type": "briangann-gauge-panel"
+    }
+  ],
+  "schemaVersion": 39,
+  "title": "D3 Gauge Threshold Bands",
+  "uid": "d3gauge-threshold-bands",
+  "version": 6
+}
