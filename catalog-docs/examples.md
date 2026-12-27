@@ -38,8 +38,8 @@ defaults render a 0-100 gauge with tick labels and the value on the face.
 
 ### Compass for wind direction
 
-Wraps degrees modulo the 0-360 range, sweeps the full circle and labels the cardinal and
-intercardinal points through tick maps.
+This example wraps degrees modulo the 0-360 range, sweeps the full circle and labels the
+cardinal and intercardinal points through tick maps.
 
 ```json
 {
@@ -89,7 +89,7 @@ intercardinal points through tick maps.
 
 ### Throughput with unit-formatted ticks
 
-Ticks carry the `Bps` unit suffix at the range ends and where the unit prefix changes, the
+Ticks carry the `Bps` unit suffix at the range ends and where the unit prefix changes. The
 threshold band shows on the face, and the value takes the threshold color.
 
 ```json
@@ -165,6 +165,57 @@ bands at the high end of the scale.
 ```
 
 ![Threshold bands on the upper ranges](img/react-gauge-threshold-middle-upper.png)
+
+### Threshold bands in action
+
+Threshold bands follow the field's threshold steps, not the preset, so they are shown here
+separately from the preset gallery. The band options work on any face:
+
+```json
+{
+  "type": "briangann-gauge-panel",
+  "options": {
+    "showThresholdBandOnGauge": true,
+    "showThresholdBandLowerRange": true,
+    "showThresholdBandMiddleRange": true,
+    "showThresholdBandUpperRange": true,
+    "showThresholdStateOnValue": true
+  },
+  "fieldConfig": {
+    "defaults": {
+      "unit": "percent",
+      "thresholds": {
+        "mode": "absolute",
+        "steps": [
+          { "color": "green", "value": null },
+          { "color": "orange", "value": 50 },
+          { "color": "red", "value": 75 }
+        ]
+      }
+    }
+  }
+}
+```
+
+Bands across the full dial, one segment per step:
+
+![Bands across the full dial](img/band-dial.png)
+
+Turn the lower and middle range segments off to keep bands only where thresholds change:
+
+![Threshold bands on the upper ranges only](img/band-upper.png)
+
+`showThresholdStateOnValue` tints the value text with the active step color:
+
+![Value takes the threshold color](img/band-on-value.png)
+
+More steps give a finer band ring:
+
+![Five-step fine bands](img/band-fine.png)
+
+Bands read well on styled faces too; here on the VU dark dial:
+
+![Bands on the VU dark face](img/band-vu-dark.png)
 
 The repository also ships complete example dashboards under
 [provisioning/dashboards](https://github.com/briangann/grafana-gauge-panel/tree/main/provisioning/dashboards/dashboards)

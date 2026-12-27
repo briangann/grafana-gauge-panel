@@ -12,58 +12,92 @@ unit, decimals and value mappings keep whatever values you have set.
 ## Choosing a preset
 
 The Preset selector always shows a base preset: the last one you applied, or **Flat classic**
-for a panel that has never picked one. Picking a preset rewrites the bundled options and
+for a panel that has never applied one. Picking a preset rewrites the bundled options and
 returns the selector to that base. The chip beside the selector reports divergence:
 **Preset default** while the panel still matches the base look, **Modified** once any bundled
 option differs, with a **Reset** button that re-applies the base preset.
 
-Bundles that do not name a glass variant follow your Grafana theme: cream dials get smoked
-glass on a light UI, dark dials get rim glass on a dark UI. A bundle that names a glass
-variant keeps it in every theme.
+Presets that do not set the **Glass** option follow your Grafana theme: cream dials get
+smoked glass on a light UI, dark dials get rim glass on a dark UI. A preset that sets
+**Glass** keeps that value in every theme.
 
 ## The presets
 
-| Preset               | Look                                                          |
-| -------------------- | ------------------------------------------------------------- |
-| Flat classic         | The default look: no face treatment, no glass, classic needle |
-| Depth polished       | Depth face style                                              |
-| Chrome automotive    | Chrome face style                                             |
-| Vintage panel        | Vintage face style                                            |
-| Vintage smoked       | Vintage face style with smoked glass                          |
-| VU backlit           | VU face style                                                 |
-| VU dark dial         | VU dark face style                                            |
-| VU dark + rim        | VU dark face style with rim glass                             |
-| VU dark + smoked     | VU dark face style with smoked glass                          |
-| Industrial           | Industrial needle with metal hub cap                          |
-| Compass              | Compass needle with a cardinal dial rose                      |
-| VU dark + industrial | Industrial needle on the VU dark dial                         |
-| VU dark + compass    | VU dark dial with the compass needle and cardinal rose        |
-| VU compass           | VU face style with the compass needle and cardinal rose       |
+| Preset                                    | Look                                                          |
+| ----------------------------------------- | ------------------------------------------------------------- |
+| [Flat classic](#flat-classic)             | The default look: no face treatment, no glass, classic needle |
+| [Depth polished](#depth-polished)         | Depth face style                                              |
+| [Chrome automotive](#chrome-automotive)   | Chrome face style                                             |
+| [Vintage panel](#vintage-panel)           | Vintage face style                                            |
+| [Vintage smoked](#vintage-smoked)         | Vintage face style with smoked glass                          |
+| [VU backlit](#vu-backlit)                 | VU face style                                                 |
+| [VU dark dial](#vu-dark-dial)             | VU dark face style                                            |
+| [VU dark rim](#vu-dark-rim)               | VU dark face style with rim glass                             |
+| [VU dark smoked](#vu-dark-smoked)         | VU dark face style with smoked glass                          |
+| [Industrial](#industrial)                 | Industrial needle with metal hub cap                          |
+| [Compass](#compass)                       | Compass needle with a cardinal dial rose                      |
+| [VU dark industrial](#vu-dark-industrial) | Industrial needle on the VU dark dial                         |
+| [VU dark compass](#vu-dark-compass)       | Compass needle on the VU dark dial with cardinal rose         |
+| [VU compass](#vu-compass)                 | VU face style with the compass needle and cardinal rose       |
 
 ## Gallery
 
-![Flat classic face](img/face-flat.png)
+Each preset as shipped, captured at the standard panel crop. The table above links to each
+entry; the compass entries use a contrasting rose and tick color so the rose reads against the
+blue compass needle.
 
-![Depth polished face](img/face-depth.png)
+### Flat classic
 
-![Chrome automotive face](img/face-chrome.png)
+![Flat classic](img/preset-flat.png)
 
-![Vintage panel face](img/face-vintage.png)
+### Depth polished
 
-![VU backlit face](img/face-vu.png)
+![Depth polished](img/preset-depth.png)
 
-![VU dark dial face](img/face-vu-dark.png)
+### Chrome automotive
 
-![Rim glass overlay](img/glass-rim.png)
+![Chrome automotive](img/preset-chrome.png)
 
-![Smoked glass overlay](img/glass-smoked.png)
+### Vintage panel
 
-![Industrial needle](img/react-needle-industrial.png)
+![Vintage panel](img/preset-vintage.png)
 
-![Compass needle with rose](img/react-needle-compass.png)
+### Vintage smoked
 
-![Industrial needle on VU dark](img/react-needle-industrial-vu-dark.png)
+![Vintage smoked](img/preset-vintage-smoked.png)
 
-![Compass needle with rose on VU dark](img/react-needle-compass-vu-dark.png)
+### VU backlit
 
-![VU compass preset](img/presets-vu-compass.png)
+![VU backlit](img/preset-vu.png)
+
+### VU dark dial
+
+![VU dark dial](img/preset-vu-dark.png)
+
+### VU dark rim
+
+![VU dark rim](img/preset-vu-dark-rim.png)
+
+### VU dark smoked
+
+![VU dark smoked](img/preset-vu-dark-smoked.png)
+
+### Industrial
+
+![Industrial](img/preset-industrial.png)
+
+### Compass
+
+![Compass](img/preset-compass.png)
+
+### VU dark industrial
+
+![VU dark industrial](img/preset-vu-dark-industrial.png)
+
+### VU dark compass
+
+![VU dark compass](img/preset-vu-dark-compass.png)
+
+### VU compass
+
+![VU compass](img/preset-vu-compass.png)

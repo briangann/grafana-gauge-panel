@@ -31,14 +31,15 @@ wrap is not what you want.
 ## Tick and needle proportions look wrong at small sizes
 
 The radial options are percentages of the gauge radius. At **Radius** `0` the gauge
-scales itself to fit the panel, and low **Tickness Gauge Basis** values scale poorly. For
+scales itself to fit the panel, and low **Tickness Gauge Basis** values make the ticks scale poorly. For
 small panels, set an explicit radius in pixels or raise the tickness basis.
 
 ## Get more detail about an error
 
-To see the data the panel receives, open the panel editor, click **Query inspector** and select the **Data** tab.
-
 For errors in the panel itself, open the developer tools in your browser and check the console.
+
+To inspect the data the panel receives instead, refer to
+[Check what your query returns](./data-formats.md#check-what-your-query-returns).
 
 ## Get additional help
 

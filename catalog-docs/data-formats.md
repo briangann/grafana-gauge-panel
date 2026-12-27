@@ -4,7 +4,7 @@ description: 'Learn what data formats the D3 Gauge panel accepts.'
 sidebar_position: 2
 ---
 
-This document explains the data the D3 Gauge panel needs from a query, so you can build a
+This page covers the query result shapes the D3 Gauge panel accepts, so you can build a
 matching query or check your test data.
 
 ## Supported data shape
