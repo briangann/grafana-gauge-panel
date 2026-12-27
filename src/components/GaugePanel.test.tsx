@@ -197,6 +197,7 @@ describe('GaugePanel', () => {
           glassVariant: 'rim',
           needleStyle: 'compass',
           compassRose: 'cardinal',
+          tickMajorColor: '#c0392b',
           preset: 'none',
           presetApplied: 'compass',
         })
