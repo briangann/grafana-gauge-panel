@@ -132,7 +132,7 @@ threshold band shows on the face, and the value takes the threshold color.
 ### Threshold bands on the upper ranges
 
 The band shows only where the thresholds change: no lower-range segment, orange and red
-bands at the top of the face.
+bands at the high end of the scale.
 
 ```json
 {
