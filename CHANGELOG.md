@@ -2,7 +2,7 @@
 
 All changes noted here.
 
-## v2.4.0 (unreleased)
+## v2.4.0 (2026-12-29)
 
 - Presets: one click applies a complete look. Fourteen combinations of face style, needle,
   glass and rose, from Flat classic to VU compass.
