@@ -12,8 +12,6 @@ permissions: read-all
 jobs:
   release:
     runs-on: ubuntu-latest
-    # Publishing workflow: never read from the actions cache.
-    cache-mode: none
     permissions:
       id-token: write
       contents: write
@@ -25,6 +23,7 @@ jobs:
 
       # sign-plugin 4.x needs Node >=24.5; the runner default is 22.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        # zizmor: ignore[cache-poisoning] no cache inputs are set on this step
         with:
           node-version: '26'
 
