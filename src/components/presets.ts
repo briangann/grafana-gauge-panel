@@ -13,7 +13,7 @@ import {
   TICK_WIDTH_MINOR_DEFAULT,
 } from './types';
 
-// The static visualization vector every preset carries: every key applyPreset rewrites in one pick.
+// The static visualization bundle every preset carries. Every key applyPreset rewrites in one pick.
 // Derived from GaugeOptions so a rename, removal or type change on a bundled key fails here.
 export interface PresetBundle extends Required<
   Pick<
@@ -72,8 +72,8 @@ export interface PresetBundle extends Required<
   >
 > {}
 
-// The static visualization vector every preset carries: the module default look.
-// A panel that has never picked a preset (or predates presets) renders this vector,
+// The static visualization bundle every preset carries, and the module default look.
+// A panel that has never picked a preset (or predates presets) renders this bundle,
 // so flat classic must stay equal to it or the base chip stops being truthful.
 export const BASE_BUNDLE: Readonly<PresetBundle> = {
   ...STATIC_DEFAULTS,

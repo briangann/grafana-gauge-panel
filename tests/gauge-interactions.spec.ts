@@ -14,7 +14,7 @@ const gaugeSvg = (panelEditPage: PanelEditPage) =>
 // below the minimum supported version (grafanaDependency >=12.4.0).
 const MIN_GRAFANA_FOR_INTERACTIONS = '12.4.0';
 
-test.describe('gauge panel — edit-mode interactions', () => {
+test.describe('gauge panel: edit-mode interactions', () => {
   test.beforeEach(async ({ grafanaVersion }) => {
     test.skip(
       !gte(grafanaVersion, MIN_GRAFANA_FOR_INTERACTIONS),

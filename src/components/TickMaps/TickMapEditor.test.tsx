@@ -162,7 +162,7 @@ describe('TickMapEditor', () => {
     fireEvent.click(screen.getByText('Second'));
     const moveDownButton = screen.getByLabelText('Move Down');
     fireEvent.click(moveDownButton);
-    // Similar to above — order should remain unchanged
+    // Similar to above. Order should remain unchanged
     const calls = props.onChange.mock.calls;
     const lastCall = calls[calls.length - 1][0];
     expect(lastCall.tickMaps[0].label).toBe('First');

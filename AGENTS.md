@@ -234,7 +234,7 @@ pnpm spellcheck        # cspell across all source files
 pass.
 
 ```bash
-pnpm exec jest --testPathPattern=needle_utils        # single test file
+pnpm exec jest --testPathPatterns=needle_utils      # single test file
 pnpm exec jest --testNamePattern="Min Needle"        # tests matching a name
 pnpm exec playwright test --ui                       # interactive Playwright
 ```
@@ -245,10 +245,10 @@ pnpm exec playwright test --ui                       # interactive Playwright
 
 1. Conventional-commit merges land on `main`. When merging feature/fix work, add a
    `## vX.Y.Z (unreleased)` section at the top of `CHANGELOG.md` describing the change
-   (`X.Y.Z` = the next expected version — patch for `fix:`, minor for `feat:`, major
+   (`X.Y.Z` = the next expected version: patch for `fix:`, minor for `feat:`, major
    for `feat!:`). Content under that header is hand-authored.
 2. Releases are cut **deliberately**: `release-please.yml` runs only on
-   `workflow_dispatch` — `gh workflow run release-please.yml` (or the Run workflow UI)
+   `workflow_dispatch`: `gh workflow run release-please.yml` (or the Run workflow UI)
    is the "this round is done" signal. Between cuts no release PR exists and feature
    or fix PRs merge to `main` freely. The dispatch opens or updates the
    **release PR** that bumps `package.json` and `.release-please-manifest.json`. It
@@ -269,7 +269,7 @@ pnpm exec playwright test --ui                       # interactive Playwright
 4. Merging the release PR creates the `vX.Y.Z` git tag and a GitHub release via
    release-please. The tag name format is enforced by
    `release-please-config.json` (`include-v-in-tag: true`,
-   `include-component-in-tag: false`). Do **not** flip either of those — the
+   `include-component-in-tag: false`). Do **not** flip either of those. The
    `grafana/plugin-actions/build-plugin` action in the next step hard-checks
    `"v${PLUGIN_VERSION}" == "${GITHUB_TAG}"` and will fail fast if the tag is
    anything other than `v<version>`.
@@ -295,7 +295,7 @@ Two reasons this matters:
    actually fires `release.yml`.
 
 If the App key expires or is revoked the symptom is `create-github-app-token`
-failing loudly in the first step — no silent no-op. Rotate the key in the
+failing loudly in the first step. No silent no-op. Rotate the key in the
 GitHub App settings, update `RELEASE_BOT_APP_PRIVATE_KEY`. The App needs
 `contents: read & write`, `pull-requests: read & write` permissions and must
 be installed on this repository.
@@ -319,22 +319,22 @@ be installed on this repository.
   (override with `GRAFANA_URL`).
 - **Local e2e loop:** `docker compose up --build -d` (mounts `dist/`; Grafana version
   defaults to 13.4.1, override with `GRAFANA_VERSION`), wait for `/api/health` to
-  return 200, then `pnpm e2e`. Keep the container running between iterations —
-  rebuilding `dist/` (e.g. `pnpm dev`) is enough; no container restart needed.
+  return 200, then `pnpm e2e`. Keep the container running between iterations.
+  Rebuilding `dist/` (e.g. `pnpm dev`) is enough; no container restart needed.
 
 ### Layout
 
 #### Plugin entry chain
 
-1. **`src/module.ts`** — Plugin bootstrap. Exports the `PanelPlugin<GaugeOptions>`
+1. **`src/module.ts`**: Plugin bootstrap. Exports the `PanelPlugin<GaugeOptions>`
    instance, registers `GaugePanel`, configures all panel options (categories: Standard,
    Font, Needle, Limits, Coloring, Radial, Degrees, Readings, Tick Maps, Thresholds).
-2. **`src/components/GaugePanel.tsx`** — React wrapper (`FC<PanelProps<GaugeOptions>>`).
+2. **`src/components/GaugePanel.tsx`**: React wrapper (`FC<PanelProps<GaugeOptions>>`).
    Extracts data series, computes display values, auto-scales radius, spreads options with
    computed overrides, renders `<Gauge>`.
-3. **`src/components/Gauge/Gauge.tsx`** — Component orchestration. Wires up custom hooks
+3. **`src/components/Gauge/Gauge.tsx`**: Component orchestration. Wires up custom hooks
    and memoized render calls, produces the final SVG layout.
-4. **`src/migrations.ts`** — `PanelMigrationHandler()` migrates persisted panel configs
+4. **`src/migrations.ts`**: `PanelMigrationHandler()` migrates persisted panel configs
    across plugin versions. Defines typed Angular migration interfaces (`AngularPanel`,
    `AngularPanelProperties`, `AngularFieldConfig`, `AngularOptions`).
 
@@ -345,7 +345,7 @@ be installed on this repository.
 | `gauge_render.tsx`       | Pure SVG render (circles, needle, ticks, labels, thresholds); `scaleLabelFontSize` |
 | `useNeedleAnimation.ts`  | D3 needle animation; ref-based tracking, cross-limit clamping, buried-needle skip  |
 | `useTickComputations.ts` | Tick spacing/angle/label; `ticksClamped` (`MAX_TICKS = 100` with iteration guard)  |
-| `tick_spacing.ts`        | `computeTickSpacing` — nice-number tick intervals (1-2-5 series) for any range     |
+| `tick_spacing.ts`        | `computeTickSpacing`: nice-number tick intervals (1-2-5 series) for any range      |
 | `useGaugeDimensions.ts`  | SVG geometry, edge radii, tick/needle lengths                                      |
 | `needle_utils.tsx`       | Needle math for "crossing limits"; uses `maxNeedleAngle` (not `maxTickAngle`)      |
 | `utils.tsx`              | D3 helpers: `drawBand`, `needleCalc`, `labelXCalc`, etc.                           |
@@ -387,13 +387,13 @@ be installed on this repository.
 The CI pipeline (`ci.yml`) is an inline workflow (not a reusable workflow call) with three
 jobs:
 
-1. **build** — pnpm install, typecheck, lint, unit tests, production build, plugin signing,
+1. **build**: pnpm install, typecheck, lint, unit tests, production build, plugin signing,
    packaging, validation. Conditionally builds/tests the Go backend if `Magefile.go`
    exists.
-2. **resolve-versions** — uses `grafana/plugin-actions/e2e-version` (v4) to resolve the Grafana
+2. **resolve-versions**: uses `grafana/plugin-actions/e2e-version` (v4) to resolve the Grafana
    image matrix: stable minors satisfying `grafanaDependency` plus `nightly`, all from the OSS
    `grafana` image. The React 19 preview image is no longer part of the matrix.
-3. **playwright-tests** — runs Playwright e2e tests against each resolved Grafana version
+3. **playwright-tests**: runs Playwright e2e tests against each resolved Grafana version
    in a Docker Compose environment. Uploads test reports as artifacts.
 
 Check CI status with `gh pr checks <PR-number>`.
@@ -439,7 +439,7 @@ Check CI status with `gh pr checks <PR-number>`.
 - Use `renderHook` from `@testing-library/react` for custom hook tests.
 - `describe` / `it` blocks. Clean up in `beforeEach` / `afterAll` with
   `jest.clearAllMocks()` / `jest.resetAllMocks()`.
-- Compare theme-resolved colors relatively (not by name) — `useTheme2` resolves names to
+- Compare theme-resolved colors relatively (not by name). `useTheme2` resolves names to
   hex values.
 - Use `Array<T>` syntax for non-simple array types (ESLint rule).
 
@@ -454,13 +454,13 @@ Check CI status with `gh pr checks <PR-number>`.
   - **Grafana ≥ 11.0.0:** use
     `selectors.components.PanelEditor.OptionsPane.fieldInput(<label>)` from
     `@grafana/plugin-e2e`. Resolves to
-    `data-testid Panel editor option pane field input <label>` — Grafana's officially
+    `data-testid Panel editor option pane field input <label>`, Grafana's officially
     supported selector.
-  - **Option switches across majors:** do not anchor on the `label[for]` id — the
+  - **Option switches across majors:** do not anchor on the `label[for]` id. The
     convention changed between majors (12.x: `<plugin-id>-<option-path>`, 13.x: bare
     `<option-path>`). Match the label by the option `name` text from `module.ts`, which
     we own: `page.locator('label').filter({ hasText: '<option name>' })`, and click the
-    label — Grafana renders a label overlay that intercepts clicks on the input. Below
+    label. Grafana renders a label overlay that intercepts clicks on the input. Below
     Grafana 12 the pane has no stable id convention; gate such tests with
     `gte(grafanaVersion, '12.4.0')`.
 - **Always gate edit-mode interaction tests on a Grafana version floor** via
@@ -472,7 +472,7 @@ Check CI status with `gh pr checks <PR-number>`.
   rendered SVG, not on editor chrome.
 - **Verify on the matrix floor before declaring a locator stable.** Local verification
   against one recent Grafana version (e.g. via `pnpm server`, which pins to a single
-  image) is not sufficient — CI runs the full matrix and will catch chrome differences
+  image) is not sufficient. CI runs the full matrix and will catch chrome differences
   on 10.x / 11.x that the default dev image hides.
 
 #### GitHub Actions
@@ -523,7 +523,7 @@ gh api repos/<owner>/<repo>/commits/<tag> -q .sha
 - **`Co-Authored-By`** lines on any commit. Applies to all agents, subagents, and
   automated commits. When dispatching subagents that commit, explicitly tell them not to
   add this line.
-- **Editing anything inside `.config/`** — managed by Grafana plugin tooling; regenerate
+- **Editing anything inside `.config/`**: managed by Grafana plugin tooling; regenerate
   via `npx @grafana/create-plugin@latest update` instead.
 - **Changing `id` or `type`** in `src/plugin.json`. Other `plugin.json` edits require a
   Grafana server restart.
@@ -531,7 +531,7 @@ gh api repos/<owner>/<repo>/commits/<tag> -q .sha
 - **Commenting on GitHub issues or PRs** unless the user explicitly asks. Draft first,
   show the user, post only when told.
 - **Committing or pushing** without an explicit ask. Do not chain `git commit && git push`.
-- **Skipping pre-commit checks** — always run `pnpm typecheck`, `pnpm spellcheck`, and
+- **Skipping pre-commit checks**: always run `pnpm typecheck`, `pnpm spellcheck`, and
   `markdownlint-cli2` on touched files before committing.
 - **Touching untracked scratch directories** (`x/`, root-level `wow.json`, `importme.json`,
   etc.) unless the task names them.
@@ -551,10 +551,10 @@ one. Remove lines when the underlying issue goes away (model upgrades, refactors
 changes).
 
 - When the edit tool reports an approximate line match, re-read the region and diff the file against
-  its pre-edit revision before committing — a fuzzy match once split a YAML workflow step into two
+  its pre-edit revision before committing. A fuzzy match once split a YAML workflow step into two
   list items, breaking actionlint and GitHub workflow parsing
 - Prefer local verification (`uvx zizmor`, `markdownlint-cli2`, `pnpm spellcheck`) over pushing
-  workflow/docs changes to CI; batch pushes so one CI run covers them — CI watch loops are slow
+  workflow/docs changes to CI; batch pushes so one CI run covers them. CI watch loops are slow
 - Screenshot PNGs must go through pngquant (`--quality=65-85 --speed 1 --force --output <tmp> <file>`,
   keep the result only when smaller) before committing; never commit raw captures
 

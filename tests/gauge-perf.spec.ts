@@ -5,16 +5,16 @@ import type { Route } from '@playwright/test';
  * Render-performance baseline for the gauge panel.
  *
  * Phases:
- *  1. Load — create a fresh single-panel dashboard via the API, navigate to it,
+ *  1. Load: create a fresh single-panel dashboard via the API, navigate to it,
  *     measure plugin bundle fetch (resource timing), FCP, and time-to-SVG-visible.
- *  2. Updates — 100 refresh clicks with deterministic seeded values served by a
+ *  2. Updates: 100 refresh clicks with deterministic seeded values served by a
  *     route interceptor on /api/ds/query; per-update render time measured
  *     in-page as click-dispatch → first SVG mutation burst (React commit).
- *  3. Memory/CPU — CDP Performance.getMetrics sampled before/between/after the
+ *  3. Memory/CPU: CDP Performance.getMetrics sampled before/between/after the
  *     update chunks (heap, DOM nodes, script/layout/task durations).
  *
  * Timing is wall-clock sensitive: this spec is skipped on CI on purpose.
- * Run locally against the docker Grafana (pnpm server) — see tests/_README? No:
+ * Run locally against the docker Grafana (pnpm server) with:
  *   GRAFANA_URL=http://localhost:3000 pnpm exec playwright test tests/gauge-perf.spec.ts
  */
 
@@ -36,7 +36,7 @@ const QUIET_MS = 10;
 const ANIM_QUIET_MS = 40;
 const ANIM_GAP_EXTRA_MS = 60;
 // Load-settle window: collect SVG mutations until this quiet duration (capped),
-// exposing staged rendering — parts of the gauge (notably the needle, whose
+// exposing staged rendering. Parts of the gauge (notably the needle, whose
 // transform is applied post-paint by an effect through the d3 timer) landing in
 // later bursts than the first paint.
 const LOAD_QUIET_MS = 400;
@@ -63,7 +63,7 @@ const REFRESH_SEL = '[data-testid="data-testid RefreshPicker run button"]';
 type UpdateSample = { i: number; renderMs: number; timedOut: boolean; note?: string };
 type MetricMap = Record<string, number>;
 
-// mulberry32: tiny deterministic PRNG — same seed → same value sequence every run.
+// mulberry32: tiny deterministic PRNG; same seed → same value sequence every run.
 function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
@@ -300,7 +300,7 @@ function pluginSelfTime(p: CdpProfile): { totalMs: number; rows: ProfileRow[] } 
 // the END of the following mutation burst (QUIET_MS with no mutations) and
 // reports the last mutation's timestamp. Resolving at the FIRST mutation would
 // measure Grafana's pre-query chrome flip (~6ms) instead of the data render,
-// and would fire the next click while the previous query is still in flight —
+// and would fire the next click while the previous query is still in flight,
 // which Grafana then drops. Needle animation is off, so burst end = full render.
 async function runUpdates(opts: RunUpdatesOpts): Promise<UpdateSample[]> {
   const samples: UpdateSample[] = [];
@@ -327,7 +327,7 @@ async function runUpdates(opts: RunUpdatesOpts): Promise<UpdateSample[]> {
     // Re-query per iteration: Grafana can replace the toolbar button or the
     // panel content subtree between refreshes. A stale node reference would
     // dispatch clicks into the void (React listens on the root container, so
-    // clicks on detached nodes never reach handlers) — that silently stalls
+    // clicks on detached nodes never reach handlers). That silently stalls
     // the whole loop on mutation timeouts.
     const svg = document.querySelector(opts.svgSel);
     const btn = document.querySelector<HTMLButtonElement>(opts.btnSel);
@@ -419,7 +419,7 @@ function groupBursts(muts: LoadMutation[]): LoadBurst[] {
 test.describe('gauge render performance baseline', () => {
   // Wall-clock timing is runner-noise sensitive; GitHub Actions minutes are
   // precious. Runs in any local/agent shell (process.env.CI is set by several
-  // of those too — gate on the actual CI provider instead). Flip this when
+  // of those too, so gate on the actual CI provider instead). Flip this when
   // adding a dedicated regression-tracking job.
   test.skip(Boolean(process.env.GITHUB_ACTIONS), 'timing-sensitive perf baseline runs locally only');
 
@@ -549,7 +549,7 @@ test.describe('gauge render performance baseline', () => {
     }, { quietMs: LOAD_QUIET_MS });
     if (QUERY_DELAY_MS > 0) {
       // Registered before Phase 2's seeding route, which is checked first and
-      // fulfills without fallback — the delay only affects the load-phase query.
+      // fulfills without fallback. The delay only affects the load-phase query.
       const delayHandler = async (route: Route) => {
         const wait = Promise.withResolvers<void>();
         setTimeout(() => wait.resolve(), QUERY_DELAY_MS);
@@ -617,7 +617,7 @@ test.describe('gauge render performance baseline', () => {
       await client.send('Profiler.start');
     }
     // Without a forced GC here, the post-load heap still carries parse spikes
-    // that GC reclaims mid-loop — the heap delta then goes negative and reads
+    // that GC reclaims mid-loop. The heap delta then goes negative and reads
     // as noise instead of signal.
     await gcAndSettle((m) => client.send(m), 300);
     const metricsBefore = await metricsOf((m) => client.send(m));
@@ -626,7 +626,7 @@ test.describe('gauge render performance baseline', () => {
       SVG_SEL
     );
 
-    // Deterministic value sequence — identical every run for the same seed.
+    // Deterministic value sequence. Identical every run for the same seed.
     const rng = mulberry32(SEED);
     const values: number[] = [];
     for (let i = 0; i < UPDATE_COUNT; i++) values.push(Math.round(rng() * 10000) / 100);
@@ -698,7 +698,7 @@ test.describe('gauge render performance baseline', () => {
       (sel: string) => document.querySelector(sel)?.querySelectorAll('*').length ?? -1,
       SVG_SEL
     );
-    // Harness-validity proof: the displayed value must track the seeded
+    // Sanity check: the displayed value must track the seeded
     // sequence, not the real testdata series.
     const displayedTexts = await page.evaluate((sel: string) => {
       const svg = document.querySelector(sel);

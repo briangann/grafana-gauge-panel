@@ -171,7 +171,7 @@ describe('useNeedleAnimation', () => {
       opts = { ...defaultOpts, displayValue: 200, allowNeedleCrossLimits: true };
       rerender();
 
-      // Both values exceed max, needle should stay buried — no transition call
+      // Both values exceed max, needle should stay buried. No transition call
       expect(mockSelect).not.toHaveBeenCalled();
     });
 
