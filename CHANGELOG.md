@@ -13,11 +13,13 @@ All changes noted here.
 - Correct the display name and value font size defaults in the options reference to 21 and rewrite its opening
 - Rewrite the troubleshooting opening and description and fix an awkward paragraph wrap
 - Rewrite the README as a plugin overview: retitle to D3 Gauge and summarize current capabilities
+- Unslop pass: cut em dashes and AI tells from docs, comments and AGENTS.md
+- Fix the stale jest path-pattern flag in the AGENTS commands block
 - Fix grammar and coherence issues in catalog-docs (option tables, page openings, duplicated steps, trailing newlines)
 - Retake every preset screenshot at 432×448 with preset-id filenames; the gallery is captioned and linked from the table
 - Give each gallery panel a distinct two-decimal test value so the needles vary across the preset set
 - Commit the eslint-clean preset-gallery dashboard JSON and capture script so the gallery screenshots are reproducible
-- Add a five-panel threshold-band showcase to examples with its own reproducible dashboard and capture script
+- Add a five-panel threshold-band section to examples with its own reproducible dashboard and capture script
 - Give the compass preset a contrasting rose/tick color so the rose reads against the blue needle
 - Retake gallery screenshots without Grafana chrome; align band wording in examples with the 0-100 dial
 - Add VU dark + industrial and VU dark + compass presets; gallery needle images show each on its shipped face
@@ -56,7 +58,7 @@ All changes noted here.
 - Characterize pre-feature panel loading under the preset base fallback
 - Include ticknessGaugeBasis in the preset bundle
 - Preset select always shows the base preset with a modified/reset chip
-- Presets apply the full static look vector and track the applied preset
+- Presets apply the full static look bundle and track the applied preset
 - Address presets review: typed select options, full bundle table pin, README star-finish note
 - Document panel presets, the Custom label and theme delta in the README
 - Register the Preset editor with derived label and Custom divergence state
@@ -99,7 +101,7 @@ All changes noted here.
   via overrides (`dompurify`/`papaparse` are exact-pinned by `@grafana/data`;
   `faye-websocket`+`websocket-driver` pair-fixed for two critical findings;
   `parse5`/`js-cookie`/`basic-ftp` cross-major pins for dev-tooling chains;
-  `react-router@6` scoped to 7.x — no 6.x-line fix exists, dev-only exposure,
+  `react-router@6` scoped to 7.x. No 6.x-line fix exists, dev-only exposure,
   the jest suite validates the untested v5-compat pairing)
 - Add a local-only Playwright perf baseline (`tests/gauge-perf.spec.ts`): loads a fresh
   dashboard with a single gauge panel, applies 100 seeded random updates via the
@@ -295,7 +297,7 @@ All changes noted here.
   (pending `grafanaDependency` upper-bound bump), and a rule pinning
   `@types/node` below v25 to match `engines.node >= 24`
 - Remove `.github/dependabot.yml` (superseded by Renovate)
-- Add `.github/workflows/lint-actions.yml` — runs `actionlint` and
+- Add `.github/workflows/lint-actions.yml`. It runs `actionlint` and
   `zizmor` on PRs and pushes to `main` that touch `.github/workflows/**`
 - Grant `security-events: write` and `actions: read` to the `zizmor` job
   in `lint-actions.yml` so `zizmorcore/zizmor-action` can upload its
@@ -342,10 +344,10 @@ All changes noted here.
     via `@grafana/plugin-e2e`.
   - Grafana option builder ≥ 12.0.0 → also
     `label[for="<plugin-id>-<option-path>"]` with `.first()`. Do **not**
-    use this below Grafana 12 — confirmed failing on 10.0.13 / 10.2.9 /
+    use this below Grafana 12. Confirmed failing on 10.0.13 / 10.2.9 /
     11.1.13 / 11.5.10 in PR #173 CI.
   - Always gate edit-mode interaction tests on a `grafanaVersion` floor
-    via `test.skip` in a describe-level `beforeEach` — panel-editor
+    via `test.skip` in a describe-level `beforeEach`. Panel-editor
     chrome diverges across majors. This repo's current floor is 12.0.0.
   - Always verify on the matrix floor (not just `pnpm server`'s default
     image) before declaring a locator stable.
@@ -412,14 +414,14 @@ All changes noted here.
   `viewBox="0,0,…"` attribute.
 - Add panel-level interaction test `tests/gauge-interactions.spec.ts`
   covering three edit-mode flows:
-  1. `Show Value on Gauge` toggle — text-element count drops when the
-     value label is hidden and returns when toggled back on.
-  2. `Show Threshold Band On Gauge` toggle — path-element count drops
-     when the three bands are hidden and returns when toggled back on.
-  3. Tick maps — clicking `Add Tick Map`, entering value `50` + text
+  1. `Show Value on Gauge` toggle drops the text-element count when the
+     value label is hidden and returns it when toggled back on.
+  2. `Show Threshold Band On Gauge` toggle drops the path-element count
+     when the three bands are hidden and returns it when toggled back on.
+  3. Tick maps: clicking `Add Tick Map`, entering value `50` + text
      `HALF`, and asserting the gauge renders a `<text>` with `HALF` in
      place of the `50` tick label.
-     Tests skip on Grafana `<12.0.0` — the panel-editor chrome (options
+     Tests skip on Grafana `<12.0.0`. The panel-editor chrome (options
      group aria-labels, option-id `label[for]` attributes) only
      stabilizes around Grafana 12. The `gauge-smoke.spec.ts` render check
      keeps coverage for 10.x / 11.x.

@@ -1,6 +1,6 @@
 # Screenshot capture scripts
 
-Reproduces the preset gallery and threshold-band showcase screenshots published in
+Reproduces the preset gallery and threshold-band screenshots published in
 `catalog-docs/img/`.
 
 ## Prerequisites
@@ -19,7 +19,7 @@ pnpm capture:gallery # writes raw PNGs to scratch/gallery/ (gitignored)
 ```
 
 Each panel gets a distinct two-decimal value from the testdata `csv_metric_values` scenario, so
-captures are deterministic: rerunning the script reproduces the same needle positions and values.
+captures are deterministic. Rerunning the script reproduces the same needle positions and values.
 
 ## Quantize and install
 
@@ -31,7 +31,7 @@ for f in scratch/gallery/preset-*.png; do
 done
 ```
 
-## Threshold-band showcase
+## Threshold-band captures
 
 `provisioning/dashboards/dashboards/D3Gauge-ThresholdBands.json` feeds
 `scripts/capture-threshold-bands.mjs` (`pnpm capture:bands`), which writes

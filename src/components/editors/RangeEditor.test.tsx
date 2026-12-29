@@ -70,7 +70,7 @@ describe('RangeEditor', () => {
     const { container } = render(<RangeEditor {...props} />);
     const input = container.querySelector('input')!;
     // Change max from 100 to 200. major=10 -> 200/10=20, minor=5 -> 200/5=40
-    // Both within 100, so spacing preserved — only onChange called
+    // Both within 100, so spacing preserved and only onChange called
     fireEvent.change(input, { target: { value: '200' } });
     fireEvent.blur(input);
     expect(props.onChange).toHaveBeenCalledWith(200);

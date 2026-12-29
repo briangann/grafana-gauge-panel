@@ -1,4 +1,4 @@
-// Captures the threshold-band showcase dashboard panels as 432x448 PNGs for catalog-docs/img.
+// Captures the threshold-band dashboard panels as 432x448 PNGs for catalog-docs/img.
 // Prereqs: `pnpm server` running (provisioning loads D3Gauge-ThresholdBands.json and the
 // testdata datasource), plugin built so dist/ is mounted, and pngquant available for
 // the quantize step documented in scripts/README.md.

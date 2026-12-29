@@ -183,7 +183,7 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
 ];
 
 describe('BASE_BUNDLE', () => {
-  it('equals the module default vector', () => {
+  it('equals the module default bundle', () => {
     expect(BASE_BUNDLE).toEqual({
       showTitle: false,
       showValue: true,
@@ -241,7 +241,7 @@ describe('BASE_BUNDLE', () => {
 });
 
 describe('PRESET_DEFINITIONS', () => {
-  it('pins the fourteen showcase combos', () => {
+  it('pins the fourteen preset definitions', () => {
     expect(
       PRESET_DEFINITIONS.map((preset) => [
         preset.id,
@@ -251,7 +251,7 @@ describe('PRESET_DEFINITIONS', () => {
     ).toEqual(SPEC_TABLE);
   });
 
-  it('keeps non-identity keys at the base vector', () => {
+  it('keeps non-identity keys at the base bundle', () => {
     for (const preset of PRESET_DEFINITIONS) {
       for (const key of NON_IDENTITY_KEYS) {
         expect(preset.bundle[key]).toBe(BASE_BUNDLE[key]);

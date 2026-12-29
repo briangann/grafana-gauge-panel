@@ -103,7 +103,7 @@ export const Gauge: React.FC<GaugeOptions> = (options) => {
   // useState (not useMemo): the attribute must be written exactly once, at
   // mount. If React re-rendered it on every displayValue change, it would
   // rewrite the transform to the final angle and the d3 transition would then
-  // rewind it to the old angle on its first tween tick — a visible flash on
+  // rewind it to the old angle on its first tween tick. That would be a visible flash on
   // every animated update. With mount-once state, React never rewrites the
   // attribute after mount, so d3 owns it outright.
   const [initialNeedleTransform] = useState(() => {
