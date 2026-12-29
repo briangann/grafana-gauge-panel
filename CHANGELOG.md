@@ -4,123 +4,15 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
-- Rewrite the docs landing page into a human-readable overview with a preset gallery and a documentation index
-- Rewrite the presets page intro, the Choosing a preset section and the presets table in plain language
-- Match preset names in the docs to the selector labels: VU dark + rim, + smoked, + industrial, + compass
-- Give every preset gallery image descriptive alt text and move the compass tick note next to its entry
-- Open the examples page with an orientation paragraph and a sharper search description
-- Rewrite the data formats opening and move the percent range rule into Field mapping
-- Correct the display name and value font size defaults in the options reference to 21 and rewrite its opening
-- Rewrite the troubleshooting opening and description and fix an awkward paragraph wrap
-- Rewrite the README as a plugin overview: retitle to D3 Gauge and summarize current capabilities
-- Unslop pass: cut em dashes and AI tells from docs, comments and AGENTS.md
-- Fix the stale jest path-pattern flag in the AGENTS commands block
-- Fix grammar and coherence issues in catalog-docs (option tables, page openings, duplicated steps, trailing newlines)
-- Retake every preset screenshot at 432×448 with preset-id filenames; the gallery is captioned and linked from the table
-- Give each gallery panel a distinct two-decimal test value so the needles vary across the preset set
-- Commit the eslint-clean preset-gallery dashboard JSON and capture script so the gallery screenshots are reproducible
-- Add a five-panel threshold-band section to examples with its own reproducible dashboard and capture script
-- Give the compass preset a contrasting rose/tick color so the rose reads against the blue needle
-- Retake gallery screenshots without Grafana chrome; align band wording in examples with the 0-100 dial
-- Add VU dark + industrial and VU dark + compass presets; gallery needle images show each on its shipped face
-- Cap Renovate eslint updates below 10.0.0 until eslint-plugin-react ships eslint 10 peer support
-- Supply-chain hardening: pnpm trustPolicy + 1-day minimumReleaseAge; Renovate extends config:best-practices
-- Add a catalog Documentation tab: catalog-docs/ pages ship with each release; README slims to overview
-- Move option tables, presets gallery and worked examples out of the README into catalog-docs/
-- Add validate-docs.yml workflow (SHA-pinned, Node 26) running docs:validate on docs changes
-- Build docs before packaging in CI so the shipped zip includes catalog-docs (validator docs-path-exists)
-
-- Workflow hygiene: unify checkout pins on v7, minimal cp-update permissions, frozen-lockfile coverage base install
-- Correct the AGENTS.md Bundle Stats triggers and refresh the stale action-pin example
-- Raise the Grafana floor to >=12.4.0 (12.3 went EOL 2026-08-19); CI matrix input and interaction-test gate follow
-- Sweep in-range dev deps: webpack 5.114, @swc/core 1.16, @typescript-eslint 8.77, eslint 9.39.5
-- Bump exact pins: d3 7.9.2, d3-ease 3.0.2, d3-scale 4.0.3, tslib 2.9.1, cspell 10.7.0
-- Upgrade @stylistic/eslint-plugin to 6 and @testing-library/jest-dom to 8 with its @testing-library/dom 10 peer
-- Upgrade jest-junit to 17; its uuid ^14 dependency clears the uuid advisory that 16's uuid 8 hit
-- Move packageManager to pnpm 12.31.0
-- Cut pnpm audit from 20 findings to 1 with scoped glob 14 / minimatch 11 overrides in the jest chain
-- Accept the remaining i18next moderate: pinned by @grafana/i18n's i18next-pseudo; i18next is a bundle external
-- Upgrade @grafana core packages from 12.4.2 to 13.4.1; levitate confirms continued >=12.3.0 floor compatibility
-- Move react, react-dom and their types to 19 and @testing-library/react to 16; Grafana 13 peers require React >=19
-- Cap Renovate @grafana/** updates below 14.0.0 now that the 13.x generation is adopted
-- Default the local Grafana container to 13.4.1 in docker-compose
-- Bump @grafana/plugin-e2e from 3.8.0 to 4.2.0; its engines (>=22) drop the <=24 Node cap so Node 26 installs cleanly
-- Add @axe-core/playwright devDependency; required peer of @grafana/plugin-e2e 4.x
-- Upgrade @grafana/sign-plugin from 3.3.3 to 4.0.0; drops proxy-agent for Node-native proxyEnv (needs Node >=24.5)
-- Bump @grafana/tsconfig from 2.1.0 to 2.2.0; config contents unchanged
-- Address PR review nits: changelog order, unused import, null chip pin, test name
-- Cover the post-apply resting state, re-pick cycle, legacy Reset and unknown-marker fallback
-- Revert drive-by test reformatting so the feature diff stays focused
-- Derive the preset bundle from GaugeOptions and share static defaults between module.ts and presets
-- Clarify the preset option description, converge unknown triggers and make chip matching null-safe
-- Comment the load-bearing preset spread, theme and match logic
-- Lint cleanup: array type annotation in preset bundle matching
-- Characterize pre-feature panel loading under the preset base fallback
-- Include ticknessGaugeBasis in the preset bundle
-- Preset select always shows the base preset with a modified/reset chip
-- Presets apply the full static look bundle and track the applied preset
-- Address presets review: typed select options, full bundle table pin, README star-finish note
-- Document panel presets, the Custom label and theme delta in the README
-- Register the Preset editor with derived label and Custom divergence state
-- Apply panel presets through the GaugePanel options-change effect
-- Add presets module with bundle table, theme delta, apply and match helpers
-- Remove the soft and crystal glass variants; the menu is now off/rim/smoked
-- Merge the crystal glass variant into soft and faint the dome sheen for glare-free dark faces
-- Drop the crystal capture and table row from the README glass section
-- Document the compass needle style, dial rose layers and parked outline/presets in the README
-- Address review: prettier formatting, rotating-id guard, rose description copy
-- Add Compass needle style, compass rose and star finish selects with showIf gating
-- Wire the compass needle and dial rose into gauge rendering with south-color override
-- Render the compass needle (two-tone kites, dome pivot) and dial rose star/letters
-- Note in the Needle Style option help that markers are ignored in Industrial
-- Optimize committed screenshot PNGs with pngquant (2.2MB -> 540KB) and require it for new captures
-- Document the industrial needle style and the hub cap metal rule in the README
-- Wire the needle style option into gauge rendering; classic stays the default
-- Render the industrial needle: tapered blade, spade tail, metal hub cap
-- Add the needleStyle select (Classic/Industrial) to the needle options
-- Add face-style palette module with style-owned color tables and override resolution
-- Register the faceStyle select (None/Depth/Vintage/Chrome/VU) in the options editor
-- Render face styles behind the gauge; styled faces replace the threshold background tint
-- Add the vu-dark face style: pale labels on a dark dial with amber glow
-- Brighten vu-dark minor ticks so they stand out over the threshold bands
-- Document face styles, the color-override rule, and depth edge-color behavior in the README
-- Add fedropshadow to the cspell dictionary and ignore superpowers scratch docs
-- Compare face-style color overrides case-insensitively so re-picked defaults stay unset
-- Widen minor ticks on the vu face styles so they read over threshold bands
-- Register the Glass select (off/soft/crystal/rim/smoked) over any face style
-- Productize the glass overlay renderer with retuned sheen and streak intensity
-- Suppress the style sheen when a glass variant is chosen; missing values read as off
-- Document the Glass overlay option and its interaction with face styles
-- Fall back to off for glass variants outside the shipped set
-- Embed face style screenshots in the README Face Styles section
-- Historically (learned cutting v2.3.0): the release-please stamper ran only when it
-  created the release PR and the release branch could carry a stale changelog, needing
-  a manual date stamp after the release; this round's sync+stamp supersedes that
-- Clear all 51 osv-scanner findings that blocked the v2.3.0 release build: bump
-  12 transitive dependencies within their parents' declared ranges and pin the rest
-  via overrides (`dompurify`/`papaparse` are exact-pinned by `@grafana/data`;
-  `faye-websocket`+`websocket-driver` pair-fixed for two critical findings;
-  `parse5`/`js-cookie`/`basic-ftp` cross-major pins for dev-tooling chains;
-  `react-router@6` scoped to 7.x. No 6.x-line fix exists, dev-only exposure,
-  the jest suite validates the untested v5-compat pairing)
-- Add a local-only Playwright perf baseline (`tests/gauge-perf.spec.ts`): loads a fresh
-  dashboard with a single gauge panel, applies 100 seeded random updates via the
-  RefreshPicker, and times each full SVG render burst; captures plugin-load, heap/DOM,
-  and CPU deltas through CDP as the reference point for render optimizations
-- Extend the perf harness with an opt-in CDP profiler mode (`GAUGE_PERF_PROFILE=1`), a
-  `GAUGE_PERF_PANEL_OPTIONS` scenario knob, kiosk-emulation knobs (`GAUGE_PERF_CPU_THROTTLE`,
-  `GAUGE_PERF_QUERY_DELAY_MS`), a `GAUGE_PERF_UPDATES` run-length knob for function-level
-  attribution, animation-aware burst timing, plugin-bundle CPU attribution, and a
-  displayed-value check proving intercepted data reaches the rendered gauge
-- Fix the needle painting at the wrong angle on first render: the rotation is now baked
-  into the initial SVG instead of being applied post-paint by the animation timer, which
-  on slow (kiosk) hardware left the needle visibly stuck at the zero angle for several
-  frames while the rest of the gauge was already rendered at the correct value
-
-- Cut releases on demand: release-please now runs only on workflow_dispatch
-- Sync and stamp the release PR changelog on every dispatch, not only when the PR is created
-- Document the dispatch-gated release cycle in AGENTS.md
-- No-op the changelog step when release-please proposes no PR (empty output guard)
+- Presets: one click applies a complete look. Fourteen combinations of face style, needle,
+  glass and rose, from Flat classic to VU compass.
+- Face styles (Depth, Vintage, Chrome, VU) and glass overlays (rim, smoked) change the
+  dial's finish; needle styles add the Industrial blade and the Compass needle.
+- The compass rose and its major ticks are red so they read against the blue needle.
+- The needle no longer sticks at the zero angle for the first frames on slow hardware.
+- A Documentation tab on the plugin page: preset gallery, option reference, data formats,
+  worked examples and troubleshooting, with preset names matching the Preset selector.
+- Grafana 12.4.0 or newer is required; 12.3 reached end of life in August 2026.
 
 ## v2.3.0 (2026-12-22)
 
