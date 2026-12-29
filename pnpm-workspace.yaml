@@ -25,7 +25,7 @@ overrides:
   # bridge) moves; 5.3.4 is unaffected. No 6.x-line fix exists, and router 7
   # absorbs @remix-run/router, so this forces an untested pairing. The jest
   # suite is the detector. Dev-only exposure; never bundled.
-  'react-router@6': ^7.18.3
+  'react-router@6': ^8.0.0
   # jest's own chain pins glob/minimatch cross-major below every fixed line
   # (test-exclude ^10.4.1 / ^10.2.2; jest-runtime, jest-config and
   # @jest/reporters pin glob ^13); only glob 14 / minimatch 11 are clean per
