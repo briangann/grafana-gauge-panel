@@ -12,6 +12,8 @@ permissions: read-all
 jobs:
   release:
     runs-on: ubuntu-latest
+    # Publishing workflow: never read from the actions cache.
+    cache-mode: none
     permissions:
       id-token: write
       contents: write
