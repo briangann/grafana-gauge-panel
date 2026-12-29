@@ -1,4 +1,4 @@
-# Grafana Gauge Panel
+# D3 Gauge
 
 [![Marketplace](https://img.shields.io/badge/dynamic/json?logo=grafana&color=F47A20&label=marketplace&prefix=v&query=%24.version&url=https%3A%2F%2Fgrafana.com%2Fapi%2Fplugins%2Fbriangann-gauge-panel)](https://grafana.com/grafana/plugins/briangann-gauge-panel)
 [![Downloads](https://img.shields.io/badge/dynamic/json?logo=grafana&color=F47A20&label=downloads&query=%24.downloads&url=https%3A%2F%2Fgrafana.com%2Fapi%2Fplugins%2Fbriangann-gauge-panel)](https://grafana.com/grafana/plugins/briangann-gauge-panel)
@@ -11,8 +11,10 @@
 
 [![All Contributors](https://img.shields.io/badge/all_contributors-5-orange.svg?style=flat-square)](#contributors)
 
-This panel plugin provides a [D3-based](https://d3js.org) gauge panel
-for [Grafana](https://www.grafana.com) 12.4+
+D3 Gauge puts the result of any query on a dial in your Grafana dashboard (12.4+), drawn
+with [D3](https://d3js.org). Like SingleStat it reduces the query to a single value with
+the **Stat** operator, then lets you dress the dial with 14 presets or by hand: face
+styles, glass overlays, needle styles, a compass rose, tick maps and thresholds.
 
 ## Screenshots
 
@@ -40,22 +42,20 @@ and under `catalog-docs/` in this repository.
 
 ## Features
 
-- Data operator same as SingleStat panel (avg, sum, current, etc)
-- Unit formats same as SingleStat
-
-- Customizable Font size and type for value displayed and ticks
-- Animated needle transition (elastic or quadin)
-- Adjustable Limits
-- All possible color options for gauge components
-
-- Customizable gauge component sizes (needle length, width, tick length, etc)
-
-- Threshold colors displayed on gauge
-- Threshold can modify displayed value and background
-
-- Needle animation speed is configurable
-- Arbitrary degree gauges now supported (default is from 60 to 320)
-- Value text on gauge can now be moved up/down as needed
+- SingleStat-style reduction: the **Stat** operator collapses the query result (avg, sum,
+  last, ...) and unit formatting matches SingleStat
+- 14 presets covering flat, chrome, vintage, VU, industrial and compass looks, each a full
+  static bundle you can then tweak
+- Face styles and glass overlays: bezel, dial and lighting treatments with optional rim or
+  smoked glass
+- Needle styles (classic, industrial blade, two-tone compass) with compass rose and star
+  finish options
+- Tick control: numeric spacing, unit-formatted labels and tick maps that substitute text
+  at chosen values
+- Thresholds drawn as a band on the face, and as value, title or background color
+- Geometry and sweep: radius, tick and needle dimensions, vertical offsets, and arbitrary
+  zero and max tick and needle angles
+- Animated needle transition with configurable speed
 
 ## Contributing
 

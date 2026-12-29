@@ -12,6 +12,7 @@ All changes noted here.
 - Rewrite the data formats opening and move the percent range rule into Field mapping
 - Correct the display name and value font size defaults in the options reference to 21 and rewrite its opening
 - Rewrite the troubleshooting opening and description and fix an awkward paragraph wrap
+- Rewrite the README as a plugin overview: retitle to D3 Gauge and summarize current capabilities
 - Fix grammar and coherence issues in catalog-docs (option tables, page openings, duplicated steps, trailing newlines)
 - Retake every preset screenshot at 432×448 with preset-id filenames; the gallery is captioned and linked from the table
 - Give each gallery panel a distinct two-decimal test value so the needles vary across the preset set
