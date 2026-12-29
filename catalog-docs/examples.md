@@ -1,8 +1,14 @@
 ---
 title: Examples
-description: 'Worked examples of the D3 Gauge panel.'
+description: 'Paste-ready dashboard JSON examples for a default gauge, a compass, unit-formatted ticks and threshold bands.'
 sidebar_position: 5
 ---
+
+Five worked examples, each a dashboard JSON excerpt next to the panel it renders: a bare
+default gauge, a compass for wind direction, throughput with unit-formatted ticks, and
+threshold bands placed on the upper ranges and then across the dial. The targets use the
+built-in test data source, so every excerpt renders as-is; swap in your own query when you
+adapt one.
 
 <!-- snippet:use-example-json -->
 
@@ -29,8 +35,7 @@ A panel excerpt in dashboard JSON has this shape:
 }
 ```
 
-The target points at the built-in test data source; replace it with your own query. The
-defaults render a 0-100 gauge with tick labels and the value on the face.
+The defaults render a 0-100 gauge with tick labels and the value on the face.
 
 ![Default gauge](img/react-gauge-default-settings.png)
 

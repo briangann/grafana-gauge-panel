@@ -1,19 +1,21 @@
 ---
 title: Options
-description: 'Reference for D3 Gauge panel options.'
+description: 'Every D3 Gauge panel option with its type, default and effect, plus the standard field options the panel reads.'
 sidebar_position: 3
 ---
 
-This page lists every option the panel exposes, grouped by section of the options pane. To
-change any of them, edit the panel and use the options pane.
+Everything about the gauge's look and behavior lives in the panel's options pane, grouped
+into the sections below. Each row gives the option's type, its default and what it changes
+on the dial; where an option only appears in the pane under certain conditions, the
+description says so.
 
 ## Panel options
 
 ### Presets
 
-| Option | Type            | Default        | Description                                                                                                           |
-| ------ | --------------- | -------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Preset | Preset selector | `Flat classic` | Applies the panel's full static look in one pick: face, glass, needle, rose, colors, fonts, geometry, angles, markers |
+| Option | Type            | Default        | Description                                                                                              |
+| ------ | --------------- | -------------- | -------------------------------------------------------------------------------------------------------- |
+| Preset | Preset selector | `Flat classic` | Applies a finished look in one pick: face, glass, needle, rose, colors, fonts, geometry, angles, markers |
 
 ### Standard options
 
@@ -31,9 +33,9 @@ change any of them, edit the panel and use the options pane.
 | Option                 | Type   | Default | Description                                            |
 | ---------------------- | ------ | ------- | ------------------------------------------------------ |
 | Display Name Font      | Select | `Inter` | Font used for the display name shown above the value   |
-| Display Name Font Size | Select | `22`    | Font size of the display name                          |
+| Display Name Font Size | Select | `21`    | Font size of the display name                          |
 | Value Font             | Select | `Inter` | The font of the value text, at the bottom of the gauge |
-| Value Font Size        | Select | `22`    | Font size of the value                                 |
+| Value Font Size        | Select | `21`    | Font size of the value                                 |
 | Tick Label Font        | Select | `Inter` | The font of the tick labels                            |
 | Tick Label Font Size   | Select | `18`    | Font size of the tick labels                           |
 

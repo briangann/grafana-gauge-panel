@@ -4,6 +4,14 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Rewrite the docs landing page into a human-readable overview with a preset gallery and a documentation index
+- Rewrite the presets page intro, the Choosing a preset section and the presets table in plain language
+- Match preset names in the docs to the selector labels: VU dark + rim, + smoked, + industrial, + compass
+- Give every preset gallery image descriptive alt text and move the compass tick note next to its entry
+- Open the examples page with an orientation paragraph and a sharper search description
+- Rewrite the data formats opening and move the percent range rule into Field mapping
+- Correct the display name and value font size defaults in the options reference to 21 and rewrite its opening
+- Rewrite the troubleshooting opening and description and fix an awkward paragraph wrap
 - Fix grammar and coherence issues in catalog-docs (option tables, page openings, duplicated steps, trailing newlines)
 - Retake every preset screenshot at 432×448 with preset-id filenames; the gallery is captioned and linked from the table
 - Give each gallery panel a distinct two-decimal test value so the needles vary across the preset set

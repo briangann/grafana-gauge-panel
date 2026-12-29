@@ -1,11 +1,12 @@
 ---
 title: Data formats
-description: 'Learn what data formats the D3 Gauge panel accepts.'
+description: 'The query result shapes the D3 Gauge panel accepts, how fields map onto the dial, and how to inspect or reshape them.'
 sidebar_position: 2
 ---
 
-This page covers the query result shapes the D3 Gauge panel accepts, so you can build a
-matching query or check your test data.
+The gauge shows one number, so the question for any query is whether its result carries a
+numeric field the panel can read. Time series and table frames both qualify; the sections
+below show what the panel reads from each and what to do when it does not match.
 
 ## Supported data shape
 
@@ -22,10 +23,6 @@ series or a table; the panel needs at least one numeric field to show a value.
 | 2026-12-26 09:10 | 39.6      |
 | 2026-12-26 09:15 | 52.3      |
 
-Fields configured with the `percent` or `percentunit` unit get their display range from the
-field's Min and Max values (defaulting to 0-100 and 0-1) before the display processor runs.
-The needle itself always follows the panel's Minimum Value and Maximum Value options.
-
 ## Field mapping
 
 Mapping is mostly automatic: the first numeric field in the result becomes the gauge value,
@@ -34,6 +31,10 @@ how multiple points in that field collapse into the displayed number. With **Sho
 Name on Gauge** enabled, the field or series name becomes the title above the value. Unit,
 decimals and value mappings come from the field's standard options; thresholds are read per
 field, falling back to the panel-level defaults.
+
+Fields configured with the `percent` or `percentunit` unit get their display range from the
+field's Min and Max values (defaulting to 0-100 and 0-1) before the display processor runs.
+The needle itself always follows the panel's Minimum Value and Maximum Value options.
 
 ## Check what your query returns
 

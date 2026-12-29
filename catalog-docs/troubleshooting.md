@@ -1,11 +1,13 @@
 ---
 title: Troubleshooting
-description: 'Troubleshoot the D3 Gauge panel.'
+description: 'Symptom-by-symptom fixes for the D3 Gauge panel: tick clamping, needle crossing, wrapping and radial geometry.'
 sidebar_position: 6
 ---
 
-This page explains how to fix common issues when you use the D3 Gauge panel.
-For the data the panel expects, refer to [Data formats](./data-formats.md).
+When the gauge misbehaves, the cause is typically a setting mismatch: tick spacing,
+needle crossing limits, value wrapping or the radial geometry. Each section below names
+the symptom, the cause and the option to change. For the data the panel expects, refer to
+[Data formats](./data-formats.md).
 
 ## A warning icon appears on the gauge
 
@@ -31,8 +33,9 @@ wrap is not what you want.
 ## Tick and needle proportions look wrong at small sizes
 
 The radial options are percentages of the gauge radius. At **Radius** `0` the gauge
-scales itself to fit the panel, and low **Tickness Gauge Basis** values make the ticks scale poorly. For
-small panels, set an explicit radius in pixels or raise the tickness basis.
+scales itself to fit the panel, and low **Tickness Gauge Basis** values make the ticks
+scale poorly. For small panels, set an explicit radius in pixels or raise the tickness
+basis.
 
 ## Get more detail about an error
 
