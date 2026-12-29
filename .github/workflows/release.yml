@@ -21,6 +21,12 @@ jobs:
         with:
           persist-credentials: false
 
+      # sign-plugin 4.x needs Node >=24.5; the runner default is 22.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        # zizmor: ignore[cache-poisoning] no cache inputs are set on this step
+        with:
+          node-version: '26'
+
       - id: build
         uses: grafana/plugin-actions/build-plugin@6b74d14679f623ae4574fc42419e7407d5a4fc16 # build-plugin/v2.0.3
         with:
