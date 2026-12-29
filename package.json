@@ -13,9 +13,13 @@
     "lint": "eslint --cache .",
     "lint:fix": "pnpm run lint --fix && prettier --write --list-different .",
     "e2e": "playwright test",
+    "capture:gallery": "node scripts/capture-preset-gallery.mjs",
+    "capture:bands": "node scripts/capture-threshold-bands.mjs",
     "server": "docker compose up --build",
     "sign": "sign-plugin",
-    "spellcheck": "cspell -c cspell.config.json \"**/*.{ts,tsx,js,go,md,mdx,yml,yaml,json,scss,css}\""
+    "spellcheck": "cspell -c cspell.config.json \"**/*.{ts,tsx,js,go,md,mdx,yml,yaml,json,scss,css}\"",
+    "docs:serve": "plugin-docs-cli serve --port 3001 --reload",
+    "docs:validate": "plugin-docs-cli validate"
   },
   "repository": {
     "type": "git",
@@ -30,6 +34,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@babel/core": "^7.29.21",
     "@grafana/eslint-config": "^10.0.3",
+    "@grafana/plugin-docs-cli": "^1.0.0",
     "@grafana/plugin-e2e": "^4.2.0",
     "@grafana/sign-plugin": "^4.0.0",
     "@grafana/tsconfig": "^2.2.0",

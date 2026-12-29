@@ -147,7 +147,17 @@ export const PRESET_DEFINITIONS: readonly PresetDefinition[] = [
   {
     id: 'compass',
     label: 'Compass',
-    bundle: { ...BASE_BUNDLE, needleStyle: 'compass', compassRose: 'cardinal' },
+    bundle: { ...BASE_BUNDLE, needleStyle: 'compass', compassRose: 'cardinal', tickMajorColor: '#c0392b' },
+  },
+  {
+    id: 'vu-dark-industrial',
+    label: 'VU dark + industrial',
+    bundle: { ...BASE_BUNDLE, faceStyle: 'vu-dark', needleStyle: 'industrial' },
+  },
+  {
+    id: 'vu-dark-compass',
+    label: 'VU dark + compass',
+    bundle: { ...BASE_BUNDLE, faceStyle: 'vu-dark', needleStyle: 'compass', compassRose: 'cardinal' },
   },
   {
     id: 'vintage',

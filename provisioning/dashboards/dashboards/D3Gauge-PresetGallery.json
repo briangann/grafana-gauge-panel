@@ -1,0 +1,716 @@
+{
+  "editable": true,
+  "id": 2403070316703744,
+  "panels": [
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "23.45"
+        }
+      ],
+      "title": "Flat classic",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "faceStyle": "depth",
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "41.20"
+        }
+      ],
+      "title": "Depth polished",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "id": 3,
+      "options": {
+        "faceStyle": "chrome",
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "58.75"
+        }
+      ],
+      "title": "Chrome automotive",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      },
+      "id": 4,
+      "options": {
+        "faceStyle": "vintage",
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "72.10"
+        }
+      ],
+      "title": "Vintage panel",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "id": 5,
+      "options": {
+        "faceStyle": "vintage",
+        "glassVariant": "smoked",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "86.35"
+        }
+      ],
+      "title": "Vintage smoked",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 24
+      },
+      "id": 6,
+      "options": {
+        "faceStyle": "vu",
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "34.60"
+        }
+      ],
+      "title": "VU backlit",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 36
+      },
+      "id": 7,
+      "options": {
+        "faceStyle": "vu-dark",
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "65.25"
+        }
+      ],
+      "title": "VU dark dial",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 36
+      },
+      "id": 8,
+      "options": {
+        "faceStyle": "vu-dark",
+        "glassVariant": "rim",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "15.05"
+        }
+      ],
+      "title": "VU dark + rim",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 48
+      },
+      "id": 9,
+      "options": {
+        "faceStyle": "vu-dark",
+        "glassVariant": "smoked",
+        "maxValue": 100,
+        "minValue": 0,
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "48.80"
+        }
+      ],
+      "title": "VU dark + smoked",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 48
+      },
+      "id": 10,
+      "options": {
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "needleStyle": "industrial",
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "79.40"
+        }
+      ],
+      "title": "Industrial",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 60
+      },
+      "id": 11,
+      "options": {
+        "compassRose": "cardinal",
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "needleStyle": "compass",
+        "showTitle": true,
+        "tickMajorColor": "#c0392b",
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "28.65"
+        }
+      ],
+      "title": "Compass",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 60
+      },
+      "id": 12,
+      "options": {
+        "faceStyle": "vu-dark",
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "needleStyle": "industrial",
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "55.30"
+        }
+      ],
+      "title": "VU dark + industrial",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 72
+      },
+      "id": 13,
+      "options": {
+        "compassRose": "cardinal",
+        "faceStyle": "vu-dark",
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "needleStyle": "compass",
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "91.75"
+        }
+      ],
+      "title": "VU dark + compass",
+      "type": "briangann-gauge-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "P53465F745837BCFD"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 72
+      },
+      "id": 14,
+      "options": {
+        "compassRose": "cardinal",
+        "faceStyle": "vu",
+        "glassVariant": "off",
+        "maxValue": 100,
+        "minValue": 0,
+        "needleStyle": "compass",
+        "showTitle": true,
+        "tickSpacingMajor": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "P53465F745837BCFD"
+          },
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "37.15"
+        }
+      ],
+      "title": "VU compass",
+      "type": "briangann-gauge-panel"
+    }
+  ],
+  "schemaVersion": 39,
+  "title": "D3 Gauge Preset Gallery",
+  "uid": "d3gauge-preset-gallery",
+  "version": 6
+}

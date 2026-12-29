@@ -4,6 +4,30 @@ All changes noted here.
 
 ## v2.4.0 (unreleased)
 
+- Rewrite the docs landing page into a human-readable overview with a preset gallery and a documentation index
+- Rewrite the presets page intro, the Choosing a preset section and the presets table in plain language
+- Match preset names in the docs to the selector labels: VU dark + rim, + smoked, + industrial, + compass
+- Give every preset gallery image descriptive alt text and move the compass tick note next to its entry
+- Open the examples page with an orientation paragraph and a sharper search description
+- Rewrite the data formats opening and move the percent range rule into Field mapping
+- Correct the display name and value font size defaults in the options reference to 21 and rewrite its opening
+- Rewrite the troubleshooting opening and description and fix an awkward paragraph wrap
+- Rewrite the README as a plugin overview: retitle to D3 Gauge and summarize current capabilities
+- Fix grammar and coherence issues in catalog-docs (option tables, page openings, duplicated steps, trailing newlines)
+- Retake every preset screenshot at 432×448 with preset-id filenames; the gallery is captioned and linked from the table
+- Give each gallery panel a distinct two-decimal test value so the needles vary across the preset set
+- Commit the eslint-clean preset-gallery dashboard JSON and capture script so the gallery screenshots are reproducible
+- Add a five-panel threshold-band showcase to examples with its own reproducible dashboard and capture script
+- Give the compass preset a contrasting rose/tick color so the rose reads against the blue needle
+- Retake gallery screenshots without Grafana chrome; align band wording in examples with the 0-100 dial
+- Add VU dark + industrial and VU dark + compass presets; gallery needle images show each on its shipped face
+- Cap Renovate eslint updates below 10.0.0 until eslint-plugin-react ships eslint 10 peer support
+- Supply-chain hardening: pnpm trustPolicy + 1-day minimumReleaseAge; Renovate extends config:best-practices
+- Add a catalog Documentation tab: catalog-docs/ pages ship with each release; README slims to overview
+- Move option tables, presets gallery and worked examples out of the README into catalog-docs/
+- Add validate-docs.yml workflow (SHA-pinned, Node 26) running docs:validate on docs changes
+- Build docs before packaging in CI so the shipped zip includes catalog-docs (validator docs-path-exists)
+
 - Workflow hygiene: unify checkout pins on v7, minimal cp-update permissions, frozen-lockfile coverage base install
 - Correct the AGENTS.md Bundle Stats triggers and refresh the stale action-pin example
 - Raise the Grafana floor to >=12.4.0 (12.3 went EOL 2026-08-19); CI matrix input and interaction-test gate follow
@@ -395,10 +419,10 @@ All changes noted here.
   3. Tick maps — clicking `Add Tick Map`, entering value `50` + text
      `HALF`, and asserting the gauge renders a `<text>` with `HALF` in
      place of the `50` tick label.
-  Tests skip on Grafana `<12.0.0` — the panel-editor chrome (options
-  group aria-labels, option-id `label[for]` attributes) only
-  stabilizes around Grafana 12. The `gauge-smoke.spec.ts` render check
-  keeps coverage for 10.x / 11.x.
+     Tests skip on Grafana `<12.0.0` — the panel-editor chrome (options
+     group aria-labels, option-id `label[for]` attributes) only
+     stabilizes around Grafana 12. The `gauge-smoke.spec.ts` render check
+     keeps coverage for 10.x / 11.x.
 
 ### Testing (interaction coverage)
 

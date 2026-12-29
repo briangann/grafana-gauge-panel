@@ -265,6 +265,7 @@ pnpm exec playwright test --ui                       # interactive Playwright
    History: before 2026-12-23 the stamp step ran only when release-please created the
    PR and changelog content was never synced, which shipped stale changelogs
    (v2.3.0). The sync+stamp step above supersedes the manual post-release stamping.
+
 4. Merging the release PR creates the `vX.Y.Z` git tag and a GitHub release via
    release-please. The tag name format is enforced by
    `release-please-config.json` (`include-v-in-tag: true`,
@@ -353,11 +354,12 @@ be installed on this repository.
 
 #### Other key files
 
-| File                        | Purpose                                                                       |
-| --------------------------- | ----------------------------------------------------------------------------- |
-| `src/components/types.ts`   | `GaugeOptions` interface and all other TypeScript types                       |
-| `src/components/TickMaps/`  | Custom editor UI for tick value mappings                                      |
-| `src/components/editors/`   | Custom panel option editors (`RangeEditor` auto-spaces ticks over the limit)  |
+| File                       | Purpose                                                                      |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `src/components/types.ts`  | `GaugeOptions` interface and all other TypeScript types                      |
+| `src/components/TickMaps/` | Custom editor UI for tick value mappings                                     |
+| `src/components/editors/`  | Custom panel option editors (`RangeEditor` auto-spaces ticks over the limit) |
+| `catalog-docs/`            | Documentation tab pages published with each release                          |
 
 #### Build & config
 
@@ -371,16 +373,16 @@ be installed on this repository.
 
 #### CI workflows (`.github/workflows/`)
 
-| Workflow                 | File                         | Trigger                                          |
-| ------------------------ | ---------------------------- | ------------------------------------------------ |
-| CI                       | `ci.yml`                     | Push to `main`, PRs to `main`                    |
-| Lint GitHub Actions      | `lint-actions.yml`           | PRs and pushes that touch `.github/workflows/**` |
-| Release                  | `release.yml`                | Push on `v*` tags                                |
-| Release Please           | `release-please.yml`         | workflow_dispatch (deliberate cut)               |
-| Compatibility Check      | `is-compatible.yml`          | `workflow_dispatch`                              |
-| Bundle Stats             | `bundle-stats.yml`           | PRs, pushes to `main`, `workflow_dispatch`       |
-| Coverage Report          | `coverage.yml`               | PRs                                              |
-| Create Plugin Update     | `cp-update.yml`              | `workflow_dispatch`, monthly cron                |
+| Workflow             | File                 | Trigger                                          |
+| -------------------- | -------------------- | ------------------------------------------------ |
+| CI                   | `ci.yml`             | Push to `main`, PRs to `main`                    |
+| Lint GitHub Actions  | `lint-actions.yml`   | PRs and pushes that touch `.github/workflows/**` |
+| Release              | `release.yml`        | Push on `v*` tags                                |
+| Release Please       | `release-please.yml` | workflow_dispatch (deliberate cut)               |
+| Compatibility Check  | `is-compatible.yml`  | `workflow_dispatch`                              |
+| Bundle Stats         | `bundle-stats.yml`   | PRs, pushes to `main`, `workflow_dispatch`       |
+| Coverage Report      | `coverage.yml`       | PRs                                              |
+| Create Plugin Update | `cp-update.yml`      | `workflow_dispatch`, monthly cron                |
 
 The CI pipeline (`ci.yml`) is an inline workflow (not a reusable workflow call) with three
 jobs:
@@ -579,3 +581,7 @@ fills Section 10.
 
 Read once. Edit sections 10 and 11 for your project. Prune the rest over time. This file
 gets better the more you use it.
+
+## Project knowledge
+
+This repository contains a **Grafana plugin**. You must Read @./.config/AGENTS/instructions.md before doing changes.

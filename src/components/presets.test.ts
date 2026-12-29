@@ -25,6 +25,7 @@ const IDENTITY_KEYS: Array<keyof PresetBundle> = [
   'needleStyle',
   'compassRose',
   'compassStarFinish',
+  'tickMajorColor',
 ];
 
 const NON_IDENTITY_KEYS: Array<keyof PresetBundle> = (Object.keys(BASE_BUNDLE) as Array<keyof PresetBundle>).filter(
@@ -35,12 +36,12 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
   [
     'flat',
     'Flat classic',
-    { faceStyle: 'none', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid' },
+    { faceStyle: 'none', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid', tickMajorColor: '#0099CC' },
   ],
   [
     'depth',
     'Depth polished',
-    { faceStyle: 'depth', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid' },
+    { faceStyle: 'depth', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid', tickMajorColor: '#0099CC' },
   ],
   [
     'chrome',
@@ -51,6 +52,7 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
       needleStyle: 'classic',
       compassRose: 'off',
       compassStarFinish: 'solid',
+      tickMajorColor: '#0099CC',
     },
   ],
   [
@@ -62,6 +64,7 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
       needleStyle: 'classic',
       compassRose: 'off',
       compassStarFinish: 'solid',
+      tickMajorColor: '#0099CC',
     },
   ],
   [
@@ -73,6 +76,7 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
       needleStyle: 'classic',
       compassRose: 'off',
       compassStarFinish: 'solid',
+      tickMajorColor: '#0099CC',
     },
   ],
   [
@@ -84,6 +88,7 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
       needleStyle: 'classic',
       compassRose: 'off',
       compassStarFinish: 'solid',
+      tickMajorColor: '#0099CC',
     },
   ],
   [
@@ -95,6 +100,7 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
       needleStyle: 'industrial',
       compassRose: 'off',
       compassStarFinish: 'solid',
+      tickMajorColor: '#0099CC',
     },
   ],
   [
@@ -106,6 +112,31 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
       needleStyle: 'compass',
       compassRose: 'cardinal',
       compassStarFinish: 'solid',
+      tickMajorColor: '#c0392b',
+    },
+  ],
+  [
+    'vu-dark-industrial',
+    'VU dark + industrial',
+    {
+      faceStyle: 'vu-dark',
+      glassVariant: 'off',
+      needleStyle: 'industrial',
+      compassRose: 'off',
+      compassStarFinish: 'solid',
+      tickMajorColor: '#0099CC',
+    },
+  ],
+  [
+    'vu-dark-compass',
+    'VU dark + compass',
+    {
+      faceStyle: 'vu-dark',
+      glassVariant: 'off',
+      needleStyle: 'compass',
+      compassRose: 'cardinal',
+      compassStarFinish: 'solid',
+      tickMajorColor: '#0099CC',
     },
   ],
   [
@@ -117,6 +148,7 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
       needleStyle: 'classic',
       compassRose: 'off',
       compassStarFinish: 'solid',
+      tickMajorColor: '#0099CC',
     },
   ],
   [
@@ -128,12 +160,13 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
       needleStyle: 'classic',
       compassRose: 'off',
       compassStarFinish: 'solid',
+      tickMajorColor: '#0099CC',
     },
   ],
   [
     'vu',
     'VU backlit',
-    { faceStyle: 'vu', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid' },
+    { faceStyle: 'vu', glassVariant: 'off', needleStyle: 'classic', compassRose: 'off', compassStarFinish: 'solid', tickMajorColor: '#0099CC' },
   ],
   [
     'vu-compass',
@@ -144,6 +177,7 @@ const SPEC_TABLE: Array<[PresetId, string, Partial<PresetBundle>]> = [
       needleStyle: 'compass',
       compassRose: 'cardinal',
       compassStarFinish: 'solid',
+      tickMajorColor: '#0099CC',
     },
   ],
 ];
@@ -207,7 +241,7 @@ describe('BASE_BUNDLE', () => {
 });
 
 describe('PRESET_DEFINITIONS', () => {
-  it('pins the twelve showcase combos', () => {
+  it('pins the fourteen showcase combos', () => {
     expect(
       PRESET_DEFINITIONS.map((preset) => [
         preset.id,
@@ -248,6 +282,9 @@ describe('themeDelta', () => {
     const rimmed = PRESET_DEFINITIONS.find((p) => p.id === 'vu-dark-rim')!;
     expect(themeDelta(rimmed, true)).toEqual({});
     expect(themeDelta(rimmed, false)).toEqual({});
+    const darkIndustrial = PRESET_DEFINITIONS.find((p) => p.id === 'vu-dark-industrial')!;
+    expect(themeDelta(darkIndustrial, true)).toEqual({});
+    expect(themeDelta(darkIndustrial, false)).toEqual({ glassVariant: 'rim' });
   });
 });
 
@@ -259,6 +296,7 @@ describe('applyPreset', () => {
       glassVariant: 'rim',
       needleStyle: 'compass',
       compassRose: 'cardinal',
+      tickMajorColor: '#c0392b',
       minValue: 5,
       preset: 'none',
       presetApplied: 'compass',

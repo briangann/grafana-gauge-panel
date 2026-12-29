@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:best-practices"],
   "timezone": "America/New_York",
   "schedule": ["before 4am on Monday"],
   "labels": ["dependencies"],
@@ -31,6 +31,11 @@
       "description": "Pin @types/node to v24 to match engines.node (>= 24). Do not drift past the Node major we support.",
       "matchPackageNames": ["@types/node"],
       "allowedVersions": "<25.0.0"
+    },
+    {
+      "description": "Hold eslint below 10 until eslint-plugin-react peers past ^9.7; drop this cap when upstream ships 10 support.",
+      "matchPackageNames": ["eslint"],
+      "allowedVersions": "<10.0.0"
     }
   ]
 }

@@ -57,6 +57,9 @@ jobs:
       - name: Build frontend
         run: pnpm run build
 
+      - name: Build docs
+        run: pnpm exec plugin-docs-cli build
+
       - name: Check for backend
         id: check-for-backend
         run: |
