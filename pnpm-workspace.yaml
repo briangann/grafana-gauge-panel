@@ -31,11 +31,11 @@ overrides:
   # @jest/reporters pin glob ^13); only glob 14 / minimatch 11 are clean per
   # the advisories. Dev-only exposure (coverage and test-file matching, never
   # bundled); the jest suite is the detector.
-  'test-exclude>glob': ^14.0.6
+  'test-exclude>glob': ^15.0.0
   'test-exclude>minimatch': ^11.0.8
-  'jest-runtime>glob': ^14.0.6
-  'jest-config>glob': ^14.0.6
-  '@jest/reporters>glob': ^14.0.6
+  'jest-runtime>glob': ^15.0.0
+  'jest-config>glob': ^15.0.0
+  '@jest/reporters>glob': ^15.0.0
 
 # pnpm 11+ blocks exotic (git/tarball) subdependencies by default.
 # @grafana/ui depends on react-data-grid via a grafana fork GitHub tarball,
